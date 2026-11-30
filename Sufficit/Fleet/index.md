@@ -48,6 +48,17 @@ Quando o agente decide ficar em silêncio, não há uma ação a entregar. A
 disponibilidade dos eventos depende da versão do Fleet na sua conta.
 Consulte as atividades geradas após a atualização.
 
+## Consultar o treinamento de um agente no Genius
+
+Abra as configurações do agente e selecione **Treinamento**. Expanda um bloco
+para ler o conteúdo que o agente recebe. Os blocos aparecem por prioridade,
+da menor para a maior.
+
+A consulta usa o acesso já concedido ao agente. As ações de criar, editar e
+remover blocos, e a conversa de treinamento, dependem de uma permissão própria.
+A consulta em somente leitura depende da versão do Fleet, do Genius e do
+executor do agente.
+
 ## Guias relacionados
 
 - [Sufficit AI](../AI/index.md)
