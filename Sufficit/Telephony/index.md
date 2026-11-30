@@ -35,6 +35,13 @@ Guias de funcionamento dos recursos de telefonia. Cada página informa suas cond
 - [Saída de chamadas](Outbound/index.md) — índice de `Sufficit.Telephony.Outbound`.
 - [Limites dos planos de saída](Outbound/limites-planos-saida.md)
 - [Tronco individual](Outbound/tronco-individual.md)
+- [Identificação de chamadas de saída (BINA)](Outbound/identificacao-de-chamadas.md)
+- [Saldo para chamadas](Outbound/saldo-e-recarga.md)
+
+## Histórico, relatórios e monitoramento
+
+- [Histórico de chamadas e painel de telefonia](historico-e-painel-de-chamadas.md)
+- [Relatórios de telefonia](Reports/index.md) — índice de `Sufficit.Telephony.Reports`.
 
 ## Servidores e aparelhos
 

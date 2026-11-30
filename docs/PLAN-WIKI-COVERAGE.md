@@ -20,14 +20,14 @@ Percentuais sobre as conversas com conteúdo (83% da amostra):
 | Não consegue ligar / não completa | 7,6 | Problemas com chamadas (30/11) | checklist antes do suporte |
 | Cancelamento | 3,2 | nenhuma | não (equipe) |
 | Comercial: preços e planos | 3,2 | limites dos planos | parcial |
-| WhatsApp: conectar, QR code, desconexão | 3,2 | chamadas pelo WhatsApp | parcial |
+| WhatsApp: conectar, QR code, desconexão | 3,2 | Conectar e reconectar número (30/11) | parcial |
 | Criar ou alterar ramal | 2,8 | nenhuma | parcial |
 | Qualidade de áudio / chamada cai | 2,8 | servidores de voz | checklist |
-| Recarga e saldo | 2,8 | tronco tarifado (visão da gestão) | sim |
-| Bina / número exibido | 2,4 | nenhuma | explicar |
+| Recarga e saldo | 2,8 | Saldo para chamadas (30/11) | sim |
+| Bina / número exibido | 2,4 | Identificação de chamadas (30/11) | explicar |
 | Portabilidade | 2,0 | nenhuma | não (equipe) |
 | Bloqueio por pagamento | 2,0 | nenhuma | parcial |
-| Acesso ao painel / login | 1,6 | nenhuma | sim |
+| Acesso ao painel / login | 1,6 | Acesso ao painel (30/11) | sim |
 | Caixa postal, relatórios, 0800, número novo, gravação | ≤ 1,2 cada | existem (exceto relatórios) | — |
 
 Hermes e agentes de IA não apareceram como intenção principal de clientes.
@@ -69,16 +69,16 @@ disponibilidade declarada, exemplo fictício, cabeçalho completo e entrada no
 5. FEITO 30/11/2026 — Checklists "Não recebo chamadas" e "Não consigo ligar": o que
    conferir (presença, aparelho registrado, limites e saldo, formato de
    discagem) e o que informar ao suporte. Ligam as páginas existentes.
-6. PENDENTE — Recarga e saldo do tronco tarifado pela visão do cliente, e
+6. FEITO 30/11/2026 — Recarga e saldo do tronco tarifado pela visão do cliente, e
    alertas de saldo baixo. Fonte: `sufficit-api` (`telephony-credit`,
    `low-balance-alerts`).
-7. PENDENTE — Bina e nome exibido nas ligações de saída. Conferir a
+7. FEITO 30/11/2026 — Bina e nome exibido nas ligações de saída. Conferir a
    preferência de identificação por empresa no produto.
-8. PENDENTE — Acesso ao painel: login, recuperação de senha, usuários da
+8. FEITO 30/11/2026 — Acesso ao painel: login, recuperação de senha, usuários da
    empresa.
-9. PENDENTE — Relatórios de ligações. Fonte: skill
+9. FEITO 30/11/2026 — Relatórios de ligações. Fonte: skill
    `sufficit-telephony-reports`.
-10. PENDENTE — WhatsApp: conectar e reconectar o número (QR code, código de
+10. FEITO 30/11/2026 — WhatsApp: conectar e reconectar o número (QR code, código de
     pareamento, aparelhos conectados).
 11. DECISÃO DO RESPONSÁVEL — Cancelamento e preços/planos: política comercial
     pública. Não escrever sem decisão explícita sobre o que pode ser publicado.

@@ -61,8 +61,8 @@ atendida termina. Para recados ou desvio, use o fluxo de atendimento (veja
 3. **O destino está incluído no plano?** Nos planos ilimitados, os destinos
    dependem da modalidade contratada (fixos ou móveis).
 4. **Há saldo no tronco tarifado?** Ligações pelo tarifado dependem do saldo
-   para chamadas e da validade da recarga. Veja
-   [Tronco tarifado](../Sales/tronco-tarifado.md).
+   para chamadas (e do limite de créditos, quando houver). Veja
+   [Saldo para chamadas](Outbound/saldo-e-recarga.md).
 5. **O ramal está conectado?** Se as ligações entre ramais também falham, o
    problema está no aparelho. Veja
    [Conectar um aparelho ao ramal](configurar-aparelho.md).

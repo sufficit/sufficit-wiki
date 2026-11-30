@@ -19,7 +19,7 @@ elas seguem no plano de discagem.
 ## Disponibilidade
 
 Disponível para números conectados pelo QuePasa e para números oficiais da Meta,
-no painel em **WhatsApp › Chamadas e conexões**. A ativação depende de o número
+no painel em **WhatsApp › Conexões**. A ativação depende de o número
 estar conectado e de a empresa ter permissão para alterar o plano de discagem.
 
 ## Pré-requisitos

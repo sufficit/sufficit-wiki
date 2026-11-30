@@ -29,7 +29,7 @@ Nunca incluir:
 - Dados reais de clientes ou usuários: nomes identificáveis, documentos, contatos, endereços, identificadores de contas, contratos, pagamentos ou transações.
 - Extratos, faturas, valores negociados, logs ou capturas de tela que exponham informações reais ou confidenciais.
 - Topologia interna, endereços privados, hosts operacionais, portas administrativas, caminhos de acesso ou instruções que facilitem acesso indevido.
-  Exceção: os nomes públicos dos servidores de voz (`voip.sufficit.com.br` e `<servidor>-voip.sufficit.com.br`) podem ser citados, porque o cliente os usa na configuração de aparelhos e no diagnóstico (decisão do responsável em 30/11/2026). Endereços IP, portas administrativas e acesso aos servidores continuam fora da wiki.
+  Exceção: endereços que o próprio cliente digita ou configura podem ser citados — os servidores de voz (`voip.sufficit.com.br` e `<servidor>-voip.sufficit.com.br`, decisão do responsável em 30/11/2026), o painel, a página de login e a tela de monitoramento (`blazor.`, `identity.` e `panel.sufficit.com.br`). Endereços IP, portas administrativas e acesso aos servidores continuam fora da wiki.
 - Links para tickets, conversas, documentos ou sistemas privados como fonte necessária à compreensão de uma página pública.
 - Condições comerciais internas, custos de fornecedores ou informações protegidas por contrato.
 
@@ -93,7 +93,9 @@ A hierarquia de namespaces começa em `Sufficit/`, diretamente na raiz do reposi
 | `Sufficit.Sales` | `Sufficit/Sales/` | Contratação, catálogo, contratos, vigência, renovação, recargas e validade de serviços. |
 | `Sufficit.Finance` | `Sufficit/Finance/` | Cobrança, pagamentos, vencimento, notas fiscais e conceitos financeiros. |
 | `Sufficit.Telephony` | `Sufficit/Telephony/` | Funcionamento dos recursos de telefonia. |
-| `Sufficit.Telephony.Outbound` | `Sufficit/Telephony/Outbound/` | Serviços de saída de chamadas e seus limites. |
+| `Sufficit.Telephony.Outbound` | `Sufficit/Telephony/Outbound/` | Serviços de saída de chamadas, limites, identificação e saldo. |
+| `Sufficit.Telephony.Reports` | `Sufficit/Telephony/Reports/` | Relatórios de telefonia. |
+| `Sufficit.Identity` | `Sufficit/Identity/` | Acesso ao painel, conta e permissões. |
 | `Sufficit.Gateway` | `Sufficit/Gateway/` | Integrações; subnamespaces `WhatsApp` e `Zabbix`. |
 | `Sufficit.AI` | `Sufficit/AI/` | Sufficit AI; subnamespace `Genius`. |
 | `Sufficit.Fleet` | `Sufficit/Fleet/` | Agentes, modos de resposta e triagem do Hermes. |

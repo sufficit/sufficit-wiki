@@ -2,7 +2,7 @@
 title: "WhatsApp"
 namespace: Sufficit.Gateway.WhatsApp
 area: Telefonia
-revised: 2026-11-25
+revised: 2026-11-30
 ---
 
 # WhatsApp
@@ -10,6 +10,7 @@ revised: 2026-11-25
 Integração do WhatsApp com a telefonia: números conectados e chamadas recebidas
 pelo WhatsApp encaminhadas ao plano de discagem.
 
+- [Conectar e reconectar um número de WhatsApp (QuePasa)](conectar-numero.md)
 - [Chamadas recebidas pelo WhatsApp](chamadas-whatsapp.md)
 - [O que é o QuePasa?](o-que-e-quepasa.md)
 - [Voltar às Integrações](../index.md)
