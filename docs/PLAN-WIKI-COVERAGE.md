@@ -44,7 +44,7 @@ disponibilidade declarada, exemplo fictício, cabeçalho completo e entrada no
    formas de pagamento, vencimento e dia preferencial, notas fiscais.
    Fontes: skills `sufficit-api` (`bank-slips`, `customer-due-day`, `credits`)
    e `sufficit-fiscal-invoices`.
-2. RASCUNHO, AGUARDA DECISÃO DO RESPONSÁVEL — Bloqueio e liberação por pagamento: o que acontece com o serviço
+2. BLOQUEADO ATÉ A ATIVAÇÃO DAS RÉGUAS DE BLOQUEIO — Bloqueio e liberação por pagamento: o que acontece com o serviço
    em atraso e quando volta. Conferir a regra no produto antes de escrever (a
    telefonia não interrompe chamadas por falha de cobrança; confirmar o que
    existe de suspensão).
@@ -53,6 +53,11 @@ disponibilidade declarada, exemplo fictício, cabeçalho completo e entrada no
    de três dias após o fim da validade; números de entrada só param por decisão
    da gestão. O rascunho existe fora do repositório e não foi publicado: expor a
    política de cobrança e bloqueio é decisão do responsável.
+   Decisão do responsável (30/11/2026): haverá bloqueio por atraso em breve,
+   depois da migração do sistema. A mensagem de cobrança que pede para "evitar
+   o bloqueio" fica como está. Publicar a página quando as réguas de bloqueio
+   forem ativadas, com os prazos e a liberação reais, e então incluir o link da
+   página na mensagem de cobrança.
 3. FEITO 30/11/2026 — `Sufficit/Telephony/` configurar aparelho, softphone e
    aplicativo: endereço, transporte, senha do ramal, extensão do Chrome,
    Sufficit Phone, telefones IP. Fontes: skill
