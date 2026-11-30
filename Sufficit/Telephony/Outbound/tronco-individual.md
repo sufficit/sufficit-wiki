@@ -1,6 +1,13 @@
-# Tronco individual
+---
+title: "Tronco individual"
+namespace: Sufficit.Telephony.Outbound
+area: Telefonia
+revised: 2026-10-30
+redirect_from:
+  - /Sufficit/Telephony/tronco-individual.html
+---
 
-Namespace: `Sufficit.Telephony`
+# Tronco individual
 
 O tronco individual é o serviço de saída mais simples da telefonia Sufficit. Ele permite que a empresa faça ligações para números externos por um canal, com identificação de chamada e um limite de ligações por período.
 
@@ -22,13 +29,11 @@ O tronco individual não pode ser combinado com os troncos flexíveis (Flex ou F
 
 ### Por que a conta é feita em 3 dias
 
-O limite é de 30 chamadas por dia, mas a contagem soma as últimas 72 horas. Assim a empresa tem flexibilidade: pode fazer mais de 30 ligações num dia movimentado, desde que o total dos últimos 3 dias não passe de 90.
-
-Conta toda ligação que sai pelo tronco individual, mesmo que o destino não atenda. Ligações bloqueadas antes de sair, por exemplo por falta de canal livre, não entram na conta.
+O limite é de 30 chamadas por dia, mas a contagem soma as últimas 72 horas. Assim a empresa tem flexibilidade: pode fazer mais de 30 ligações num dia movimentado, desde que o total dos últimos 3 dias não passe de 90. O que entra na contagem e como a janela anda estão em [Como funciona a janela de 72 horas](limites-planos-saida.md#como-funciona-a-janela-de-72-horas).
 
 ## Exceções
 
-- Ao atingir o limite, novas ligações externas não saem pelo tronco individual até que chamadas antigas deixem a janela de 72 horas. Se a empresa tiver outro serviço de saída contratado, a ligação pode seguir por ele.
+- Ao atingir o limite, novas ligações externas não saem pelo tronco individual até que chamadas antigas deixem a janela de 72 horas. A ligação pode seguir por outro serviço de saída contratado e compatível, como um plano ilimitado ou o tarifado, quando houver rota habilitada para ele (veja [Ao atingir um limite](limites-planos-saida.md#ao-atingir-um-limite)). Flexível e Flexível+ não convivem com o tronco individual.
 - Uma segunda ligação externa simultânea não sai pelo tronco individual, porque ele tem um único canal.
 - Falhas temporárias nos sistemas internos de cobrança ou contagem não bloqueiam ligações autorizadas pelo serviço contratado.
 
@@ -39,7 +44,6 @@ Uma empresa fictícia faz 20 ligações na segunda-feira e 20 na terça. Na quar
 ## Páginas relacionadas
 
 - [Limites dos planos de saída](limites-planos-saida.md)
-- [Telefonia](index.md)
-- [Wiki Sufficit](../../README.md)
-
-Última revisão: 30/10/2026. Área responsável: Telefonia.
+- [Saída de chamadas](index.md)
+- [Telefonia](../index.md)
+- [Wiki Sufficit](../../../README.md)

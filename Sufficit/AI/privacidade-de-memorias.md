@@ -1,10 +1,13 @@
 ---
-permalink: /AI/privacidade-de-memorias/
+title: "Privacidade de memórias"
+namespace: Sufficit.AI
+area: Sufficit AI
+revised: 2026-11-21
+redirect_from:
+  - /AI/privacidade-de-memorias/
 ---
 
 # Privacidade de memórias
-
-Namespace `Sufficit.AI`.
 
 No Genius, você pode pedir para lembrar uma preferência ou decisão. O Sufficit AI guarda a memória e usa sua conta autenticada para identificar o titular.
 
@@ -21,5 +24,3 @@ Em integrações, `contextId` identifica o contexto. `privacyLevel` controla a v
 O padrão privado vale para novas gravações nas integrações atualizadas do Sufficit AI. As memórias já gravadas conservam a visibilidade registrada.
 
 [Voltar ao índice Sufficit AI](index.md).
-
-Revisão em 21/11/2026. Área responsável: Sufficit AI.

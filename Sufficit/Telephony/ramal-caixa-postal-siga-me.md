@@ -1,6 +1,11 @@
-# Ramal, caixa postal e siga-me
+---
+title: "Ramal, caixa postal e siga-me"
+namespace: Sufficit.Telephony
+area: Telefonia
+revised: 2026-11-24
+---
 
-Namespace: `Sufficit.Telephony`
+# Ramal, caixa postal e siga-me
 
 ## Objetivo
 
@@ -45,5 +50,3 @@ gerente.
 - [Caixas postais](caixas-postais.md)
 - [Presença do ramal e "Não perturbe"](presenca-ramal.md)
 - [Voltar ao índice de Telefonia](index.md)
-
-Última revisão: 24/11/2026. Área responsável: Telefonia.

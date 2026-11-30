@@ -1,13 +1,14 @@
 ---
 title: Privacidade, atualizações e suporte no Genius
-permalink: /ai/genius/privacidade-e-suporte/
+namespace: Sufficit.AI.Genius
+area: Sufficit AI
+revised: 2026-11-26
 redirect_from:
+  - /ai/genius/privacidade-e-suporte/
   - /Genius/privacidade-e-suporte/
 ---
 
 # Privacidade, atualizações e suporte
-
-Namespace `Sufficit.AI.Genius`.
 
 ## Revisar o que será compartilhado
 
@@ -35,5 +36,3 @@ A disponibilidade da atualização depende da plataforma e do canal da instalaç
 Falhas inesperadas que interrompem a interface podem gerar um diagnóstico automático limitado. Esse diagnóstico usa dados técnicos e não inclui a conversa. O envio confirmado pelo botão de suporte tem alcance diferente.
 
 [Guia do Genius](index.md) · [Conversas e arquivos](conversas.md) · [Privacidade de memórias](../privacidade-de-memorias.md)
-
-Última revisão em 26/11/2026. Área responsável pelo conteúdo: Sufficit AI.

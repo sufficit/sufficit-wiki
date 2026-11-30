@@ -1,11 +1,13 @@
 ---
 title: Guia do Sufficit Fleet
-permalink: /ai/fleet/
+namespace: Sufficit.Fleet
+area: Sufficit Fleet
+revised: 2026-11-27
+redirect_from:
+  - /ai/fleet/
 ---
 
 # Guia do Sufficit Fleet
-
-Namespace `Sufficit.Fleet`.
 
 O Fleet organiza o trabalho de agentes. Você pode configurar agentes, acompanhar suas tarefas e definir quando eles participam de uma conversa. A disponibilidade dos canais depende da configuração da sua empresa e das permissões da sua conta.
 
@@ -50,5 +52,3 @@ Consulte as atividades geradas após a atualização.
 
 - [Sufficit AI](../AI/index.md)
 - [Guia do Genius](../AI/Genius/index.md)
-
-Revisado em 27/11/2026 pela equipe do Sufficit Fleet.

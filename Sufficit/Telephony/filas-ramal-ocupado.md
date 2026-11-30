@@ -1,6 +1,11 @@
-# Filas: ramal ocupado, sem resposta e sem aparelho
+---
+title: "Filas: ramal ocupado, sem resposta e sem aparelho"
+namespace: Sufficit.Telephony
+area: Telefonia
+revised: 2026-11-24
+---
 
-Namespace: `Sufficit.Telephony`
+# Filas: ramal ocupado, sem resposta e sem aparelho
 
 ## Objetivo
 
@@ -61,5 +66,3 @@ atendentes continuam recebendo. Depois disso a fila tenta o 6005 de novo.
 - [Ramal, caixa postal e siga-me](ramal-caixa-postal-siga-me.md)
 - [Gravação de chamadas](gravacao-chamadas.md)
 - [Voltar ao índice de Telefonia](index.md)
-
-Última revisão: 24/11/2026. Área responsável: Telefonia.

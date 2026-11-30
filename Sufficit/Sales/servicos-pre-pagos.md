@@ -1,8 +1,19 @@
+---
+title: "Serviços pré-pagos, limites e renovação"
+namespace: Sufficit.Sales
+area: Serviços
+revised: 2026-10-06
+pending:
+  - text: "Integração em validação desde 06/10/2026: depende de instalação, configuração e piloto."
+  - text: "Política de revogação e estorno: pendente."
+    section: "#pendências-e-recuperação"
+  - text: "Medição de operações de IA e mensagens: depende da definição das métricas comerciais."
+    section: "#pendências-e-recuperação"
+---
+
 # Serviços pré-pagos, limites e renovação
 
-Namespace: `Sufficit.Sales`.
 Disponibilidade: **em validação**. O backend possui implementação e testes isolados; a integração ainda depende de instalação, configuração e piloto. Esta página não afirma disponibilidade para clientes nem define o catálogo comercial definitivo.
-Última revisão das regras: 06/10/2026. Área responsável: Serviços.
 
 O serviço pré-pago permite comprar um período de uso com capacidades e franquias. Cada conta possui seu próprio contrato: um cliente pode ter várias contas cobradas separadamente. Serviços decide oferta e preço, Checkout confirma o pagamento e a aplicação utiliza os direitos autorizados.
 

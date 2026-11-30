@@ -1,2 +1,3 @@
-# Test-time dependencies for scripts/markdown_coverage.py (CI: .github/workflows/docs.yml).
+# Test-time dependencies for scripts/markdown_coverage.py and tests/ (CI: .github/workflows/docs.yml).
 markdown-it-py==3.0.0
+PyYAML==6.0.3

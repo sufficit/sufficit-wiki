@@ -67,7 +67,7 @@ Cada página de fluxo deve conter, proporcionalmente ao assunto:
 6. Exceções: bloqueios, mensagens, tentativa novamente e como obter ajuda.
 7. Exemplo fictício quando ajudar a compreensão.
 8. Fluxos relacionados e fontes públicas, quando houver.
-9. Data da última revisão e área responsável, sem contatos pessoais privados.
+9. Data da última revisão e área responsável, sem contatos pessoais privados, declaradas no cabeçalho da página (veja [Cabeçalho das páginas](#cabeçalho-das-páginas)).
 
 Não declare uma página revisada apenas por ter sido editada: revisão exige conferir as regras descritas. Diagramas Mermaid e tabelas são úteis quando esclarecem decisões, estados ou sequências.
 
@@ -89,19 +89,47 @@ A hierarquia de namespaces começa em `Sufficit/`, diretamente na raiz do reposi
 
 | Namespace | Diretório | Conteúdo |
 | --- | --- | --- |
-| `Sufficit.Sales` | `Sufficit/Sales/` | Contratação, catálogo, contratos, vigência e renovação de serviços. |
-| `Sufficit.Finance` | `Sufficit/Finance/` | Cobrança, pagamentos, créditos e conceitos financeiros. |
+| `Sufficit.Sales` | `Sufficit/Sales/` | Contratação, catálogo, contratos, vigência, renovação, recargas e validade de serviços. |
+| `Sufficit.Finance` | `Sufficit/Finance/` | Cobrança, pagamentos, créditos e conceitos financeiros (ainda sem páginas). |
 | `Sufficit.Telephony` | `Sufficit/Telephony/` | Funcionamento dos recursos de telefonia. |
+| `Sufficit.Telephony.Outbound` | `Sufficit/Telephony/Outbound/` | Serviços de saída de chamadas e seus limites. |
+| `Sufficit.Gateway` | `Sufficit/Gateway/` | Integrações; subnamespaces `WhatsApp` e `Zabbix`. |
+| `Sufficit.AI` | `Sufficit/AI/` | Sufficit AI; subnamespace `Genius`. |
+| `Sufficit.Fleet` | `Sufficit/Fleet/` | Agentes, modos de resposta e triagem do Hermes. |
 
-Exemplo de página: `Sufficit/Sales/renovacao-servicos.md`, identificada no conteúdo com `Namespace: Sufficit.Sales`. Esses caminhos ilustram a convenção; não indicam páginas já publicadas.
+Exemplo de página: `Sufficit/Sales/renovacao-servicos.md`, com `namespace: Sufficit.Sales` no cabeçalho. Esses caminhos ilustram a convenção; não indicam páginas já publicadas.
 
 Antes de adicionar um domínio ou subdomínio, confirme o namespace na implementação ou em uma decisão explícita do responsável. Não invente namespaces com base em um título de tela nem traduza `Sales` para `Vendas` ou `Finance` para `Financeiro` nos caminhos. Os títulos e explicações das páginas continuam em português.
 
 Use o namespace do domínio responsável pela regra, compartilhado entre as camadas do produto. Uma página sobre contratos pertence a `Sufficit.Sales`, mesmo que sua tela esteja implementada em uma camada Blazor. Documentação específica de uma biblioteca ou camada pode usar seu namespace real quando esse for o assunto.
 
-Fluxos que atravessam namespaces têm uma página canônica no domínio responsável pela ação principal e links para as regras dos outros domínios. Não duplique páginas em vários diretórios nem crie categorias paralelas fora dessa hierarquia para os mesmos assuntos. Cada página de produto deve indicar seu namespace.
+Fluxos que atravessam namespaces têm uma página canônica no domínio responsável pela ação principal e links para as regras dos outros domínios. Não duplique páginas em vários diretórios nem crie categorias paralelas fora dessa hierarquia para os mesmos assuntos. Uma regra é escrita uma vez, na página canônica; as demais páginas resumem em uma frase e apontam para a seção dela. Um índice pode listar páginas de outro namespace com a indicação do domínio, como o índice de saída de chamadas faz com o tronco tarifado.
 
 O índice geral é o `README.md` na raiz; índices de domínio ficam em `Sufficit/<domínio>/index.md`. AGENTS, planos e registros de manutenção não são páginas de domínio e ficam em seus locais próprios.
+
+### Cabeçalho das páginas
+
+Toda página em `Sufficit/` começa com um cabeçalho YAML (front matter). O layout mostra o namespace abaixo do título e a revisão no rodapé; não repita essas informações no texto.
+
+```yaml
+---
+title: "Título igual ao da página"
+namespace: Sufficit.Telephony        # igual ao caminho da pasta
+area: Telefonia                      # área responsável
+revised: 2026-11-30                  # data em que as regras foram conferidas
+revision_note: "opcional: limites da revisão"
+pending:                             # opcional
+  - text: "Recurso X: planejado."
+    section: "#disponibilidade"      # âncora da seção que explica o item
+redirect_from:                       # endereços antigos, nunca remover
+  - /Sufficit/Telephony/pagina-antiga.html
+---
+```
+
+- O endereço público é o caminho do arquivo (`Sufficit/Telephony/caixas-postais.md` → `/Sufficit/Telephony/caixas-postais.html`). Não use `permalink`.
+- Ao mover ou renomear uma página, acrescente o endereço antigo em `redirect_from`. O redirecionamento (`_layouts/redirect.html`) preserva a âncora do link.
+- `pending` lista o que a página declara como planejado, em validação ou limitado. A página [Pendências e recursos em validação](https://github.com/sufficit/sufficit-wiki/blob/main/pendencias.md) é gerada a partir desses itens; o texto completo fica na própria página. Remova o item quando o recurso for entregue e a página revisada.
+- `tests/test_page_metadata.py` valida os campos, o namespace pelo caminho, a ausência de `permalink`, um único título por página e as âncoras de `pending`.
 
 Planos de execução, quando solicitados ou necessários, ficam em `docs/PLAN-*.md`, nunca na raiz, e são listados com link relativo nesta seção enquanto existirem; plano concluído vira registro em `docs/activities/` e deixa de existir. Registros de atividade seguem a convenção local em `docs/activities/`. Esses arquivos também são públicos e devem obedecer às mesmas restrições; não transforme a wiki em arquivo de tarefas internas. Confira as convenções existentes antes de criar novos documentos.
 
@@ -124,7 +152,7 @@ Outros sistemas leem a wiki. Antes de mudar algum item da coluna "Depende de", a
 | Consumidor | Onde está | Depende de |
 | --- | --- | --- |
 | Skill [`sufficit-wiki`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki) dos agentes | `sufficit-ai-skills`: `skills/sufficit/sufficit-wiki/scripts/search.mjs` e `SKILL.md` | Caminho `/pagefind/pagefind.js`, API JavaScript do Pagefind (versão em `pages.yml`), marcadores `data-pagefind-body` e `data-pagefind-meta="title"` do layout, domínio `wiki.sufficit.com.br`. |
-| Assistente de triagem da wiki no Hermes (Fleet) | `sufficit-fleet`: `runtime/Hermes/HermesWikiAssist.cs` | Árvore do GitHub e arquivos `.md` crus deste repositório, páginas em `Sufficit/**/*.md` (sem `index.md`) e URL pública montada como `<caminho>.html`. Esse assistente ignora `permalink:`, então as páginas com endereço próprio (AI, Genius, Fleet) geram link inválido. |
+| Assistente de triagem da wiki no Hermes (Fleet) | `sufficit-fleet`: `runtime/Hermes/HermesWikiAssist.cs` | Árvore do GitHub e arquivos `.md` crus deste repositório, páginas em `Sufficit/**/*.md` (sem `index.md`) e URL pública montada como `<caminho>.html`. Como o endereço público é o caminho do arquivo, sem `permalink`, as URLs montadas por ele coincidem com as publicadas. |
 | Links para páginas e âncoras | `sufficit-ai-skills` (referências das skills de telefonia e API), `sufficit-blazor` (tela de variáveis do ramal), `sufficit-fleet` (`AGENTS.md`, `docs/`), `sufficit-ai` e `sufficit-ai-genius` (`docs/`) | Caminho da página e texto dos títulos (as âncoras vêm deles). |
 | Domínio | `sufficit-services-dns` | `CNAME` deste repositório e GitHub Pages com fonte "GitHub Actions". |
 

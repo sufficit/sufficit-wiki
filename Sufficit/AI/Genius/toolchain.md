@@ -1,13 +1,14 @@
 ---
 title: Genius | GitHub CLI e Radicle
-permalink: /ai/genius/toolchain/
+namespace: Sufficit.AI.Genius
+area: Sufficit AI
+revised: 2026-11-26
 redirect_from:
+  - /ai/genius/toolchain/
   - /Genius/toolchain/
 ---
 
 # Genius — GitHub CLI e Radicle
-
-Namespace `Sufficit.AI.Genius`.
 
 Use o GitHub CLI (`gh`) para consultar repositórios, issues e pull requests do GitHub. Use o Radicle (`rad`) para trabalhar com repositórios da rede Radicle. O Genius oferece os dois como plugins no catálogo. Este manual mostra como instalar os plugins, escolher onde os comandos rodam, verificar a instalação e retirar permissões.
 
@@ -119,5 +120,3 @@ Em um executor próprio compatível, a mudança se aplica à seleção usada par
 Se o problema continuar, informe ao suporte a versão do Genius, o tipo de dispositivo da sessão, o estado dos plugins e a saída dos comandos de verificação. Remova nomes de repositórios privados, dados de conta e credenciais antes de compartilhar.
 
 [Voltar ao guia do Genius](index.md) · [Manual oficial do GitHub CLI](https://cli.github.com/manual/gh_api) · [Documentação do Radicle](https://radicle.dev/guides/user)
-
-Última revisão em 26/11/2026. Área responsável pelo conteúdo: Sufficit AI.

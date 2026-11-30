@@ -1,6 +1,22 @@
-# Alertas de monitoramento por ligação e WhatsApp
+---
+title: "Alertas de monitoramento por ligação e WhatsApp"
+namespace: Sufficit.Gateway.Zabbix
+area: Integrações e Telefonia
+revised: 2026-10-14
+revision_note: "Revisão por conferência da implementação; não foi realizado teste em ambiente de cliente."
+pending:
+  - text: "Confirmação do alerta por tecla: pendente no fluxo padrão."
+    section: "#objetivo-e-disponibilidade"
+  - text: "Bina do cadastro do gateway: não transmitida ao disparo padrão."
+    section: "#objetivo-e-disponibilidade"
+  - text: "Supressão de alertas repetidos pela janela do gateway: não aplicada."
+    section: "#objetivo-e-disponibilidade"
+  - text: "WhatsApp a partir do mesmo alerta: exige integração adicional."
+    section: "#whatsapp-e-usuário-observador"
+  - text: "Página revisada em 14/10/2026 sem teste em ambiente de cliente; precisa de nova conferência."
+---
 
-Namespace: `Sufficit.Gateway.Zabbix`.
+# Alertas de monitoramento por ligação e WhatsApp
 
 ## Objetivo e disponibilidade
 
@@ -87,7 +103,7 @@ Existe proteção pontual contra disparos muito próximos ao mesmo destino no se
 
 ## WhatsApp e usuário observador
 
-A Sufficit possui integração WhatsApp via Quepasa, separada do gateway Zabbix. Na implementação avaliada, receber um alerta Zabbix não envia automaticamente uma mensagem WhatsApp.
+A Sufficit possui integração WhatsApp via [QuePasa](../WhatsApp/o-que-e-quepasa.md), separada do gateway Zabbix. Na implementação avaliada, receber um alerta Zabbix não envia automaticamente uma mensagem WhatsApp.
 
 Uma saída dedicada a esses avisos precisa de canal configurado, credencial de automação, destinatários e uma integração que faça o envio. Confirme com a equipe responsável a disponibilidade, os limites e as condições do canal antes da ativação.
 
@@ -133,5 +149,3 @@ O teste deve demonstrar que a ligação toca, a mensagem pode ser ouvida, a bina
 - [Integrações Zabbix](index.md).
 - [Integrações Sufficit](../index.md).
 - [Índice geral da wiki](../../../README.md).
-
-Última revisão: **14/10/2026**, por conferência da implementação. Área responsável: Integrações e Telefonia. Não foi realizado teste em ambiente de cliente nesta revisão.

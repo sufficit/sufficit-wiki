@@ -1,6 +1,14 @@
-# Caixas postais: gravação e recebimento de recados
+---
+title: "Caixas postais: gravação e recebimento de recados"
+namespace: Sufficit.Telephony
+area: Telefonia e notificações
+revised: 2026-11-24
+pending:
+  - text: "Não há menu ou código confirmado para ouvir recados por telefone; o recado é ouvido no canal que recebeu a notificação."
+    section: "#como-ouvir-um-recado"
+---
 
-Namespace: `Sufficit.Telephony`
+# Caixas postais: gravação e recebimento de recados
 
 A caixa postal recebe um recado de voz de quem liga. O recado é encaminhado aos contatos de notificação configurados para aquela caixa. **O envio por WhatsApp faz parte desse funcionamento**, quando há um destinatário válido nesse canal e a integração está habilitada.
 
@@ -60,5 +68,3 @@ Ao explicar o recurso, consulte a configuração da empresa. Se não houver aces
 - [Gravação de chamadas](gravacao-chamadas.md)
 - [Telefonia](index.md)
 - [Wiki Sufficit](../../README.md)
-
-Última revisão: 24/11/2026. Área responsável: Telefonia e notificações.

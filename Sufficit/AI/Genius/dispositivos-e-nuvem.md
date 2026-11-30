@@ -1,13 +1,17 @@
 ---
 title: Dispositivos e conversas na nuvem no Genius
-permalink: /ai/genius/dispositivos-e-nuvem/
+namespace: Sufficit.AI.Genius
+area: Sufficit AI
+revised: 2026-11-26
 redirect_from:
+  - /ai/genius/dispositivos-e-nuvem/
   - /Genius/dispositivos-e-nuvem/
+pending:
+  - text: "Android (verificado até a versão 0.184.0): conversa iniciada no celular ainda não migra para a nuvem."
+    section: "#migrar-uma-conversa-existente"
 ---
 
 # Dispositivos e conversas na nuvem
-
-Namespace `Sufficit.AI.Genius`.
 
 O **Dispositivo da sessão** indica onde o agente executa as ferramentas. Você pode ler uma conversa pelo celular enquanto o agente trabalha em outro computador. A disponibilidade de arquivos, navegador e comandos segue o dispositivo que executa a sessão e as permissões que ele oferece.
 
@@ -52,5 +56,3 @@ Nas versões Android verificadas até 26/11/2026, incluindo a versão `0.184.0`,
 - Se a mensagem ainda estiver aguardando confirmação de entrega, confira o estado da conversa e da fila antes de enviar outra cópia.
 
 [Guia do Genius](index.md) · [Conversas e arquivos](conversas.md) · [Ferramentas e permissões](ferramentas-e-permissoes.md)
-
-Última revisão em 26/11/2026. Área responsável pelo conteúdo: Sufficit AI.

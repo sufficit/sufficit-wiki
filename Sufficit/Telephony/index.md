@@ -1,19 +1,39 @@
-# Telefonia
+---
+title: "Telefonia"
+namespace: Sufficit.Telephony
+area: Telefonia
+revised: 2026-11-30
+---
 
-Namespace: `Sufficit.Telephony`
+# Telefonia
 
 Guias de funcionamento dos recursos de telefonia. Cada página informa suas condições de disponibilidade e configuração.
 
+## Ramal
+
+- [Ramal, caixa postal e siga-me](ramal-caixa-postal-siga-me.md)
+- [Presença do ramal e "Não perturbe"](presenca-ramal.md)
+- [Gravação de chamadas](gravacao-chamadas.md)
+
+## Recados
+
 - [Caixas postais: gravação e recebimento de recados](caixas-postais.md)
-- [Chamadas simultâneas no 0800](chamadas-simultaneas-0800.md)
+
+## Filas e entrada de chamadas
+
 - [Filas: ramal ocupado, sem resposta e sem aparelho](filas-ramal-ocupado.md)
 - [Saudação da fila de espera](saudacao-da-fila.md)
-- [Gravação de chamadas](gravacao-chamadas.md)
-- [Limites dos planos de saída](limites-planos-saida.md)
-- [Presença do ramal e "Não perturbe"](presenca-ramal.md)
-- [Ramal, caixa postal e siga-me](ramal-caixa-postal-siga-me.md)
-- [Servidores de voz](servidores-voz.md)
-- [Tronco individual](tronco-individual.md)
-- [Voltar à Wiki Sufficit](../../README.md)
+- [Chamadas simultâneas no 0800](chamadas-simultaneas-0800.md)
+- [Chamadas recebidas pelo WhatsApp](../Gateway/WhatsApp/chamadas-whatsapp.md) — em Integrações.
 
-Última revisão em 25/11/2026. Área responsável pela página: Telefonia.
+## Saída de chamadas
+
+- [Saída de chamadas](Outbound/index.md) — índice de `Sufficit.Telephony.Outbound`.
+- [Limites dos planos de saída](Outbound/limites-planos-saida.md)
+- [Tronco individual](Outbound/tronco-individual.md)
+
+## Servidores e aparelhos
+
+- [Servidores de voz](servidores-voz.md)
+
+[Voltar à Wiki Sufficit](../../README.md)

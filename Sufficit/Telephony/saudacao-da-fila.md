@@ -1,6 +1,11 @@
-# Saudação da fila de espera
+---
+title: "Saudação da fila de espera"
+namespace: Sufficit.Telephony
+area: Telefonia
+revised: 2026-11-26
+---
 
-Namespace: `Sufficit.Telephony`
+# Saudação da fila de espera
 
 A saudação apresenta o atendimento antes de os ramais começarem a tocar. A fila registra a entrada assim que recebe a chamada. O tempo total na linha inclui a saudação, a espera e a conversa, quando houver atendimento.
 
@@ -29,7 +34,8 @@ Se a entrada tiver apenas um canal, a saudação também ocupa esse canal.
 
 Um anúncio colocado antes da fila pertence ao plano de entrada. O áudio toca antes de o sistema registrar a entrada na fila. Use a saudação da própria fila quando precisar medir a entrada antes de tocar o áudio.
 
+## Páginas relacionadas
+
 - [Chamadas simultâneas no 0800](chamadas-simultaneas-0800.md)
 - [Filas: ramal ocupado, sem resposta e sem aparelho](filas-ramal-ocupado.md)
-
-Última revisão em 26/11/2026. Área responsável pela página: Telefonia.
+- [Voltar ao índice de Telefonia](index.md)

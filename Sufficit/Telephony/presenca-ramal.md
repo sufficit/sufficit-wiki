@@ -1,6 +1,18 @@
-# Presença do ramal e "Não perturbe"
+---
+title: "Presença do ramal e \"Não perturbe\""
+namespace: Sufficit.Telephony
+area: Telefonia
+revised: 2026-11-24
+pending:
+  - text: "Aplicativo Sufficit Phone alterando a presença: planejado."
+    section: "#disponibilidade"
+  - text: "Presença vista pelos colegas na tecla de monitoramento (BLF) do telefone: planejado."
+    section: "#disponibilidade"
+  - text: "Ausências (ausente, ocupado, ausência prolongada) ainda recebem chamadas de fila; o comportamento será reavaliado."
+    section: "#estados-de-presença"
+---
 
-Namespace: `Sufficit.Telephony`
+# Presença do ramal e "Não perturbe"
 
 ## Objetivo
 
@@ -108,5 +120,3 @@ deixam de oferecer chamadas até ela voltar para "Disponível".
 - [Gravação de chamadas](gravacao-chamadas.md)
 - [Ramal, caixa postal e siga-me](ramal-caixa-postal-siga-me.md)
 - [Voltar ao índice de Telefonia](index.md)
-
-Última revisão: 24/11/2026. Área responsável: Telefonia.

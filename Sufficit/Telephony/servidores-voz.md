@@ -1,6 +1,16 @@
-# Servidores de voz
+---
+title: "Servidores de voz"
+namespace: Sufficit.Telephony
+area: Telefonia
+revised: 2026-11-21
+pending:
+  - text: "Redirecionamento automático e escolha do servidor mais próximo em voip.sufficit.com.br: previsto; hoje o endereço aponta para um único servidor."
+    section: "#disponibilidade"
+  - text: "Modo de áudio pelo servidor do registro sem opção no painel; o ajuste é feito pelo suporte."
+    section: "#ajuste-por-ramal-ou-por-cliente"
+---
 
-Namespace: `Sufficit.Telephony`
+# Servidores de voz
 
 A telefonia Sufficit roda em três servidores de voz, em locais diferentes. Esta página explica qual endereço usar, o que cada servidor faz e o que acontece quando um aparelho está registrado em um servidor e a chamada chega por outro.
 
@@ -78,7 +88,5 @@ Um ramal fictício está registrado no `eveo-voip`. Uma ligação de fora chega 
 ## Páginas relacionadas
 
 - [Gravação de chamadas](gravacao-chamadas.md)
-- [Tronco individual](tronco-individual.md)
+- [Tronco individual](Outbound/tronco-individual.md)
 - [Voltar à Telefonia](index.md)
-
-Última revisão: 21/11/2026. Área responsável: Telefonia.

@@ -5,7 +5,8 @@
   .github/workflows/pages.yml; only the page content (data-pagefind-body) is
   indexed, so the site title and the search box never match a query.
   Consumers: the sufficit-wiki agent skill reads data-pagefind-body and the
-  title meta through the published index (see "Quem depende da wiki" in
+  title meta through the published index (page.namespace is also a
+  Pagefind filter) (see "Quem depende da wiki" in
   AGENTS.md); keep both markers or update that skill in the same delivery.
   Last modified: 2026-11-30
 {%- endcomment -%}
@@ -38,8 +39,25 @@
       {%- if search_title and search_title != "" %}
       <span hidden data-pagefind-meta="title">{{ search_title | escape }}</span>
       {%- endif %}
-      <div data-pagefind-body>
-      {{ content }}
+      {%- capture page_meta -%}
+        {%- if page.namespace -%}
+        <p class="wiki-meta">Namespace: <code data-pagefind-filter="namespace">{{ page.namespace }}</code></p>
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- comment -%} Aggregated pages (search: false) stay out of the index to avoid duplicate hits. {%- endcomment -%}
+      <div{% unless page.search == false %} data-pagefind-body{% endunless %}>
+      {%- if content contains "</h1>" -%}
+        {%- assign heading = content | split: "</h1>" | first | append: "</h1>" -%}
+        {{ heading }}
+        {{ page_meta }}
+        {{ content | remove_first: heading }}
+      {%- else -%}
+        {{ page_meta }}
+        {{ content }}
+      {%- endif -%}
+      {%- if page.revised %}
+      <p class="wiki-revision">Última revisão: {{ page.revised | date: "%d/%m/%Y" }}.{% if page.area %} Área responsável: {{ page.area }}.{% endif %}{% if page.revision_note %} {{ page.revision_note }}{% endif %}</p>
+      {%- endif %}
       </div>
 
       {% if site.github.private != true and site.github.license %}

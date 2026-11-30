@@ -1,6 +1,14 @@
-# Chamadas recebidas pelo WhatsApp
+---
+title: "Chamadas recebidas pelo WhatsApp"
+namespace: Sufficit.Gateway.WhatsApp
+area: Telefonia
+revised: 2026-11-25
+pending:
+  - text: "Chamadas de WhatsApp não enviam teclas (DTMF); o destino não pode depender de URA."
+    section: "#chamadas-de-whatsapp-não-enviam-teclas-dtmf"
+---
 
-Namespace: `Sufficit.Gateway.WhatsApp`
+# Chamadas recebidas pelo WhatsApp
 
 ## Objetivo
 
@@ -86,5 +94,3 @@ e segue para a caixa postal "Recados".
 - [Caixas postais](../../Telephony/caixas-postais.md)
 - [Filas: ramal ocupado, sem resposta e sem aparelho](../../Telephony/filas-ramal-ocupado.md)
 - [Voltar ao índice do WhatsApp](index.md)
-
-Última revisão: 25/11/2026. Área responsável: Telefonia.

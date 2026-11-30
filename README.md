@@ -4,36 +4,27 @@ Base pública de conhecimento do CRM/ERP Sufficit, um produto em desenvolvimento
 
 Este repositório centraliza documentação em Markdown sobre fluxos de negócio, funcionalidades, conceitos e regras de funcionamento para clientes, potenciais clientes, parceiros, integradores e equipes de suporte.
 
-## Conteúdo previsto
+## Conteúdo
 
-- [Sufficit AI e privacidade de memórias](Sufficit/AI/index.md).
-- [Guia do Genius](Sufficit/AI/Genius/index.md) — conversas, arquivos, dispositivos, nuvem e ferramentas.
-- [Guia do Fleet](Sufficit/Fleet/index.md) — agentes e modos de resposta no WhatsApp.
-- [Telefonia e caixas postais](Sufficit/Telephony/index.md).
-- [Contratação e controle de serviços](Sufficit/Sales/index.md).
-- [Chamadas recebidas pelo WhatsApp](Sufficit/Gateway/WhatsApp/chamadas-whatsapp.md).
-- [Alertas de monitoramento por ligação e WhatsApp](Sufficit/Gateway/Zabbix/alertas-monitoramento.md).
-- Renovação e recorrência.
-- Cobrança, pagamentos e créditos.
-- Cancelamento, estados e permissões funcionais.
-- Integrações públicas, exemplos e perguntas frequentes.
+| Domínio | Namespace | Assuntos |
+| --- | --- | --- |
+| [Telefonia](Sufficit/Telephony/index.md) | `Sufficit.Telephony` | Ramal, presença, gravação, caixas postais, filas, 0800 e servidores de voz. |
+| [Saída de chamadas](Sufficit/Telephony/Outbound/index.md) | `Sufficit.Telephony.Outbound` | Limites dos planos, tronco individual e tarifado. |
+| [Serviços e contratação](Sufficit/Sales/index.md) | `Sufficit.Sales` | Serviços pré-pagos, recargas, validade e compromisso. |
+| [Integrações](Sufficit/Gateway/index.md) | `Sufficit.Gateway` | [WhatsApp](Sufficit/Gateway/WhatsApp/index.md) (`Sufficit.Gateway.WhatsApp`) e [Zabbix](Sufficit/Gateway/Zabbix/index.md) (`Sufficit.Gateway.Zabbix`). |
+| [Sufficit AI](Sufficit/AI/index.md) | `Sufficit.AI` | Privacidade de memórias e o [Guia do Genius](Sufficit/AI/Genius/index.md) (`Sufficit.AI.Genius`). |
+| [Sufficit Fleet](Sufficit/Fleet/index.md) | `Sufficit.Fleet` | Agentes, modos de resposta no WhatsApp e triagem do Hermes. |
+| Financeiro | `Sufficit.Finance` | Ainda sem páginas: cobrança, pagamentos e créditos. |
 
-A base está em estruturação. Esta lista indica os temas previstos; não afirma disponibilidade de funcionalidades no produto. Cada página deverá informar suas condições de disponibilidade e última revisão.
+Ainda sem páginas: catálogo e contratos, renovação e recorrência em geral, cancelamento, estados e permissões funcionais, integrações públicas com exemplos e perguntas frequentes. Esta lista não afirma disponibilidade de funcionalidades no produto.
+
+[Pendências e recursos em validação](pendencias.md) reúne o que as páginas declaram como planejado, em validação ou com limitação conhecida.
+
+Use a caixa **Buscar na wiki**, no topo de cada página, para procurar em todo o conteúdo.
 
 ## Organização por namespaces
 
-A documentação segue os namespaces do produto. Cada segmento corresponde a um diretório diretamente na raiz do repositório, preservando o nome e a capitalização. O `README.md` é o índice geral:
-
-| Namespace | Caminho previsto | Assuntos |
-| --- | --- | --- |
-| `Sufficit.AI` | `Sufficit/AI/` | Memórias, privacidade e Genius. |
-| `Sufficit.Fleet` | `Sufficit/Fleet/` | Agentes e modos de resposta no WhatsApp. |
-| `Sufficit.Sales` | `Sufficit/Sales/` | Catálogo, contratos, contratação e renovação. |
-| `Sufficit.Finance` | `Sufficit/Finance/` | Cobrança, pagamentos e créditos. |
-| `Sufficit.Gateway` | `Sufficit/Gateway/` | Integrações; condições de uso e ativação. |
-| `Sufficit.Telephony` | `Sufficit/Telephony/` | Recursos e funcionamento da telefonia. |
-
-O domínio Sales possui documentação de serviços pré-pagos em validação; Gateway documenta alertas Zabbix e suas condições de ativação. Telefonia documenta gravação de chamadas, recebimento de recados por caixa postal, presença do ramal e "Não perturbe", o tronco individual e os servidores de voz. Os demais caminhos indicam a organização prevista. Novos domínios e subdomínios devem corresponder a namespaces existentes. Os títulos e textos continuam em português, e cada página informa seu namespace.
+A documentação segue os namespaces do produto. Cada segmento corresponde a um diretório a partir de `Sufficit/`, preservando o nome e a capitalização, e o endereço de cada página é o caminho do arquivo. Os títulos e textos ficam em português; o namespace, a data da última revisão e a área responsável vêm do cabeçalho da página.
 
 ## Contribuições
 

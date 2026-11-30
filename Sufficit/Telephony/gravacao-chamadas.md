@@ -1,6 +1,11 @@
-# Gravação de chamadas
+---
+title: "Gravação de chamadas"
+namespace: Sufficit.Telephony
+area: Telefonia
+revised: 2026-11-04
+---
 
-Namespace: `Sufficit.Telephony`
+# Gravação de chamadas
 
 As chamadas atendidas pelos ramais da empresa são gravadas automaticamente. A gravação vem **ligada por padrão** em todo ramal e só deixa de acontecer quando a própria empresa a desliga naquele ramal.
 
@@ -25,7 +30,7 @@ Para ligar ou desligar a gravação de um ramal, é necessário acesso à empres
 
 Nas ligações recebidas, o áudio é registrado a partir do momento em que a conversa é estabelecida; o tempo de espera e o toque não fazem parte da gravação. Nas ligações feitas para fora, a gravação começa já na discagem e pode incluir o toque e mensagens da operadora, mesmo que a ligação conste como não atendida ou ocupada.
 
-As operadoras no Brasil tratam a caixa postal de formas diferentes, e o sistema não consegue identificá-la. Por isso, uma ligação para fora que caiu na caixa postal costuma constar como atendida no histórico, e a gravação traz a mensagem da operadora.
+A caixa postal da operadora consta como atendida (veja a tabela) porque as operadoras no Brasil a tratam de formas diferentes, e o sistema não consegue identificá-la.
 
 ## Ligar ou desligar a gravação de um ramal
 
@@ -60,5 +65,3 @@ Uma empresa fictícia decide não gravar o ramal da recepção. A gestora abre o
 - [Caixas postais: gravação e recebimento de recados](caixas-postais.md)
 - [Telefonia](index.md)
 - [Wiki Sufficit](../../README.md)
-
-Última revisão: 04/11/2026. Área responsável: Telefonia.

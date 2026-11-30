@@ -1,6 +1,11 @@
-# Tronco tarifado: recargas, validade e compromisso
+---
+title: "Tronco tarifado: recargas, validade e compromisso"
+namespace: Sufficit.Sales
+area: Gestão de serviços e telefonia
+revised: 2026-11-06
+---
 
-Namespace: `Sufficit.Sales`.
+# Tronco tarifado: recargas, validade e compromisso
 
 ## Disponibilidade
 
@@ -54,5 +59,3 @@ Substituições que afetem cobertura já faturada ou recursos vinculados exigem 
 não há estorno automático. Alterar a configuração não reescreve o histórico.
 
 Relacionado: [Serviços pré-pagos](servicos-pre-pagos.md).
-
-Revisão das regras: 06/11/2026. Área: gestão de serviços e telefonia.

@@ -1,6 +1,11 @@
-# Serviços e contratação
+---
+title: "Serviços e contratação"
+namespace: Sufficit.Sales
+area: Serviços
+revised: 2026-11-30
+---
 
-Namespace: `Sufficit.Sales`.
+# Serviços e contratação
 
 - [Serviços pré-pagos, limites e renovação](servicos-pre-pagos.md) — integração em validação; regras e condições de ativação.
 

@@ -1,13 +1,14 @@
 ---
 title: Ferramentas, integrações e permissões no Genius
-permalink: /ai/genius/ferramentas-e-permissoes/
+namespace: Sufficit.AI.Genius
+area: Sufficit AI
+revised: 2026-11-26
 redirect_from:
+  - /ai/genius/ferramentas-e-permissoes/
   - /Genius/ferramentas-e-permissoes/
 ---
 
 # Ferramentas, integrações e permissões
-
-Namespace `Sufficit.AI.Genius`.
 
 O agente consulta o catálogo para descobrir os recursos disponíveis para uma tarefa. A disponibilidade pode mudar conforme o dispositivo da sessão, o que estiver instalado e a autorização da sua conta. Confira o dispositivo antes de conectar uma integração ou autorizar uma operação.
 
@@ -51,5 +52,3 @@ Em um desktop compatível, o Genius pode usar uma extensão de navegador para tr
 Confirme se você está na conversa e no dispositivo esperados. Depois confira se a ferramenta está instalada, se a integração tem conexão e se sua conta tem permissão para a tarefa. Para ajudar o suporte, informe o nome do recurso, o dispositivo da sessão e a mensagem exibida, sem compartilhar senhas ou tokens.
 
 [Guia do Genius](index.md) · [Dispositivos e nuvem](dispositivos-e-nuvem.md) · [Privacidade e suporte](privacidade-e-suporte.md)
-
-Última revisão em 26/11/2026. Área responsável pelo conteúdo: Sufficit AI.

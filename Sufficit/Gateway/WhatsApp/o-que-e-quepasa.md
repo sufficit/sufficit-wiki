@@ -1,6 +1,11 @@
-# O que é o QuePasa?
+---
+title: "O que é o QuePasa?"
+namespace: Sufficit.Gateway.WhatsApp
+area: Telefonia
+revised: 2026-11-25
+---
 
-Namespace: `Sufficit.Gateway.WhatsApp`
+# O que é o QuePasa?
 
 O QuePasa é um gateway que conecta um número de WhatsApp a sistemas de
 atendimento e automação. Na Sufficit, ele pode conectar o número ao Hermes
@@ -17,5 +22,3 @@ central telefônica da Sufficit quando a rota de chamadas estiver habilitada.
 
 - [Chamadas recebidas pelo WhatsApp](chamadas-whatsapp.md)
 - [Voltar ao índice do WhatsApp](index.md)
-
-Última revisão em 25/11/2026. Área responsável pela página: Telefonia.

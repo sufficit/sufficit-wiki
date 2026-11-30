@@ -1,6 +1,18 @@
-# Limites dos planos de saída de chamadas
+---
+title: "Limites dos planos de saída de chamadas"
+namespace: Sufficit.Telephony.Outbound
+area: Telefonia
+revised: 2026-11-05
+redirect_from:
+  - /Sufficit/Telephony/limites-planos-saida.html
+pending:
+  - text: "Alerta de referência dos planos ilimitados: depende da versão."
+    section: "#planos-e-limites"
+  - text: "Limite do plano Livre: aplicação não confirmada em todas as versões."
+    section: "#planos-e-limites"
+---
 
-Namespace: `Sufficit.Telephony`
+# Limites dos planos de saída de chamadas
 
 Compare a quantidade de ligações admitidas e o número de ligações simultâneas de cada plano. A empresa precisa ter o serviço contratado e habilitado; a disponibilidade de cada modalidade depende do catálogo utilizado na contratação.
 
@@ -8,12 +20,12 @@ Compare a quantidade de ligações admitidas e o número de ligações simultân
 
 | Plano | Canais simultâneos | Limite de tentativas de saída | Regra e disponibilidade |
 | --- | ---: | --- | --- |
-| Individual (SINGLE) | 1 | 90 nas últimas 72 horas | Disponível; equivale à referência de 30 por dia, com flexibilidade entre os dias. |
+| Individual (SINGLE) | 1 | 90 nas últimas 72 horas | Disponível; equivale à referência de 30 por dia, com flexibilidade entre os dias. Detalhes: [Tronco individual](tronco-individual.md). |
 | Flexível (FLEX) | 4 | 210 nas últimas 72 horas | Modalidade do catálogo novo; referência de 70 por dia. É distinta do Flexível+. |
 | Flexível+ (FLEX+) | 4 | 450 nas últimas 72 horas | Preserva o patamar do antigo Compartilhado; referência de 150 por dia. |
 | Fixo ilimitado | 1 por assinatura/canal contratado | Sem teto de quantidade de tentativas | Referência de alerta prevista: 50 chamadas/dia. Não é franquia de bloqueio; a disponibilidade do alerta depende da versão. |
 | Móvel ilimitado | 1 por assinatura/canal contratado | Sem teto de quantidade de tentativas | Referência de alerta prevista: 50 chamadas/dia. Não é franquia de bloqueio; a disponibilidade do alerta depende da versão. |
-| Tarifado (BILLED) | Conforme contratação; padrão operacional de 10 | Sem franquia fixa de quantidade de tentativas | Consumo cobrado por tempo, conforme tarifa e condições de crédito aplicáveis. |
+| Tarifado (BILLED) | Conforme contratação; padrão operacional de 10 | Sem franquia fixa de quantidade de tentativas | Consumo cobrado por tempo, conforme tarifa e condições de crédito aplicáveis. Recargas e validade: [Tronco tarifado](../../Sales/tronco-tarifado.md). |
 | Livre (FREE) | 1 | Referência prevista de 10 nas últimas 24 horas | A aplicação desse limite não está confirmada em todas as versões; não usar como garantia de disponibilidade ou bloqueio. |
 
 Individual, Flexível e Flexível+ não têm franquia de minutos de fala nesta regra; o controle descrito é de tentativas e canais. Destinos habilitados, crédito e demais condições do contrato continuam aplicáveis. Nos ilimitados, os destinos dependem da modalidade contratada: fixos ou móveis e eventuais destinos adicionais habilitados.
@@ -36,14 +48,13 @@ Conta a tentativa admitida e encaminhada pelo tronco, inclusive quando o destino
 
 ## Ao atingir um limite
 
-Novas saídas podem ser recusadas por falta de canal disponível ou por atingir o limite da janela. Outro serviço de saída contratado pode ser utilizado quando houver uma rota habilitada para ele; isso não é automático em toda contratação.
+Novas saídas podem ser recusadas por falta de canal disponível ou por atingir o limite da janela. Outro serviço de saída contratado pode ser utilizado quando houver uma rota habilitada para ele; isso não é automático em toda contratação. O tronco individual não convive com Flexível ou Flexível+ na mesma empresa, mas pode conviver com planos ilimitados, livre ou tarifado.
 
 Para conferir uma divergência, consulte o plano, os canais e a janela de utilização. Informe ao suporte o horário da tentativa e o serviço contratado. Um relatório de chamadas atendidas, isoladamente, não reproduz a contagem de tentativas admitidas.
 
 ## Páginas relacionadas
 
 - [Tronco individual](tronco-individual.md)
-- [Telefonia](index.md)
-- [Wiki Sufficit](../../README.md)
-
-Última revisão: 05/11/2026. Área responsável: Telefonia.
+- [Saída de chamadas](index.md)
+- [Telefonia](../index.md)
+- [Wiki Sufficit](../../../README.md)

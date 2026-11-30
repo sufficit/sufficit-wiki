@@ -1,13 +1,14 @@
 ---
 title: Conversas, contexto e arquivos no Genius
-permalink: /ai/genius/conversas/
+namespace: Sufficit.AI.Genius
+area: Sufficit AI
+revised: 2026-11-26
 redirect_from:
+  - /ai/genius/conversas/
   - /Genius/conversas/
 ---
 
 # Conversas, contexto e arquivos
-
-Namespace `Sufficit.AI.Genius`.
 
 Use uma conversa para manter as mensagens, as referências e os resultados de um trabalho. Entre no Genius com sua conta Sufficit e escolha o dispositivo antes de começar. Uma conversa aberta em outro dispositivo mantém o ambiente em que ela roda.
 
@@ -57,5 +58,3 @@ Nas versões compatíveis, abra **Objetivo** na conversa e informe o resultado e
 Use **Pausar** para interromper o avanço e retomar depois. Use **Cancelar** quando quiser encerrar o objetivo. Se precisar interromper uma execução ocupada, prefira o controle visual da conversa. Comandos digitados no chat podem aguardar na fila.
 
 [Guia do Genius](index.md) · [Dispositivos e nuvem](dispositivos-e-nuvem.md) · [Privacidade e suporte](privacidade-e-suporte.md)
-
-Última revisão em 26/11/2026. Área responsável pelo conteúdo: Sufficit AI.

@@ -10,15 +10,15 @@ WORKFLOW = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
 
 class LayoutTests(unittest.TestCase):
     def test_only_page_content_is_indexed(self):
-        self.assertEqual(LAYOUT.count('<div data-pagefind-body>'), 1)
-        body = LAYOUT.index('<div data-pagefind-body>')
+        self.assertEqual(LAYOUT.count(' data-pagefind-body{% endunless %}>'), 1)
+        body = LAYOUT.index(' data-pagefind-body{% endunless %}>')
         self.assertLess(LAYOUT.index('{{ site.title }}'), body)
         self.assertLess(LAYOUT.index('search-box.html'), body)
         self.assertGreater(LAYOUT.index('{{ content }}'), body)
 
     def test_results_use_the_page_heading_as_title(self):
         self.assertIn('data-pagefind-meta="title"', LAYOUT)
-        self.assertLess(LAYOUT.index('data-pagefind-meta="title"'), LAYOUT.index('<div data-pagefind-body>'))
+        self.assertLess(LAYOUT.index('data-pagefind-meta="title"'), LAYOUT.index(' data-pagefind-body{% endunless %}>'))
 
     def test_search_box_loads_pagefind_ui_with_relative_urls(self):
         self.assertIn('"/pagefind/pagefind-ui.js" | relative_url', SEARCH_BOX)

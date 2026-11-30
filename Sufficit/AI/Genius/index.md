@@ -1,13 +1,14 @@
 ---
 title: Guia do Genius
-permalink: /ai/genius/
+namespace: Sufficit.AI.Genius
+area: Sufficit AI
+revised: 2026-11-26
 redirect_from:
+  - /ai/genius/
   - /Genius/
 ---
 
 # Guia do Genius
-
-Namespace `Sufficit.AI.Genius`.
 
 O Genius é o aplicativo do Sufficit AI para conversar com agentes, trabalhar com arquivos e acompanhar a execução de tarefas. Você pode usar o aplicativo no seu dispositivo e, quando precisar de outro ambiente, abrir uma conversa em um computador remoto ou na nuvem.
 
@@ -49,5 +50,3 @@ O manual tem instruções para instalar, autorizar e testar esses plugins.
 - <span id="resolver-problemas"></span>[Resolver problemas com os plugins](toolchain.md#resolver-problemas)
 
 [Voltar ao índice Sufficit AI](../index.md)
-
-Última revisão em 26/11/2026. Área responsável pelo conteúdo: Sufficit AI.
