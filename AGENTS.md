@@ -151,7 +151,7 @@ Outros sistemas leem a wiki. Antes de mudar algum item da coluna "Depende de", a
 
 | Consumidor | Onde está | Depende de |
 | --- | --- | --- |
-| Skill [`sufficit-wiki`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki) dos agentes | `sufficit-ai-skills`: `skills/sufficit/sufficit-wiki/scripts/search.mjs` e `SKILL.md` | Caminho `/pagefind/pagefind.js`, API JavaScript do Pagefind (versão em `pages.yml`), marcadores `data-pagefind-body` e `data-pagefind-meta="title"` do layout, domínio `wiki.sufficit.com.br`. |
+| Skill [`sufficit-wiki`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki) dos agentes | `sufficit-ai-skills`: `skills/sufficit/sufficit-wiki/scripts/search.mjs` e `SKILL.md` | Caminho `/pagefind/pagefind.js`, API JavaScript do Pagefind (versão em `pages.yml`), marcadores `data-pagefind-body`, `data-pagefind-meta="title"` e o filtro `namespace` do layout, domínio `wiki.sufficit.com.br`. |
 | Assistente de triagem da wiki no Hermes (Fleet) | `sufficit-fleet`: `runtime/Hermes/HermesWikiAssist.cs` | Árvore do GitHub e arquivos `.md` crus deste repositório, páginas em `Sufficit/**/*.md` (sem `index.md`) e URL pública montada como `<caminho>.html`. Como o endereço público é o caminho do arquivo, sem `permalink`, as URLs montadas por ele coincidem com as publicadas. |
 | Links para páginas e âncoras | `sufficit-ai-skills` (referências das skills de telefonia e API), `sufficit-blazor` (tela de variáveis do ramal), `sufficit-fleet` (`AGENTS.md`, `docs/`), `sufficit-ai` e `sufficit-ai-genius` (`docs/`) | Caminho da página e texto dos títulos (as âncoras vêm deles). |
 | Domínio | `sufficit-services-dns` | `CNAME` deste repositório e GitHub Pages com fonte "GitHub Actions". |
