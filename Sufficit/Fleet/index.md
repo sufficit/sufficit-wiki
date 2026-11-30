@@ -2,7 +2,7 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-11-27
+revised: 2026-11-30
 redirect_from:
   - /ai/fleet/
 ---
@@ -47,6 +47,16 @@ nota privada ou encaminhamento para uma equipe.
 Quando o agente decide ficar em silêncio, não há uma ação a entregar. A
 disponibilidade dos eventos depende da versão do Fleet na sua conta.
 Consulte as atividades geradas após a atualização.
+
+Um atendente também pode atribuir uma conversa aberta ao usuário do agente de
+triagem no Hermes. Nesse caso, o agente analisa a conversa uma vez, mesmo que já
+tenha visto as mensagens. Ele registra uma nota privada **Resumo da triagem**
+com o pedido do cliente e o que falta saber. Se o pedido estiver claro e a
+conversa não tiver equipe, ele também a encaminha para a equipe adequada. Ao
+final, o agente libera a própria atribuição, sem alterar o estado da conversa.
+As atividades da missão mostram a **Liberação da atribuição** com os mesmos
+desfechos. Esse comportamento depende da versão do Fleet e de a triagem com a
+Wiki estar habilitada nas caixas da conta.
 
 ## Consultar o treinamento de um agente no Genius
 
