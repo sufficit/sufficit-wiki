@@ -115,6 +115,8 @@ Antes de concluir uma mudança:
 - Execute os validadores e o build de documentação existentes, quando aplicáveis; não crie infraestrutura de testes apenas para uma edição simples.
 - Preserve alterações de outras pessoas e informe o que foi validado e o que continua incerto.
 
+O site é publicado por `.github/workflows/pages.yml`: o build Jekyll do GitHub Pages seguido do índice de busca [Pagefind](https://pagefind.app/), que roda no navegador sem servidor. Só o conteúdo dentro de `data-pagefind-body` em `_layouts/default.html` é indexado; o título de cada resultado vem do primeiro `# título` da página. Um build Jekyll local não gera o índice, e a caixa de busca fica oculta nele; para testar, rode `npx pagefind --site _site` depois do build.
+
 Este repositório é público: workflows GitHub Actions devem usar runners hospedados pelo GitHub, como `ubuntu-latest`. A frota privada self-hosted Sufficit não deve ser usada aqui.
 
 Criar ou editar documentação não autoriza alterar produção, banco, credenciais, configuração de clientes ou executar os fluxos descritos. Publicação, push, merge e implantação seguem a autorização do usuário para a tarefa; não presuma autorização apenas porque o conteúdo é público.

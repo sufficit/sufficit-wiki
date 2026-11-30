@@ -1,0 +1,17 @@
+<div class="wiki-search" role="search">
+  <div id="wiki-search"></div>
+</div>
+<script src="{{ "/pagefind/pagefind-ui.js" | relative_url }}"></script>
+<script>
+  // The index only exists in the Actions build; a plain local Jekyll build has
+  // no /pagefind/ folder, so the box simply stays hidden there.
+  if (window.PagefindUI) {
+    new PagefindUI({
+      element: "#wiki-search",
+      showSubResults: true,
+      showImages: false,
+      resetStyles: false,
+      translations: { placeholder: "Buscar na wiki" }
+    });
+  }
+</script>

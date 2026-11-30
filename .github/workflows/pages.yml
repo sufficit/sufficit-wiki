@@ -1,0 +1,58 @@
+# Purpose: build the wiki with the GitHub Pages Jekyll image, add the Pagefind
+#          full-text search index and deploy the result to GitHub Pages.
+# Usage:   runs on every push to main (and manually). Requires the repository
+#          Pages source set to "GitHub Actions".
+# Last modified: 2026-11-30
+name: Publish wiki
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PAGEFIND_VERSION: 1.6.0
+
+jobs:
+  build:
+    name: Build site and search index
+    # Public repository: GitHub-hosted runners only (see AGENTS.md).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build Pagefind index
+        run: npx --yes "pagefind@${PAGEFIND_VERSION}" --site _site
+      - name: Check search index
+        run: test -f _site/pagefind/pagefind-ui.js && test -f _site/pagefind/pagefind-entry.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
