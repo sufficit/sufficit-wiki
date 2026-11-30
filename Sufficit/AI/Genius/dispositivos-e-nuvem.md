@@ -7,7 +7,7 @@ redirect_from:
   - /ai/genius/dispositivos-e-nuvem/
   - /Genius/dispositivos-e-nuvem/
 pending:
-  - text: "Android (verificado até a versão 0.184.0): conversa iniciada no celular ainda não migra para a nuvem."
+  - text: "Android (verificado até a versão 0.188.0): conversa iniciada no celular ainda não migra para a nuvem."
     section: "#migrar-uma-conversa-existente"
 ---
 
@@ -46,7 +46,7 @@ Em um dispositivo de origem e uma versão compatíveis, abra o menu da conversa 
 
 Quando a conversa divide o espaço de trabalho com outras sessões, o Genius pode criar um espaço exclusivo com uma cópia dos arquivos para a conversa migrada. As outras sessões e suas pastas de origem ficam disponíveis. Alterações posteriores nessas duas cópias seguem separadamente. Arquivos de outras pastas precisam estar no espaço de trabalho para entrar na transferência.
 
-Nas versões Android verificadas até 26/11/2026, incluindo a versão `0.184.0`, uma conversa iniciada localmente no celular ainda não podia ser migrada por esse fluxo. O comando pode aparecer e ser recusado. Nesse caso, crie uma **Conversa na nuvem** e envie apenas o contexto que você pode compartilhar com o novo ambiente.
+Nas versões Android verificadas até 30/11/2026, incluindo a versão `0.188.0`, uma conversa iniciada localmente no celular ainda não pode ser migrada por esse fluxo. O comando pode aparecer e ser recusado. Nesse caso, crie uma **Conversa na nuvem** e envie apenas o contexto que você pode compartilhar com o novo ambiente.
 
 ## Se o dispositivo estiver indisponível
 

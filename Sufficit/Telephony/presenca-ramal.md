@@ -4,7 +4,7 @@ namespace: Sufficit.Telephony
 area: Telefonia
 revised: 2026-11-24
 pending:
-  - text: "Aplicativo Sufficit Phone alterando a presença: planejado."
+  - text: "Aplicativo Sufficit Phone alterando a presença: em piloto no Android, sem versão publicada."
     section: "#disponibilidade"
   - text: "Presença vista pelos colegas na tecla de monitoramento (BLF) do telefone: planejado."
     section: "#disponibilidade"
@@ -28,7 +28,7 @@ também explica a diferença entre o "Não perturbe" **confirmado** e o
 | Presença do ramal gravada no servidor de voz (API de presença) | Disponível desde 23/11/2026. |
 | Painel de telefonia mostrando presença, "DND" e "DND?" | Disponível desde 23/11/2026. |
 | Filas deixando de oferecer chamadas a ramais em "Não perturbe" ou indisponíveis | Disponível desde 23/11/2026. |
-| Aplicativo Sufficit Phone alterando a presença pela disponibilidade escolhida | Planejado. |
+| Aplicativo Sufficit Phone alterando a presença pela disponibilidade escolhida | Em piloto: o aplicativo Android 0.2.8 oferece Disponível e Não perturbe; ainda sem versão publicada. |
 | Extensão Sufficit Phone para Chrome alterando a presença pela disponibilidade escolhida (Disponível, Não perturbe, Offline = indisponível) | Disponível desde 24/11/2026 (versão 2.23.0). |
 | Colegas vendo a presença pela tecla de monitoramento (BLF) do telefone | Planejado. |
 | Opção no cadastro do ramal: presença unificada (vale para todos os aparelhos) ou por aparelho (extensão do Chrome, aplicativo e telefone de mesa separados) | Disponível desde 24/11/2026 (chave "Presença por aparelho" no cadastro do ramal). A extensão do Chrome passa a respeitar a opção na versão 2.23.1. |

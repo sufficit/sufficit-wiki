@@ -55,5 +55,26 @@ o redirecionamento de `/ai/genius/#usar-no-linux` manteve a âncora.
   `voip.sufficit.com.br` tem failover principal/reserva configurado, mas sem
   verificação de saúde nos registros, então a troca automática ficou como "em
   validação" nas pendências.
-- Serviços pré-pagos (06/10) e alertas Zabbix (14/10) precisam de nova
-  conferência; estão listados nas pendências.
+- Serviços pré-pagos (06/10) e alertas Zabbix (14/10) precisavam de nova
+  conferência; feita na mesma data (seção abaixo).
+
+## Conferência das pendências (30/11/2026)
+
+Conferência no código e no histórico dos repositórios do produto, sem teste em
+ambiente de cliente:
+
+- **Serviços pré-pagos:** mudou. Piloto autorizado publicado em outubro, compra
+  de teste concluída de ponta a ponta, tela interna de gestão, ciclos de 1 a 12
+  meses e vencimento da renovação no dia anterior à cobertura (horário de
+  Brasília). Seguem pendentes a política de estorno e as métricas de IA e
+  mensagens. Existe uma política de renovação por cliente desligada que, se
+  ativada com o padrão atual, contradiria "sem recebimento confirmado, não
+  existe nova cobertura"; a página deve ser revista se ela for ligada.
+- **Alertas Zabbix:** as quatro limitações continuam (tecla de confirmação,
+  bina, supressão de repetição, WhatsApp); a única mudança no gateway desde
+  14/10 foi atualização de dependências. Revisão atualizada para 30/11.
+- **Genius no Android:** a migração de conversa local para a nuvem continua
+  indisponível até a versão 0.188.0.
+- **Presença:** o aplicativo Sufficit Phone já altera a presença no Android
+  0.2.8 em piloto, sem versão publicada. BLF e ausências recebendo chamadas de
+  fila continuam como descrito.

@@ -2,7 +2,7 @@
 title: "Alertas de monitoramento por ligação e WhatsApp"
 namespace: Sufficit.Gateway.Zabbix
 area: Integrações e Telefonia
-revised: 2026-10-14
+revised: 2026-11-30
 revision_note: "Revisão por conferência da implementação; não foi realizado teste em ambiente de cliente."
 pending:
   - text: "Confirmação do alerta por tecla: pendente no fluxo padrão."
@@ -13,7 +13,7 @@ pending:
     section: "#objetivo-e-disponibilidade"
   - text: "WhatsApp a partir do mesmo alerta: exige integração adicional."
     section: "#whatsapp-e-usuário-observador"
-  - text: "Página revisada em 14/10/2026 sem teste em ambiente de cliente; precisa de nova conferência."
+  - text: "Sem teste em ambiente de cliente: a página descreve a implementação conferida."
 ---
 
 # Alertas de monitoramento por ligação e WhatsApp
