@@ -39,7 +39,10 @@ jobs:
         with:
           node-version: "22"
       - name: Build Pagefind index
-        run: npx --yes "pagefind@${PAGEFIND_VERSION}" --site _site
+        # The Jekyll container writes _site as root; Pagefind adds files to it.
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" _site
+          npx --yes "pagefind@${PAGEFIND_VERSION}" --site _site
       - name: Check search index
         run: test -f _site/pagefind/pagefind-ui.js && test -f _site/pagefind/pagefind-entry.json
       - uses: actions/upload-pages-artifact@v3
