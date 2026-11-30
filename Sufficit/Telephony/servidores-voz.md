@@ -2,9 +2,11 @@
 title: "Servidores de voz"
 namespace: Sufficit.Telephony
 area: Telefonia
-revised: 2026-11-21
+revised: 2026-11-30
 pending:
-  - text: "Redirecionamento automático e escolha do servidor mais próximo em voip.sufficit.com.br: previsto; hoje o endereço aponta para um único servidor."
+  - text: "Troca automática de voip.sufficit.com.br para o servidor reserva quando o principal falha: configurada no DNS, em validação."
+    section: "#disponibilidade"
+  - text: "Escolha automática do servidor mais próximo em voip.sufficit.com.br: prevista."
     section: "#disponibilidade"
   - text: "Modo de áudio pelo servidor do registro sem opção no painel; o ajuste é feito pelo suporte."
     section: "#ajuste-por-ramal-ou-por-cliente"
@@ -16,14 +18,14 @@ A telefonia Sufficit roda em três servidores de voz, em locais diferentes. Esta
 
 ## Disponibilidade
 
-- Os três servidores de voz estão em operação: `apoint-voip`, `eveo-voip` e `google-voip` (todos em `sufficit.com.br`).
-- O endereço padrão para aparelhos e aplicativos é `voip.sufficit.com.br`. Ele será um nome com redirecionamento automático (*failover*) e escolha do servidor mais próximo, feito pelo DNS. Até essa mudança, ele aponta para um único servidor.
+- Os três servidores de voz estão em operação, cada um com nome próprio no DNS: `apoint-voip.sufficit.com.br`, `eveo-voip.sufficit.com.br` e `google-voip.sufficit.com.br`.
+- O endereço padrão para aparelhos e aplicativos é `voip.sufficit.com.br`. No DNS, ele aponta para um servidor principal e tem um servidor reserva configurado para redirecionamento automático (*failover*); a troca automática em caso de falha ainda está em validação. A escolha do servidor mais próximo está prevista.
 
 ## Qual endereço usar
 
 Use sempre `voip.sufficit.com.br` na configuração de aparelhos, softphones e aplicativos. Os dados exatos de cada aparelho (porta, transporte, usuário) aparecem no painel, em **Ramal › Conectar um aparelho**.
 
-Os nomes de cada servidor (`apoint-voip`, `eveo-voip`, `google-voip`) servem para testes e diagnóstico. Fixar um aparelho num servidor específico tira dele o redirecionamento automático do endereço padrão.
+Os nomes de cada servidor (`apoint-voip.sufficit.com.br`, `eveo-voip.sufficit.com.br`, `google-voip.sufficit.com.br`) servem para testes e diagnóstico. Fixar um aparelho num servidor específico tira dele o redirecionamento automático do endereço padrão.
 
 ## Regras
 
@@ -78,7 +80,7 @@ O servidor de voz não converte vídeo, apenas repassa. Os dois lados precisam t
 
 - **Áudio ou vídeo num sentido só:** um aparelho atrás de NAT pode não receber a mídia enquanto o ajuste de NAT (opção **CGNAT** do ramal, no painel) estiver desligado. Ligue a opção e faça uma nova ligação; a chamada em curso não muda.
 - **Chamada muda só quando encaminhada entre servidores:** veja [Quando o modo direto pode falhar](#quando-o-modo-direto-pode-falhar) e peça ao suporte o ajuste por ramal ou por cliente.
-- **Servidor indisponível:** quando o endereço padrão tiver o redirecionamento automático, o aparelho voltará a se registrar em outro servidor. Um aparelho fixado num servidor específico fica sem registro até esse servidor voltar.
+- **Servidor indisponível:** com a troca automática do endereço padrão validada, o aparelho volta a se registrar no servidor reserva. Um aparelho fixado num servidor específico fica sem registro até esse servidor voltar.
 - **Softphone do navegador fixado num servidor:** a escolha fica em **Configurações › Diagnóstico › Servidor de voz** e é só para testes. O normal é **Padrão (voip.sufficit.com.br)**.
 
 ## Exemplo ilustrativo

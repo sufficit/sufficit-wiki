@@ -49,8 +49,11 @@ o redirecionamento de `/ai/genius/#usar-no-linux` manteve a âncora.
 
 ## Decisões em aberto
 
-- `servidores-voz` publica os nomes dos três servidores de voz; o `AGENTS.md`
-  pede não publicar hosts operacionais. Mantidos para não perder conteúdo até a
-  decisão do responsável.
+- Nomes dos servidores de voz: o responsável decidiu mantê-los, porque cada um
+  tem DNS público usado por clientes. A exceção ficou registrada no `AGENTS.md` e
+  a página passou a citar os nomes completos. Na conferência do DNS (30/11),
+  `voip.sufficit.com.br` tem failover principal/reserva configurado, mas sem
+  verificação de saúde nos registros, então a troca automática ficou como "em
+  validação" nas pendências.
 - Serviços pré-pagos (06/10) e alertas Zabbix (14/10) precisam de nova
   conferência; estão listados nas pendências.

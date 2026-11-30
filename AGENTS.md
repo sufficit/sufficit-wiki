@@ -29,6 +29,7 @@ Nunca incluir:
 - Dados reais de clientes ou usuários: nomes identificáveis, documentos, contatos, endereços, identificadores de contas, contratos, pagamentos ou transações.
 - Extratos, faturas, valores negociados, logs ou capturas de tela que exponham informações reais ou confidenciais.
 - Topologia interna, endereços privados, hosts operacionais, portas administrativas, caminhos de acesso ou instruções que facilitem acesso indevido.
+  Exceção: os nomes públicos dos servidores de voz (`voip.sufficit.com.br` e `<servidor>-voip.sufficit.com.br`) podem ser citados, porque o cliente os usa na configuração de aparelhos e no diagnóstico (decisão do responsável em 30/11/2026). Endereços IP, portas administrativas e acesso aos servidores continuam fora da wiki.
 - Links para tickets, conversas, documentos ou sistemas privados como fonte necessária à compreensão de uma página pública.
 - Condições comerciais internas, custos de fornecedores ou informações protegidas por contrato.
 
