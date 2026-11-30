@@ -1,0 +1,98 @@
+---
+title: "Não recebo ou não consigo fazer chamadas"
+namespace: Sufficit.Telephony
+area: Telefonia
+revised: 2026-11-30
+---
+
+# Não recebo ou não consigo fazer chamadas
+
+## Objetivo
+
+Conferir os motivos mais comuns antes de abrir um chamado e, se o problema
+continuar, enviar ao suporte as informações que permitem localizar a ligação.
+Cada item aponta para a página que explica a regra.
+
+## Não recebo chamadas
+
+Confira na ordem:
+
+1. **O ramal está disponível?** Com a presença em "Não perturbe" ou
+   "Indisponível", as filas não oferecem chamadas ao ramal. Um "Não perturbe"
+   ligado no próprio telefone ou aplicativo recusa as ofertas e aparece no
+   painel como **DND?**. Veja [Presença do ramal e "Não perturbe"](presenca-ramal.md).
+2. **Há um aparelho conectado ao ramal?** Sem aparelho conectado, a fila não
+   chama o ramal e uma ligação direta termina sem tocar. Veja
+   [Conectar um aparelho ao ramal](configurar-aparelho.md).
+3. **O fluxo de atendimento leva a ligação para o lugar certo?** Fora do
+   horário de expediente ou num feriado, a ligação segue o destino configurado
+   para esse caso, como um anúncio ou a caixa postal. Veja
+   [Fluxo de atendimento: horários, feriados e URA](horarios-feriados-e-ura.md).
+4. **A fila oferece ao ramal?** Confira se o ramal participa da fila e os
+   tempos de toque e de espera. Veja
+   [Filas: ramal ocupado, sem resposta e sem aparelho](filas-ramal-ocupado.md).
+5. **A ligação vem pelo WhatsApp?** Com mais de quatro aparelhos conectados ao
+   número, parte das ligações toca só no celular. Veja
+   [Chamadas recebidas pelo WhatsApp](../Gateway/WhatsApp/chamadas-whatsapp.md).
+6. **É um 0800?** O número tem uma quantidade de chamadas simultâneas; acima
+   dela, novas ligações não entram. Veja
+   [Chamadas simultâneas no 0800](chamadas-simultaneas-0800.md).
+
+O ramal não tem correio de voz nem desvio próprios: ligação direta que não é
+atendida termina. Para recados ou desvio, use o fluxo de atendimento (veja
+[Ramal, caixa postal e siga-me](ramal-caixa-postal-siga-me.md)).
+
+## Não consigo ligar
+
+1. **O número está num formato aceito?**
+
+   | Destino | Formatos aceitos |
+   | --- | --- |
+   | Fixo ou celular do mesmo DDD | Só o número: 8 dígitos (fixo) ou 9 dígitos (celular). O DDD da empresa é completado automaticamente. |
+   | Fixo ou celular de outro DDD | DDD + número, ou 0 + DDD + número. |
+   | Formato internacional | `+55` + DDD + número, ou `55` + DDD + número. |
+   | 0800 | 0800 + 7 dígitos. |
+
+   Não use código de operadora (por exemplo, 0 + código + DDD): a operadora é
+   escolhida pelo serviço de saída contratado.
+2. **O serviço de saída tem canal e limite disponíveis?** Cada plano tem um
+   número de ligações simultâneas e um limite de tentativas numa janela de 72
+   horas. Veja [Limites dos planos de saída](Outbound/limites-planos-saida.md).
+3. **O destino está incluído no plano?** Nos planos ilimitados, os destinos
+   dependem da modalidade contratada (fixos ou móveis).
+4. **Há saldo no tronco tarifado?** Ligações pelo tarifado dependem do saldo
+   para chamadas e da validade da recarga. Veja
+   [Tronco tarifado](../Sales/tronco-tarifado.md).
+5. **O ramal está conectado?** Se as ligações entre ramais também falham, o
+   problema está no aparelho. Veja
+   [Conectar um aparelho ao ramal](configurar-aparelho.md).
+
+## Áudio mudo ou num sentido só
+
+A ligação completa, mas um dos lados não ouve: veja as exceções em
+[Servidores de voz](servidores-voz.md#exceções) (ajuste de NAT do ramal, feito
+pelo suporte, e redes que bloqueiam o áudio de outro servidor).
+
+## O que informar ao suporte
+
+- O ramal e a empresa.
+- O número que ligou ou foi discado, e o horário aproximado da tentativa.
+- O que aconteceu: não tocou, deu ocupado, ouviu uma mensagem (qual), caiu ou
+  ficou muda.
+- Se acontece com todos os ramais ou só com um, e desde quando.
+
+## Exemplo fictício
+
+Na "Clínica Exemplo", o ramal 6002 não recebe as ligações da fila desde a
+manhã. O painel mostra **DND?** no card do ramal: o "Não perturbe" do
+aplicativo do computador estava ligado. A atendente desliga o "Não perturbe"
+do aplicativo e passa a usar a disponibilidade da extensão Sufficit Phone, e as
+ofertas da fila voltam.
+
+## Fluxos relacionados
+
+- [Presença do ramal e "Não perturbe"](presenca-ramal.md)
+- [Conectar um aparelho ao ramal](configurar-aparelho.md)
+- [Fluxo de atendimento: horários, feriados e URA](horarios-feriados-e-ura.md)
+- [Limites dos planos de saída](Outbound/limites-planos-saida.md)
+- [Voltar ao índice de Telefonia](index.md)

@@ -13,11 +13,11 @@ Percentuais sobre as conversas com conteúdo (83% da amostra):
 
 | Intenção | % | Página hoje | Autoatendimento |
 | --- | ---: | --- | --- |
-| Boleto, pagamento, fatura, nota fiscal, vencimento | 17,7 | nenhuma | sim (segunda via, Pix, em aberto); parcial em divergência |
-| Configurar aparelho, softphone ou aplicativo | 13,7 | só servidores de voz | parcial |
-| Fila, URA, horário, feriado, mensagens | 12,0 | filas e saudação; sem horário, feriado e URA | parcial |
-| Não recebe chamadas | 10,4 | partes em presença e filas | checklist antes do suporte |
-| Não consegue ligar / não completa | 7,6 | limites dos planos | checklist antes do suporte |
+| Boleto, pagamento, fatura, nota fiscal, vencimento | 17,7 | Financeiro (30/11) | sim (segunda via, Pix, em aberto); parcial em divergência |
+| Configurar aparelho, softphone ou aplicativo | 13,7 | Conectar um aparelho (30/11) | parcial |
+| Fila, URA, horário, feriado, mensagens | 12,0 | Fluxo de atendimento (30/11) | parcial |
+| Não recebe chamadas | 10,4 | Problemas com chamadas (30/11) | checklist antes do suporte |
+| Não consegue ligar / não completa | 7,6 | Problemas com chamadas (30/11) | checklist antes do suporte |
 | Cancelamento | 3,2 | nenhuma | não (equipe) |
 | Comercial: preços e planos | 3,2 | limites dos planos | parcial |
 | WhatsApp: conectar, QR code, desconexão | 3,2 | chamadas pelo WhatsApp | parcial |
@@ -40,23 +40,28 @@ Cada página segue o `AGENTS.md`: regra conferida no produto antes de publicar,
 disponibilidade declarada, exemplo fictício, cabeçalho completo e entrada no
 índice do domínio. Fontes técnicas indicadas para conferência.
 
-1. PENDENTE — `Sufficit/Finance/` (novo domínio) — boletos e segunda via,
+1. FEITO 30/11/2026 — `Sufficit/Finance/` (novo domínio) — boletos e segunda via,
    formas de pagamento, vencimento e dia preferencial, notas fiscais.
    Fontes: skills `sufficit-api` (`bank-slips`, `customer-due-day`, `credits`)
    e `sufficit-fiscal-invoices`.
-2. PENDENTE — Bloqueio e liberação por pagamento: o que acontece com o serviço
+2. RASCUNHO, AGUARDA DECISÃO DO RESPONSÁVEL — Bloqueio e liberação por pagamento: o que acontece com o serviço
    em atraso e quando volta. Conferir a regra no produto antes de escrever (a
    telefonia não interrompe chamadas por falha de cobrança; confirmar o que
    existe de suspensão).
-3. PENDENTE — `Sufficit/Telephony/` configurar aparelho, softphone e
+   Conferido: hoje nenhum bloqueio é automático por atraso (só avisos à equipe;
+   réguas de bloqueio em rascunho); a saída por plano com validade para cerca
+   de três dias após o fim da validade; números de entrada só param por decisão
+   da gestão. O rascunho existe fora do repositório e não foi publicado: expor a
+   política de cobrança e bloqueio é decisão do responsável.
+3. FEITO 30/11/2026 — `Sufficit/Telephony/` configurar aparelho, softphone e
    aplicativo: endereço, transporte, senha do ramal, extensão do Chrome,
    Sufficit Phone, telefones IP. Fontes: skill
    `sufficit-telephony-extensions` (`registration`, `device-provisioning`,
    `customer-onboarding`, `nat-and-video`).
-4. PENDENTE — Fluxo de atendimento: horário de expediente, feriados (nacional,
+4. FEITO 30/11/2026 — Fluxo de atendimento: horário de expediente, feriados (nacional,
    estadual, da empresa), URA e mensagens, incluindo como desviar a URA por um
    período. Fonte: skill `sufficit-telephony-dialplan`.
-5. PENDENTE — Checklists "Não recebo chamadas" e "Não consigo ligar": o que
+5. FEITO 30/11/2026 — Checklists "Não recebo chamadas" e "Não consigo ligar": o que
    conferir (presença, aparelho registrado, limites e saldo, formato de
    discagem) e o que informar ao suporte. Ligam as páginas existentes.
 6. PENDENTE — Recarga e saldo do tronco tarifado pela visão do cliente, e

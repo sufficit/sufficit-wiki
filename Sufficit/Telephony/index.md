@@ -15,6 +15,10 @@ Guias de funcionamento dos recursos de telefonia. Cada página informa suas cond
 - [Presença do ramal e "Não perturbe"](presenca-ramal.md)
 - [Gravação de chamadas](gravacao-chamadas.md)
 
+## Fluxo de atendimento
+
+- [Fluxo de atendimento: horários, feriados e URA](horarios-feriados-e-ura.md)
+
 ## Recados
 
 - [Caixas postais: gravação e recebimento de recados](caixas-postais.md)
@@ -34,6 +38,11 @@ Guias de funcionamento dos recursos de telefonia. Cada página informa suas cond
 
 ## Servidores e aparelhos
 
+- [Conectar um aparelho ao ramal](configurar-aparelho.md)
 - [Servidores de voz](servidores-voz.md)
+
+## Problemas com chamadas
+
+- [Não recebo ou não consigo fazer chamadas](problemas-com-chamadas.md)
 
 [Voltar à Wiki Sufficit](../../README.md)

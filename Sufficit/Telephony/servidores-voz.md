@@ -23,7 +23,7 @@ A telefonia Sufficit roda em três servidores de voz, em locais diferentes. Esta
 
 ## Qual endereço usar
 
-Use sempre `voip.sufficit.com.br` na configuração de aparelhos, softphones e aplicativos. Os dados exatos de cada aparelho (porta, transporte, usuário) aparecem no painel, em **Ramal › Conectar um aparelho**.
+Use sempre `voip.sufficit.com.br` na configuração de aparelhos, softphones e aplicativos. Os dados exatos de cada aparelho (porta, transporte, usuário) aparecem na tela do ramal, no quadro **Conectar um aparelho** › **Conectar este ramal**. Veja [Conectar um aparelho ao ramal](configurar-aparelho.md).
 
 Os nomes de cada servidor (`apoint-voip.sufficit.com.br`, `eveo-voip.sufficit.com.br`, `google-voip.sufficit.com.br`) servem para testes e diagnóstico. Fixar um aparelho num servidor específico tira dele o redirecionamento automático do endereço padrão.
 
@@ -66,7 +66,7 @@ Nesses casos, o suporte pode configurar o modo **pelo servidor do registro**:
 - **por ramal:** só o aparelho com problema;
 - **por cliente:** todos os ramais do cliente, típico de firewall corporativo.
 
-O ajuste vale para as próximas ligações, sem reiniciar o aparelho. Ainda não há opção para isso no painel: peça ao suporte, informando o ramal e um exemplo de ligação com o problema. Antes, confira se a opção **CGNAT** do ramal está ligada (veja [Exceções](#exceções)).
+O ajuste vale para as próximas ligações, sem reiniciar o aparelho. Ainda não há opção para isso no painel: peça ao suporte, informando o ramal e um exemplo de ligação com o problema. Antes, peça a conferência do ajuste **CGNAT** do ramal (veja [Exceções](#exceções)).
 
 ### Chamadas de vídeo
 
@@ -78,7 +78,7 @@ O servidor de voz não converte vídeo, apenas repassa. Os dois lados precisam t
 
 ## Exceções
 
-- **Áudio ou vídeo num sentido só:** um aparelho atrás de NAT pode não receber a mídia enquanto o ajuste de NAT (opção **CGNAT** do ramal, no painel) estiver desligado. Ligue a opção e faça uma nova ligação; a chamada em curso não muda.
+- **Áudio ou vídeo num sentido só:** um aparelho atrás de NAT pode não receber a mídia enquanto o ajuste de NAT (opção **CGNAT** do ramal) estiver desligado. A opção aparece na tela do ramal, no quadro **Rede e NAT**, mas só a equipe Sufficit a altera: peça ao suporte. Depois da mudança, faça uma nova ligação; a chamada em curso não muda.
 - **Chamada muda só quando encaminhada entre servidores:** veja [Quando o modo direto pode falhar](#quando-o-modo-direto-pode-falhar) e peça ao suporte o ajuste por ramal ou por cliente.
 - **Servidor indisponível:** com a troca automática do endereço padrão validada, o aparelho volta a se registrar no servidor reserva. Um aparelho fixado num servidor específico fica sem registro até esse servidor voltar.
 - **Softphone do navegador fixado num servidor:** a escolha fica em **Configurações › Diagnóstico › Servidor de voz** e é só para testes. O normal é **Padrão (voip.sufficit.com.br)**.

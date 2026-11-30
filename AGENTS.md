@@ -91,7 +91,7 @@ A hierarquia de namespaces começa em `Sufficit/`, diretamente na raiz do reposi
 | Namespace | Diretório | Conteúdo |
 | --- | --- | --- |
 | `Sufficit.Sales` | `Sufficit/Sales/` | Contratação, catálogo, contratos, vigência, renovação, recargas e validade de serviços. |
-| `Sufficit.Finance` | `Sufficit/Finance/` | Cobrança, pagamentos, créditos e conceitos financeiros (ainda sem páginas). |
+| `Sufficit.Finance` | `Sufficit/Finance/` | Cobrança, pagamentos, vencimento, notas fiscais e conceitos financeiros. |
 | `Sufficit.Telephony` | `Sufficit/Telephony/` | Funcionamento dos recursos de telefonia. |
 | `Sufficit.Telephony.Outbound` | `Sufficit/Telephony/Outbound/` | Serviços de saída de chamadas e seus limites. |
 | `Sufficit.Gateway` | `Sufficit/Gateway/` | Integrações; subnamespaces `WhatsApp` e `Zabbix`. |
