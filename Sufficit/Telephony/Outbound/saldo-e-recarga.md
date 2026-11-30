@@ -4,8 +4,6 @@ namespace: Sufficit.Telephony.Outbound
 area: Telefonia
 revised: 2026-11-30
 pending:
-  - text: "Consulta do saldo pelo cliente no painel novo: não disponível; a consulta é feita na tela antiga ou pelo atendimento."
-    section: "#consultar-o-saldo"
   - text: "Compra de recarga pelo próprio cliente: não disponível; a recarga é lançada pela gestão."
     section: "#comprar-uma-recarga"
   - text: "Ativação do alerta de saldo baixo pelo próprio cliente no painel novo: não confirmada; peça ao atendimento."
@@ -41,14 +39,28 @@ de créditos (a recarga) é lançada e entregue. Veja
 
 ## Consultar o saldo
 
-Disponibilidade: o painel novo ainda não tem uma tela de saldo para chamadas
-para o cliente. Hoje a consulta é feita assim:
+Disponível no painel novo desde 30/11/2026, em **Telefonia › Ramais & Chamadas ›
+Saldo para chamadas**, para quem tem acesso às chamadas da empresa.
+
+1. Selecione a empresa e abra **Saldo para chamadas**.
+2. O cartão **Saldo atual para chamadas** mostra o saldo (com quatro casas
+   decimais), a última atualização e, quando houver, o **Limite de créditos**.
+   Saldo negativo aparece em destaque.
+3. Em **Últimas recargas**, cada linha mostra a data da recarga, os créditos,
+   até quando vai o período e a situação. O período termina na próxima recarga
+   ou depois de seis meses, o que vier primeiro.
+4. O botão **Chamadas do período** abre o relatório de chamadas tarifadas já
+   filtrado com a empresa e o intervalo exato daquela recarga. Veja
+   [Relatórios de telefonia](../Reports/relatorios-de-chamadas.md).
+
+O consumo dentro de um período pode usar saldo de recargas anteriores: o
+relatório mostra as ligações do intervalo, não o consumo exclusivo daquela
+recarga. Use **Atualizar** para consultar de novo.
+
+Outras formas de consulta:
 
 - **Tela antiga:** em **Telefonia**, a tela **Chamadas** mostra no rodapé
-  "(saldo para chamadas: R$ …)". Passe o mouse sobre o valor para ver a
-  **Última atualização**. O acesso exige permissão de telefonia.
-- **Relatório:** na tela antiga, **Relatórios** → **Chamadas Tarifadas** lista
-  as ligações tarifadas com o custo de cada uma.
+  "(saldo para chamadas: R$ …)".
 - **Atendimento:** o atendimento informa o saldo atual e as recargas da empresa.
 - **Alerta de saldo baixo:** a mensagem do alerta informa o saldo do momento.
   Veja [Alerta de saldo baixo](#alerta-de-saldo-baixo).
@@ -179,8 +191,7 @@ do tarifado não sairiam, mas uma conversa já em andamento continuaria até o f
 
 ## Limitações desta página
 
-- Não há tela de saldo para chamadas nem compra de recarga pelo cliente no
-  painel novo nesta revisão.
+- Não há compra de recarga pelo próprio cliente no painel novo nesta revisão.
 - A ativação do alerta pelo próprio cliente, sem o atendimento, não foi
   confirmada nesta revisão.
 - A página não define tarifas, valores de recarga nem o prazo de confirmação
