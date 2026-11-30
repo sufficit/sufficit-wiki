@@ -48,9 +48,10 @@ você pediu o código.
 
 - **A ligação chegou à central:** o histórico mostra para onde ela foi e se foi
   atendida. O suporte corrige o destino e você pede o código de novo.
-- **Nenhuma ligação chegou à central:** a Meta não ligou, ou a ligação foi barrada
-  antes de chegar, por exemplo porque o número não aceita ligações
-  internacionais. O problema não está no ramal.
+- **Nenhuma ligação chegou à central:** a Meta não ligou. O problema não está na
+  linha nem no ramal. Para números do Brasil, a Meta faz a ligação de
+  verificação a partir de um número nacional; por isso a linha não precisa
+  aceitar ligações internacionais.
 
 A Meta pode mostrar que vai ligar e não fazer a ligação, ou a ligação pode não
 completar. Os motivos conhecidos são:
@@ -63,7 +64,6 @@ completar. Os motivos conhecidos são:
 | Número ainda ligado a outra conta do WhatsApp ou a outro provedor da API oficial. A Meta orienta excluir a conta antiga antes; desinstalar o aplicativo não basta. Com outro provedor, o caminho é a migração do número, não um cadastro novo. | Excluir a conta antiga pelo aplicativo ou pedir a migração ao provedor atual. |
 | Aparelho ou aplicativo não homologado pela Meta, como versões modificadas do aplicativo ou emuladores. | Usar o aplicativo oficial atualizado em um aparelho comum. |
 | Número digitado sem o DDI ou com DDD errado. | Conferir o número no formato +55 DDD número. |
-| A ligação da Meta vem do exterior. A Meta exige que o número aceite ligações internacionais, o que nem todo 0800 aceita. | O suporte confere se a linha recebe ligações internacionais. |
 | A ligação caiu em um menu de teclas (URA), em uma mensagem gravada ou num destino sem ninguém para atender. A Meta informa que a ligação de cadastro não navega em menus. | Direcionar o número para um ramal ou celular com alguém atendendo (veja os pré-requisitos). |
 | Linha ocupada: o número já usava todos os canais simultâneos contratados no momento da ligação. | Pedir a ligação com a linha livre. O histórico mostra a tentativa. |
 | No cadastro de um número na API oficial feito pelo navegador do celular, a Meta pode recusar o código. | Fazer o cadastro pelo navegador de um computador. |
@@ -89,7 +89,7 @@ a fila de atendimento.
 
 ## Fontes públicas
 
-- [Meta: números de telefone do WhatsApp Business](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers/) (URA, 0800, tipos de número, ligações internacionais).
+- [Meta: números de telefone do WhatsApp Business](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers/) (URA, 0800, tipos de número).
 - [Meta: cadastro de números](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/registration) e [códigos de erro](https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/) (limite de pedidos, erro 133016).
 - [SendPulse: motivos pelos quais o código de registro não chega](https://sendpulse.com/br/knowledge-base/chatbot/whatsapp/whatsapp-registration-issues) (conta antiga, outro provedor, navegador do celular).
 
