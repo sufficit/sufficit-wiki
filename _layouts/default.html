@@ -4,6 +4,9 @@
   The Pagefind index is generated after the Jekyll build by
   .github/workflows/pages.yml; only the page content (data-pagefind-body) is
   indexed, so the site title and the search box never match a query.
+  Consumers: the sufficit-wiki agent skill reads data-pagefind-body and the
+  title meta through the published index (see "Quem depende da wiki" in
+  AGENTS.md); keep both markers or update that skill in the same delivery.
   Last modified: 2026-11-30
 {%- endcomment -%}
 <html lang="{{ page.lang | default: site.lang | default: "en-US" }}">

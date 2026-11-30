@@ -117,6 +117,24 @@ Antes de concluir uma mudança:
 
 O site é publicado por `.github/workflows/pages.yml`: o build Jekyll do GitHub Pages seguido do índice de busca [Pagefind](https://pagefind.app/), que roda no navegador sem servidor. Só o conteúdo dentro de `data-pagefind-body` em `_layouts/default.html` é indexado; o título de cada resultado vem do primeiro `# título` da página. Um build Jekyll local não gera o índice, e a caixa de busca fica oculta nele; para testar, rode `npx pagefind --site _site` depois do build.
 
+### Quem depende da wiki
+
+Outros sistemas leem a wiki. Antes de mudar algum item da coluna "Depende de", atualize o consumidor na mesma entrega ou registre a pendência no repositório dele.
+
+| Consumidor | Onde está | Depende de |
+| --- | --- | --- |
+| Skill [`sufficit-wiki`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki) dos agentes | `sufficit-ai-skills`: `skills/sufficit/sufficit-wiki/scripts/search.mjs` e `SKILL.md` | Caminho `/pagefind/pagefind.js`, API JavaScript do Pagefind (versão em `pages.yml`), marcadores `data-pagefind-body` e `data-pagefind-meta="title"` do layout, domínio `wiki.sufficit.com.br`. |
+| Assistente de triagem da wiki no Hermes (Fleet) | `sufficit-fleet`: `runtime/Hermes/HermesWikiAssist.cs` | Árvore do GitHub e arquivos `.md` crus deste repositório, páginas em `Sufficit/**/*.md` (sem `index.md`) e URL pública montada como `<caminho>.html`. Esse assistente ignora `permalink:`, então as páginas com endereço próprio (AI, Genius, Fleet) geram link inválido. |
+| Links para páginas e âncoras | `sufficit-ai-skills` (referências das skills de telefonia e API), `sufficit-blazor` (tela de variáveis do ramal), `sufficit-fleet` (`AGENTS.md`, `docs/`), `sufficit-ai` e `sufficit-ai-genius` (`docs/`) | Caminho da página e texto dos títulos (as âncoras vêm deles). |
+| Domínio | `sufficit-services-dns` | `CNAME` deste repositório e GitHub Pages com fonte "GitHub Actions". |
+
+Ao mover, renomear ou retitular uma página:
+
+1. Mantenha o endereço antigo com `redirect_from`.
+2. Procure o caminho antigo nos repositórios acima, por exemplo `grep -rl "wiki.sufficit.com.br/Sufficit/Telephony/servidores-voz" <workspace>`, e atualize os links.
+
+Ao mudar o Pagefind, o layout ou o caminho de publicação, rode o script da skill contra o site. O job "Check search used by agents" de `pages.yml` faz isso depois de cada publicação e falha se a busca dos agentes parar de funcionar.
+
 Este repositório é público: workflows GitHub Actions devem usar runners hospedados pelo GitHub, como `ubuntu-latest`. A frota privada self-hosted Sufficit não deve ser usada aqui.
 
 Criar ou editar documentação não autoriza alterar produção, banco, credenciais, configuração de clientes ou executar os fluxos descritos. Publicação, push, merge e implantação seguem a autorização do usuário para a tarefa; não presuma autorização apenas porque o conteúdo é público.

@@ -28,7 +28,12 @@ class LayoutTests(unittest.TestCase):
 class WorkflowTests(unittest.TestCase):
     def test_public_repository_uses_github_hosted_runners(self):
         self.assertNotIn('self-hosted', WORKFLOW)
-        self.assertEqual(WORKFLOW.count('runs-on: ubuntu-latest'), 2)
+        self.assertEqual(WORKFLOW.count('runs-on: ubuntu-latest'), WORKFLOW.count('runs-on:'))
+
+    def test_agent_search_is_checked_after_deploy(self):
+        smoke = WORKFLOW[WORKFLOW.index('  smoke:'):]
+        self.assertIn('needs: deploy', smoke)
+        self.assertIn('skills/sufficit/sufficit-wiki/scripts/search.mjs', smoke)
 
     def test_index_is_built_after_jekyll_and_before_upload(self):
         jekyll = WORKFLOW.index('actions/jekyll-build-pages')

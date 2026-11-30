@@ -20,3 +20,17 @@ falhou porque o container Jekyll grava `_site` como root; corrigido com
 passou e, no domínio público, a busca por "caixa postal" retornou 9
 resultados com títulos corretos; busca sem acento ("renovacao") também
 funciona. Atalhos antigos (`/Genius/`) continuam respondendo.
+
+## Consumidores e sincronização
+
+O `AGENTS.md` ganhou a seção "Quem depende da wiki", que lista os consumidores
+(skill `sufficit-wiki`, assistente de triagem do Hermes no Fleet, links em skills,
+Blazor e documentos internos, DNS), o que cada um usa e o que fazer ao mover ou
+renomear páginas. O layout e o `pages.yml` apontam para essa seção. O novo job
+"Check search used by agents" roda o script da skill contra o site publicado
+depois de cada publicação.
+
+Na mesma revisão apareceu uma limitação no Fleet: o assistente do Hermes monta
+URLs `<caminho>.html` e ignora `permalink:`. As 9 páginas de AI, Genius e Fleet
+geram endereço 404 quando citadas. A limitação ficou anotada no código e no
+`AGENTS.md` do Fleet; a correção não foi feita.
