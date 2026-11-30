@@ -25,3 +25,5 @@ jobs:
         run: python3 scripts/markdown_coverage.py
       - name: Test the checker
         run: python3 -B -m unittest discover -s tests -v
+      - name: Warn about pages with an old review
+        run: python3 scripts/stale_pages.py --days 60

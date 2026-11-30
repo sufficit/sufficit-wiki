@@ -131,8 +131,9 @@ redirect_from:                       # endereços antigos, nunca remover
 - Ao mover ou renomear uma página, acrescente o endereço antigo em `redirect_from`. O redirecionamento (`_layouts/redirect.html`) preserva a âncora do link.
 - `pending` lista o que a página declara como planejado, em validação ou limitado. A página [Pendências e recursos em validação](https://github.com/sufficit/sufficit-wiki/blob/main/pendencias.md) é gerada a partir desses itens; o texto completo fica na própria página. Remova o item quando o recurso for entregue e a página revisada.
 - `tests/test_page_metadata.py` valida os campos, o namespace pelo caminho, a ausência de `permalink`, um único título por página e as âncoras de `pending`.
+- `revised` só muda quando as regras da página forem conferidas. A verificação de documentação (`scripts/stale_pages.py`) avisa, sem bloquear, as páginas com revisão acima de 60 dias.
 
-Planos de execução, quando solicitados ou necessários, ficam em `docs/PLAN-*.md`, nunca na raiz, e são listados com link relativo nesta seção enquanto existirem; plano concluído vira registro em `docs/activities/` e deixa de existir. Registros de atividade seguem a convenção local em `docs/activities/`. Esses arquivos também são públicos e devem obedecer às mesmas restrições; não transforme a wiki em arquivo de tarefas internas. Confira as convenções existentes antes de criar novos documentos.
+Planos de execução, quando solicitados ou necessários, ficam em `docs/PLAN-*.md`, nunca na raiz, e são listados com link relativo nesta seção enquanto existirem (hoje: [cobertura pelas perguntas dos clientes](docs/PLAN-WIKI-COVERAGE.md)); plano concluído vira registro em `docs/activities/` e deixa de existir. Registros de atividade seguem a convenção local em `docs/activities/`. Esses arquivos também são públicos e devem obedecer às mesmas restrições; não transforme a wiki em arquivo de tarefas internas. Confira as convenções existentes antes de criar novos documentos.
 
 ## Validação e entrega
 
