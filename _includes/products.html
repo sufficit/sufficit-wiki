@@ -1,6 +1,6 @@
 {%- comment -%}
   Purpose: cards for the Sufficit product pages, shown under every wiki page.
-  The list (title, summary, order, address) belongs to the landing pages service
+  The list (title, summary, order, address, icon) belongs to the landing pages service
   (GET https://landing.sufficit.com.br/api/public/showcase); nothing is kept here.
   The block stays hidden until the list arrives and when it is empty or the
   service fails. It sits outside the indexed page body, so it never matches a search.
@@ -24,7 +24,16 @@
           var link = document.createElement("a");
           link.href = page.url + (page.url.indexOf("?") < 0 ? "?" : "&") + "utm_source=sufficit-wiki&utm_medium=product-card";
           var name = document.createElement("strong");
-          name.textContent = page.title;
+          if (/^https:\/\//.test(page.icon || "")) {
+            var icon = document.createElement("img");
+            icon.src = page.icon;
+            icon.alt = "";
+            icon.width = 32;
+            icon.height = 32;
+            icon.loading = "lazy";
+            name.appendChild(icon);
+          }
+          name.appendChild(document.createTextNode(page.title));
           var summary = document.createElement("span");
           summary.textContent = page.summary || "";
           link.appendChild(name);

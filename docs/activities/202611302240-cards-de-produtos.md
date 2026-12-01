@@ -7,6 +7,7 @@ Owner's request (2026-11-30): give the Sufficit landing pages more exposure on o
 - The list comes from `GET https://landing.sufficit.com.br/api/public/showcase` (public, open
   CORS). The wiki keeps no copy; the block stays hidden until the list arrives and when it is
   empty or the service fails. Cards are built with `textContent`, only `https` addresses.
+- Each card shows the product icon when the list brings one (`https` only).
 - Links carry `utm_source=sufficit-wiki&utm_medium=product-card`.
 
 Validation: `python3 -m unittest discover -s tests` (27 tests, one new for the layout contract).
