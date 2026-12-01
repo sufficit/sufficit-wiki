@@ -16,6 +16,18 @@ class LayoutTests(unittest.TestCase):
         self.assertLess(LAYOUT.index('search-box.html'), body)
         self.assertGreater(LAYOUT.index('{{ content }}'), body)
 
+    def test_product_cards_stay_out_of_the_index_and_come_from_the_landing_service(self):
+        products = (ROOT / '_includes/products.html').read_text(encoding='utf-8')
+        body = LAYOUT.index(' data-pagefind-body{% endunless %}>')
+        include = LAYOUT.index('{% include products.html %}')
+        self.assertGreater(include, LAYOUT.index('wiki-revision'))
+        self.assertGreater(include, body)
+        self.assertNotIn('data-pagefind-body', products)
+        self.assertIn('https://landing.sufficit.com.br/api/public/showcase', products)
+        self.assertIn(' hidden>', products)
+        self.assertIn('textContent', products)
+        self.assertNotIn('innerHTML', products)
+
     def test_results_use_the_page_heading_as_title(self):
         self.assertIn('data-pagefind-meta="title"', LAYOUT)
         self.assertLess(LAYOUT.index('data-pagefind-meta="title"'), LAYOUT.index(' data-pagefind-body{% endunless %}>'))

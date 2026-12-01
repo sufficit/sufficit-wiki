@@ -1,0 +1,39 @@
+{%- comment -%}
+  Purpose: cards for the Sufficit product pages, shown under every wiki page.
+  The list (title, summary, order, address) belongs to the landing pages service
+  (GET https://landing.sufficit.com.br/api/public/showcase); nothing is kept here.
+  The block stays hidden until the list arrives and when it is empty or the
+  service fails. It sits outside the indexed page body, so it never matches a search.
+  Last modified: 2026-11-30
+{%- endcomment -%}
+<nav id="wiki-products" class="wiki-products" aria-labelledby="wiki-products-title" hidden>
+  <p id="wiki-products-title" class="wiki-products__title">Conheça os produtos Sufficit</p>
+  <ul></ul>
+</nav>
+<script>
+  (function () {
+    var block = document.getElementById("wiki-products");
+    if (!block || !window.fetch) return;
+    fetch("https://landing.sufficit.com.br/api/public/showcase")
+      .then(function (response) { return response.ok ? response.json() : { pages: [] }; })
+      .then(function (data) {
+        var list = block.querySelector("ul");
+        (Array.isArray(data.pages) ? data.pages : []).forEach(function (page) {
+          if (!page || typeof page.title !== "string" || !/^https:\/\//.test(page.url || "")) return;
+          var item = document.createElement("li");
+          var link = document.createElement("a");
+          link.href = page.url + (page.url.indexOf("?") < 0 ? "?" : "&") + "utm_source=sufficit-wiki&utm_medium=product-card";
+          var name = document.createElement("strong");
+          name.textContent = page.title;
+          var summary = document.createElement("span");
+          summary.textContent = page.summary || "";
+          link.appendChild(name);
+          link.appendChild(summary);
+          item.appendChild(link);
+          list.appendChild(item);
+        });
+        block.hidden = list.children.length === 0;
+      })
+      .catch(function () { /* the wiki reads the same without the cards */ });
+  })();
+</script>
