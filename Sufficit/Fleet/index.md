@@ -2,7 +2,7 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-11-30
+revised: 2026-12-02
 revision_note: "A seção sobre e-mail a operadoras descreve uma entrega do Fleet que depende de rollout e não foi conferida em um ambiente de cliente."
 redirect_from:
   - /ai/fleet/
@@ -78,7 +78,7 @@ O agente pode enviar e-mail a um contato verificado de uma operadora (fornecedor
 
 Este recurso está **em implantação**: não o trate como disponível em todas as contas. Ele depende de duas condições:
 
-- **Rollout do Fleet:** a resposta na mesma conversa (`receiptId`) e o limite por conversa só existem depois da publicação da entrega correspondente do Fleet (PR 159 do repositório sufficit-fleet). Antes dela, não estão disponíveis.
+- **Rollout do Fleet:** a resposta na mesma conversa (`receiptId`) e o limite por conversa só existem depois da publicação da [entrega correspondente do Fleet (PR 159)](https://github.com/sufficit/sufficit-fleet/pull/159). Antes dela, não estão disponíveis.
 - **Configuração do agente:** o agente precisa ter um coletor Gmail individual e um vínculo de correspondência com operadoras no Hermes, que define os contatos verificados.
 
 ### Quem pode receber
