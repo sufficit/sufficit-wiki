@@ -127,6 +127,17 @@ buscar o servidor de provisionamento. A ficha do telefone mostra se a
 **Falha na entrega**. Configuração entregue não prova que o ramal registrou:
 confira o registro no próprio aparelho.
 
+### Buscar a configuração atualizada
+
+Depois de alterar a configuração de um telefone provisionado, você pode pedir
+ao suporte que solicite uma nova busca. O aparelho precisa estar registrado e
+aceitar o comando do fabricante. Faça isso fora de uma ligação, pois alguns
+modelos reiniciam ao receber o pedido.
+
+Na ficha do telefone, confira se há uma entrega de configuração com horário
+posterior ao pedido. Se a mudança exigir reinicialização, confira também se o
+ramal voltou a registrar e teste a função alterada.
+
 ## Testar
 
 Na etapa **Testar**, marque as três conferências:
