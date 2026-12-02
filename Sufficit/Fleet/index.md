@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-02
-revision_note: "A seção sobre e-mail a operadoras descreve uma entrega do Fleet que depende de rollout e não foi conferida em um ambiente de cliente."
+revision_note: "Documentada a gestão dos ensinamentos globais e das exceções por agente, conforme a versão disponível do Fleet."
 redirect_from:
   - /ai/fleet/
 ---
@@ -11,6 +11,14 @@ redirect_from:
 # Guia do Sufficit Fleet
 
 O Fleet organiza o trabalho de agentes. Você pode configurar agentes, acompanhar suas tarefas e definir quando eles participam de uma conversa. A disponibilidade dos canais depende da configuração da sua empresa e das permissões da sua conta.
+
+## Ensinamentos globais
+
+Em ambientes com a opção **Ensinamentos globais**, gestores globais podem definir orientações para todos os agentes atuais e novos. Selecione um contexto para registrar a alteração na auditoria. Escolha **Novo ensinamento**, escreva a orientação, informe o motivo e salve. Por padrão, o ensinamento está ativo.
+
+Para abrir uma exceção, selecione o ensinamento, escolha o agente do contexto, marque **Ignorar este ensinamento** e salve com um motivo. Desmarque a opção para o agente voltar a seguir a regra global. Para suspender a orientação em toda a frota, selecione **Toda a frota** e desmarque **Ativo por padrão**.
+
+A orientação inicial trata de como se dirigir às pessoas em voz e texto. Quando houver dúvida sobre o nome, o agente deve responder diretamente ou usar uma referência verificável, como o assunto ou o horário do pedido.
 
 ## Modos de resposta em grupos do WhatsApp
 
