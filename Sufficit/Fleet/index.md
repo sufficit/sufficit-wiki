@@ -41,6 +41,8 @@ Em ambientes com a integração GitHub e a ferramenta `issue_add_label` habilita
 
 Para cadastrar o critério, use uma credencial autorizada no contexto e envie `PUT /api/fleet/v1/contexts/{contextId}/lessons/{blockId}`. Escolha um UUID estável para o ensinamento. No corpo JSON, informe o mesmo contexto em `auditContextId`, o motivo em `reason`, o tipo `customer-training` em `kind` e a orientação em `text`. Use `expectedVersion: 0` na criação. Consulte os ensinamentos em `GET /api/fleet/v1/contexts/{contextId}/lessons` e use a versão retornada para editar o mesmo critério.
 
+Em versões com a nova rota do MCP, configure o executor para enviar JSON-RPC por `POST /api/fleet/github/mcp?agentId={agentId}`, usando o UUID do agente na URL e a credencial dele no cabeçalho de autorização. O método `tools/list` lista as ferramentas disponíveis para esse agente.
+
 Durante uma missão com permissão de escrita, o agente pode aplicar a etiqueta conforme o treinamento. No primeiro uso, a ferramenta cria a etiqueta se ela ainda estiver ausente do repositório. As demais etiquetas da issue são preservadas.
 
 ## Modos de resposta em grupos do WhatsApp
