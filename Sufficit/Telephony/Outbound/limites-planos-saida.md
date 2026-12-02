@@ -6,6 +6,8 @@ revised: 2026-11-05
 redirect_from:
   - /Sufficit/Telephony/limites-planos-saida.html
 pending:
+  - text: "Suspensão reversível do FLEX por contrato: em validação."
+    section: "#zero-canais-na-entrada-e-na-saída"
   - text: "Alerta de referência dos planos ilimitados: depende da versão."
     section: "#planos-e-limites"
   - text: "Limite do plano Livre: aplicação não confirmada em todas as versões."
@@ -29,6 +31,17 @@ Compare a quantidade de ligações admitidas e o número de ligações simultân
 | Livre (FREE) | 1 | Referência prevista de 10 nas últimas 24 horas | A aplicação desse limite não está confirmada em todas as versões; não usar como garantia de disponibilidade ou bloqueio. |
 
 Individual, Flexível e Flexível+ não têm franquia de minutos de fala nesta regra; o controle descrito é de tentativas e canais. Destinos habilitados, crédito e demais condições do contrato continuam aplicáveis. Nos ilimitados, os destinos dependem da modalidade contratada: fixos ou móveis e eventuais destinos adicionais habilitados.
+
+## Zero canais na entrada e na saída
+
+| Onde aparece o zero | Efeito sobre uma nova chamada |
+| --- | --- |
+| Limite de chamadas simultâneas de um número de entrada | Com limite zero, o número recebe chamadas sem aplicar um teto de simultaneidade próprio. As demais regras de entrada continuam valendo. |
+| Canais de um tronco FLEX de saída | Com zero canais, nenhuma chamada nova pode usar esse tronco, mesmo quando ele está ocioso. O FLEX também fica fora da seleção quando está ausente. |
+
+A chamada ainda pode sair por outro plano elegível. Se nenhum deles atender à chamada, a saída pelo tarifado depende de a alternativa estar habilitada e de haver saldo suficiente.
+
+**Suspensão reversível por contrato (em validação).** Quando uma suspensão autorizada deixa o cliente sem cobertura FLEX, a sincronização retira o tronco da lista de saída. Gravar um tronco com zero canais é ambíguo entre versões porque a importação legada de serviços pode convertê-lo em um canal. Ao terminar a suspensão, a sincronização recalcula os canais segundo os contratos vigentes. O procedimento afeta a seleção de novas chamadas.
 
 ## Compartilhado corresponde ao Flexível+
 
