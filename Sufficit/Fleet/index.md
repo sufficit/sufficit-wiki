@@ -35,11 +35,15 @@ não recebeu essa revisão pode mostrar um valor anterior ou ficar sem confirma�
 Para agentes com voz sincronizada, o painel também identifica os módulos de voz,
 a versão selecionada e a última versão confirmada pelo provedor.
 
+## Consultar a API REST
+
+Em versões com a convenção de rotas por família, o caminho identifica a operação e a query string identifica os recursos. Por exemplo, `GET /api/fleet/v1/agents/item?id={id}` consulta um agente e `GET /api/fleet/v1/agents?contextId={contextId}` lista os agentes de um contexto. Use o cabeçalho de autorização para a credencial. O Swagger da instalação em `/swagger/index.html` mostra a URL, os parâmetros obrigatórios e o corpo de cada operação. Integrações que usam os caminhos anteriores continuam funcionando.
+
 ## Ensinar os agentes a marcar issues do GitHub
 
 Em ambientes com a integração GitHub e a ferramenta `issue_add_label` habilitadas, a triagem, a engenharia e a revisão podem marcar a issue aberta que deu origem à missão. Cada cliente define o nome das etiquetas (labels) e quando aplicá-las. Por exemplo, uma equipe pode usar `acessibilidade` quando a proposta incluir navegação por teclado ou suporte a leitores de tela.
 
-Para cadastrar o critério, use uma credencial autorizada no contexto e envie `PUT /api/fleet/v1/contexts/{contextId}/lessons/{blockId}`. Escolha um UUID estável para o ensinamento. No corpo JSON, informe o mesmo contexto em `auditContextId`, o motivo em `reason`, o tipo `customer-training` em `kind` e a orientação em `text`. Use `expectedVersion: 0` na criação. Consulte os ensinamentos em `GET /api/fleet/v1/contexts/{contextId}/lessons` e use a versão retornada para editar o mesmo critério.
+Para cadastrar o critério, use uma credencial autorizada no contexto e envie `PUT /api/fleet/v1/contexts/lessons?contextId={contextId}&blockId={blockId}`. Escolha um UUID estável para o ensinamento. No corpo JSON, informe o mesmo contexto em `auditContextId`, o motivo em `reason`, o tipo `customer-training` em `kind` e a orientação em `text`. Use `expectedVersion: 0` na criação. Consulte os ensinamentos em `GET /api/fleet/v1/contexts/lessons?contextId={contextId}` e use a versão retornada para editar o mesmo critério.
 
 Em versões com a nova rota do MCP, configure o executor para enviar JSON-RPC por `POST /api/fleet/github/mcp?agentId={agentId}`, usando o UUID do agente na URL e a credencial dele no cabeçalho de autorização. O método `tools/list` lista as ferramentas disponíveis para esse agente. Para executores com as integrações correspondentes, o workspace do WhatsApp usa `POST /api/fleet/whatsapp/mcp?agentId={agentId}` e a consulta à documentação do suporte Telegram usa `POST /api/fleet/telegram/mcp?agentId={agentId}`. Cada integração exige a credencial do agente.
 
