@@ -3,6 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-11-30
+revision_note: "A seção sobre e-mail a operadoras descreve uma entrega do Fleet que depende de rollout e não foi conferida em um ambiente de cliente."
 redirect_from:
   - /ai/fleet/
 ---
@@ -68,6 +69,48 @@ A consulta usa o acesso já concedido ao agente. As ações de criar, editar e
 remover blocos, e a conversa de treinamento, dependem de uma permissão própria.
 A consulta em somente leitura depende da versão do Fleet, do Genius e do
 executor do agente.
+
+## E-mail a operadoras pelo coletor Gmail
+
+O agente pode enviar e-mail a um contato verificado de uma operadora (fornecedor) pela ferramenta `collector_gmail_send_supplier`, sem pedir a aprovação de um operador a cada mensagem. As respostas podem seguir dentro da mesma conversa do Gmail.
+
+### Disponibilidade
+
+Este recurso está **em implantação**: não o trate como disponível em todas as contas. Ele depende de duas condições:
+
+- **Rollout do Fleet:** a resposta na mesma conversa (`receiptId`) e o limite por conversa só existem depois da publicação da entrega correspondente do Fleet (PR 159 do repositório sufficit-fleet). Antes dela, não estão disponíveis.
+- **Configuração do agente:** o agente precisa ter um coletor Gmail individual e um vínculo de correspondência com operadoras no Hermes, que define os contatos verificados.
+
+### Quem pode receber
+
+A única lista de destinatários permitidos é a de contatos verificados (`SupplierEmails`) do vínculo de correspondência com operadoras do Hermes do agente. Qualquer outro destinatário continua exigindo o caminho com aprovação do operador (`collector_gmail_send_approved`) e é recusado aqui com uma mensagem de erro clara.
+
+### Registro, repetição e envio incerto
+
+- O envio é registrado em nome do próprio agente (`agent:<id>`), não de um operador.
+- O `requestId` é idempotente: repetir o mesmo `requestId` nunca envia duas vezes. O Fleet reserva a mensagem antes de transmiti-la.
+- Se o resultado do envio for incerto, a mensagem fica como `Unconfirmed`. Confira a pasta **Enviados** da caixa antes de tentar enviar de novo.
+
+### Limites
+
+- No máximo **20 mensagens por agente em 24 horas**.
+- No máximo **5 mensagens por conversa do Gmail em 24 horas** (limite novo, dependente do rollout).
+
+### Responder dentro da conversa da operadora
+
+O parâmetro opcional `receiptId` é o recibo de uma mensagem coletada, devolvido pela ferramenta `collector_supplier_mail`. Com ele, a resposta sai dentro da conversa do Gmail dessa mensagem: o Fleet envia o `threadId` ao Gmail e preenche `In-Reply-To` e `References` com os identificadores das mensagens da conversa.
+
+- Só são aceitos recibos da caixa do próprio agente cujo remetente seja um contato verificado.
+- O destinatário nunca é tirado de `From` ou `Reply-To` da mensagem recebida e continua precisando ser um contato verificado.
+- O assunto é definido pelo servidor como `Re: <assunto da operadora>`, sem repetir prefixos `Re:`. O `subject` informado pelo agente é ignorado.
+- O envio é recusado, antes de qualquer registro ou transmissão, se o assunto da operadora tiver mais de 160 caracteres ou caracteres de controle.
+- Ao repetir um `requestId`, o Fleet devolve o estado já registrado sem enviar de novo e mantém o assunto gravado na primeira vez.
+- Sem `receiptId`, o envio funciona como antes.
+
+### Ferramentas relacionadas
+
+- `collector_supplier_mail` lista as mensagens coletadas dos contatos verificados do agente, pode filtrar as que citam um protocolo no assunto e abre um recibo. É dela que vem o `receiptId`.
+- `collector_supplier_attachment` abre um anexo de um desses recibos.
 
 ## Guias relacionados
 
