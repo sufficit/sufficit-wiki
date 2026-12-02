@@ -20,6 +20,19 @@ Para abrir uma exceção, selecione o ensinamento, escolha o agente do contexto,
 
 A orientação inicial trata de como se dirigir às pessoas em voz e texto. Quando houver dúvida sobre o nome, o agente deve responder diretamente ou usar uma referência verificável, como o assunto ou o horário do pedido.
 
+## Treinamento por cliente, agente e proprietário
+
+Um bloco do cliente vale para os agentes daquele contexto. Um bloco do agente
+vale para aquele agente. O proprietário de um executor pessoal também pode
+manter uma biblioteca privada e escolher os blocos que deseja aplicar em seus
+executores.
+
+Na tela de treinamento de um agente de serviço, versões compatíveis do Genius
+exibem os blocos compartilhados junto aos individuais. A revisão configurada
+identifica o conteúdo compartilhado atual. A última entrega confirmada indica
+qual revisão o Fleet enviou com sucesso à sessão de texto. Uma sessão que ainda
+não recebeu essa revisão pode mostrar um valor anterior ou ficar sem confirmação.
+
 ## Modos de resposta em grupos do WhatsApp
 
 Use os modos abaixo em um grupo integrado ao Fleet com um agente anfitrião. O modo define quando o agente pode responder no grupo. O acesso às ferramentas e a autorização para executar ações seguem as permissões da integração.
