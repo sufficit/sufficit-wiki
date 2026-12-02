@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-02
-revision_note: "Documentada a gestão dos ensinamentos globais e das exceções por agente, conforme a versão disponível do Fleet."
+revision_note: "Explicados os quatro escopos de treinamento, os recibos de texto e a confirmação de voz."
 redirect_from:
   - /ai/fleet/
 ---
@@ -32,6 +32,8 @@ exibem os blocos compartilhados junto aos individuais. A revisão configurada
 identifica o conteúdo compartilhado atual. A última entrega confirmada indica
 qual revisão o Fleet enviou com sucesso à sessão de texto. Uma sessão que ainda
 não recebeu essa revisão pode mostrar um valor anterior ou ficar sem confirmação.
+Para agentes com voz sincronizada, o painel também identifica os módulos de voz,
+a versão selecionada e a última versão confirmada pelo provedor.
 
 ## Modos de resposta em grupos do WhatsApp
 
