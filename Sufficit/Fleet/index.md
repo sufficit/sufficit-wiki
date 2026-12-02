@@ -35,6 +35,14 @@ não recebeu essa revisão pode mostrar um valor anterior ou ficar sem confirma�
 Para agentes com voz sincronizada, o painel também identifica os módulos de voz,
 a versão selecionada e a última versão confirmada pelo provedor.
 
+## Ensinar os agentes a marcar issues do GitHub
+
+Em ambientes com a integração GitHub e a ferramenta `issue_add_label` habilitadas, a triagem, a engenharia e a revisão podem marcar a issue aberta que deu origem à missão. Cada cliente define o nome das etiquetas (labels) e quando aplicá-las. Por exemplo, uma equipe pode usar `acessibilidade` quando a proposta incluir navegação por teclado ou suporte a leitores de tela.
+
+Para cadastrar o critério, use uma credencial autorizada no contexto e envie `PUT /api/fleet/v1/contexts/{contextId}/lessons/{blockId}`. Escolha um UUID estável para o ensinamento. No corpo JSON, informe o mesmo contexto em `auditContextId`, o motivo em `reason`, o tipo `customer-training` em `kind` e a orientação em `text`. Use `expectedVersion: 0` na criação. Consulte os ensinamentos em `GET /api/fleet/v1/contexts/{contextId}/lessons` e use a versão retornada para editar o mesmo critério.
+
+Durante uma missão com permissão de escrita, o agente pode aplicar a etiqueta conforme o treinamento. No primeiro uso, a ferramenta cria a etiqueta se ela ainda estiver ausente do repositório. As demais etiquetas da issue são preservadas.
+
 ## Modos de resposta em grupos do WhatsApp
 
 Use os modos abaixo em um grupo integrado ao Fleet com um agente anfitrião. O modo define quando o agente pode responder no grupo. O acesso às ferramentas e a autorização para executar ações seguem as permissões da integração.
