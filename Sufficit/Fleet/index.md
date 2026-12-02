@@ -149,6 +149,10 @@ O parâmetro opcional `receiptId` é o recibo de uma mensagem coletada, devolvid
 - `collector_supplier_mail` lista as mensagens coletadas dos contatos verificados do agente, pode filtrar as que citam um protocolo no assunto e abre um recibo. É dela que vem o `receiptId`.
 - `collector_supplier_attachment` abre um anexo de um desses recibos.
 
+## Recepção do escritório
+
+Nas versões do Fleet e do escritório com **recepção compartilhada**, a seleção em **Atendente da recepção** vale para quem visita a mesma frota. Escolha um agente ativo ou **Sem atendente**. Se outra pessoa alterar a escolha enquanto a página estiver aberta, confira o atendente atual antes de tentar novamente. A mesa do agente continua reservada enquanto ele atende no balcão ou participa de uma reunião.
+
 ## Guias relacionados
 
 - [Sufficit AI](../AI/index.md)
