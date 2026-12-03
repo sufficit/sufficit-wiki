@@ -2,10 +2,10 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-02
-revision_note: "Incluída a seção de modos de operação das missões, em validação; sem publicação em produção confirmada."
+revised: 2026-12-03
+revision_note: "Modos de operação das missões, em validação; incluída a regra de omitir a orientação quando a cópia registrada está ilegível, que depende de atualização posterior."
 pending:
-  - text: "Modos de operação das missões: em validação, sem publicação em produção confirmada."
+  - text: "Modos de operação das missões: em validação; a verificação na versão em uso e a omissão da orientação com cópia ilegível estão pendentes."
     section: "#disponibilidade-dos-modos"
 redirect_from:
   - /ai/fleet/
@@ -164,7 +164,7 @@ Um modo de operação é uma orientação escrita que o Fleet acrescenta ao pedi
 
 ### Disponibilidade dos modos
 
-Este recurso está **em validação**: o comportamento descrito já foi implementado e testado, mas a publicação em produção e a verificação na versão em uso ainda estão pendentes. Não o trate como disponível em todas as contas antes da atualização do Fleet. Nenhum modo vem pré-criado; eles só existem depois de um usuário autorizado cadastrá-los.
+Este recurso está **em validação**: o comportamento descrito já foi implementado, mas a verificação na versão em uso ainda está pendente. Não o trate como disponível em todas as contas antes de confirmar a versão do Fleet. A regra de omitir a orientação quando a cópia registrada está ausente ou ilegível depende de uma atualização posterior. Nenhum modo vem pré-criado; eles só existem depois de um usuário autorizado cadastrá-los.
 
 ### O que um modo contém
 
@@ -183,6 +183,7 @@ Use uma credencial autorizada no contexto. A lista fica em `GET /api/fleet/v1/ca
 
 1. Ao aceitar a missão, o Fleet registra uma cópia do texto do modo. Alterações posteriores no cadastro não reescrevem o que uma missão já aceita carrega.
 2. A opção **Ativo** e a existência do modo são conferidas continuamente. Se o modo for desativado ou excluído, a orientação deixa de ser aplicada, inclusive em missões já aceitas.
+   O texto aplicado vem sempre da cópia registrada na aceitação, nunca do cadastro atual. Se uma missão selecionou um modo, mas a cópia está ausente ou ilegível, a orientação é omitida e a missão segue sem ela; o Fleet registra essa omissão na atividade da missão.
 3. Em uma missão criada manualmente com um modo desativado, o Fleet recusa o pedido. Quando uma automação (gatilho) usa um modelo cujo modo está desativado, a missão é criada sem a orientação, para não bloquear o trabalho automático.
 4. Missões sem modo continuam como antes.
 
