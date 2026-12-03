@@ -71,17 +71,20 @@ corpo e o mesmo `requestId`. Para detalhes dos campos e permissões, consulte o
 
 ### Acesso externo dos executores em nuvem
 
-Em instalações com esse recurso configurado, o gestor do contexto pode
-habilitar ou desabilitar conexões de saída para a internet pública nos
-executores pessoais em nuvem vinculados ao contexto. Por padrão, vale a
-política de rede existente. A opção preserva as regras de entrada.
+Em instalações com esse recurso configurado, o gestor pode habilitar ou
+desabilitar conexões de saída para a internet pública em um executor pessoal
+de sessão ou agente em nuvem. Cada executor tem sua própria configuração e
+começa com a política de rede padrão.
 
-Consulte `GET /api/fleet/v1/contexts/executor-egress?contextId={id}` para
-ver a revisão e o estado efetivo. Envie um `PUT` à mesma rota com
-`enabled`, `expectedRevision` e `reason`. Se `pending` estiver ativo,
-consulte novamente para confirmar a aplicação. `addressFamilies` indica
-as famílias de endereços incluídas na política aplicada. Consulte o histórico
-pela mesma rota com `afterRevision`.
+Consulte `GET /api/fleet/v1/executors/egress?contextId={id}&workspaceId={workspaceId}`
+para ver a revisão e o estado efetivo do executor. Envie um `PUT` à mesma
+rota com `enabled`, `expectedRevision` e `reason`. Enquanto `pending`
+estiver ativo, consulte novamente para confirmar a aplicação.
+
+O Controle de Serviços pode consultar o histórico do contexto em
+`GET /api/fleet/v1/contexts/executor-egress?contextId={id}`.
+Cada registro informa o executor e quando a mudança entrou em vigor.
+Use `afterRevision` para continuar a leitura do histórico.
 
 ### Teto de ambientes da conta pessoal
 
