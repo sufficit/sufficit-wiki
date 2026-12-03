@@ -15,7 +15,7 @@ Este repositório centraliza documentação em Markdown sobre fluxos de negócio
 | [Integrações](Sufficit/Gateway/index.md) | `Sufficit.Gateway` | [WhatsApp](Sufficit/Gateway/WhatsApp/index.md) (`Sufficit.Gateway.WhatsApp`) e [Zabbix](Sufficit/Gateway/Zabbix/index.md) (`Sufficit.Gateway.Zabbix`). |
 | [Sufficit AI](Sufficit/AI/index.md) | `Sufficit.AI` | Privacidade de memórias e o [Guia do Genius](Sufficit/AI/Genius/index.md) (`Sufficit.AI.Genius`). |
 | [Identidade e acesso](Sufficit/Identity/index.md) | `Sufficit.Identity` | Login no painel, senha, duas etapas e permissões. |
-| [Sufficit Fleet](Sufficit/Fleet/index.md) | `Sufficit.Fleet` | Agentes, modos de resposta no WhatsApp e triagem do Hermes. |
+| [Sufficit Fleet](Sufficit/Fleet/index.md) | `Sufficit.Fleet` | Agentes, modos de resposta no WhatsApp, modos de operação das missões (em validação) e triagem do Hermes. |
 | [Financeiro](Sufficit/Finance/index.md) | `Sufficit.Finance` | Boletos, pagamentos, vencimento e notas fiscais. |
 
 Ainda sem páginas: catálogo e contratos, renovação e recorrência em geral, cancelamento, estados e permissões funcionais, integrações públicas com exemplos e perguntas frequentes. Esta lista não afirma disponibilidade de funcionalidades no produto.

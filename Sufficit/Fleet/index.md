@@ -3,7 +3,10 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-02
-revision_note: "Explicados os quatro escopos de treinamento, os recibos de texto e a confirmação de voz."
+revision_note: "Incluída a seção de modos de operação das missões, em validação; sem publicação em produção confirmada."
+pending:
+  - text: "Modos de operação das missões: em validação, sem publicação em produção confirmada."
+    section: "#disponibilidade-dos-modos"
 redirect_from:
   - /ai/fleet/
 ---
@@ -154,6 +157,38 @@ O parâmetro opcional `receiptId` é o recibo de uma mensagem coletada, devolvid
 ## Recepção do escritório
 
 Nas versões do Fleet e do escritório com **recepção compartilhada**, a seleção em **Atendente da recepção** vale para quem visita a mesma frota. Escolha um agente ativo ou **Sem atendente**. Se outra pessoa alterar a escolha enquanto a página estiver aberta, confira o atendente atual antes de tentar novamente. A mesa do agente continua reservada enquanto ele atende no balcão ou participa de uma reunião.
+
+## Modos de operação das missões
+
+Um modo de operação é uma orientação escrita que o Fleet acrescenta ao pedido de uma missão para indicar como ela deve ser executada. Cada contexto cria os próprios modos. O nome é livre e serve só para exibição; o Fleet identifica o modo pelo seu identificador.
+
+### Disponibilidade dos modos
+
+Este recurso está **em validação**: o comportamento descrito já foi implementado e testado, mas a publicação em produção e a verificação na versão em uso ainda estão pendentes. Não o trate como disponível em todas as contas antes da atualização do Fleet. Nenhum modo vem pré-criado; eles só existem depois de um usuário autorizado cadastrá-los.
+
+### O que um modo contém
+
+- **Nome**: até 120 caracteres, único dentro do contexto.
+- **Instruções**: obrigatórias, até 20.000 caracteres.
+- **Entrega esperada, evidência de conclusão e limites de escopo**: opcionais, até 4.000 caracteres cada. Os limites só restringem o trabalho; nunca ampliam o que a missão pode fazer.
+- **Ativo**: quando desmarcado, o modo deixa de ser aplicado.
+
+Um modo **não concede permissões nem ferramentas** e não altera os limites do Fleet. Ele apenas orienta a execução.
+
+### Como gerenciar
+
+Use uma credencial autorizada no contexto. A lista fica em `GET /api/fleet/v1/catalog/modes?contextId={contextId}` e um modo em `GET /api/fleet/v1/catalog/modes/item?id={id}`. Para criar ou alterar, envie `PUT /api/fleet/v1/catalog/modes/item?id={id}` com `contextId`, o motivo (`reason`, até 500 caracteres), a `configuration` e, na alteração, a revisão lida em `expectedRevision`. Se outra pessoa alterou o modo antes, a resposta indica conflito: leia novamente e repita. Para excluir, use `DELETE` na mesma rota com `contextId`, `expectedRevision` e `reason`. A exclusão é recusada enquanto algum modelo de missão do contexto ainda selecionar o modo.
+
+### Como o modo chega à missão
+
+1. Ao aceitar a missão, o Fleet registra uma cópia do texto do modo. Alterações posteriores no cadastro não reescrevem o que uma missão já aceita carrega.
+2. A opção **Ativo** e a existência do modo são conferidas continuamente. Se o modo for desativado ou excluído, a orientação deixa de ser aplicada, inclusive em missões já aceitas.
+3. Em uma missão criada manualmente com um modo desativado, o Fleet recusa o pedido. Quando uma automação (gatilho) usa um modelo cujo modo está desativado, a missão é criada sem a orientação, para não bloquear o trabalho automático.
+4. Missões sem modo continuam como antes.
+
+### Exemplo fictício
+
+Uma equipe pode cadastrar modos como **Prototipagem** (para experimentos), **Implementação** (para trabalho já aprovado), **Simplificação** (para reduzir complexidade sem mudar comportamento), **Evolução** (para melhorias medidas) e **Manutenção** (para confiabilidade). Esses nomes são apenas uma sugestão: cada contexto escolhe os seus.
 
 ## Guias relacionados
 
