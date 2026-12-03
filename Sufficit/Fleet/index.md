@@ -87,6 +87,18 @@ Em versões com a nova rota do MCP, configure o executor para enviar JSON-RPC po
 
 Durante uma missão com permissão de escrita, o agente pode aplicar a etiqueta conforme o treinamento. No primeiro uso, a ferramenta cria a etiqueta se ela ainda estiver ausente do repositório. As demais etiquetas da issue são preservadas.
 
+## Acompanhar entregas do GitHub
+
+Em versões compatíveis com a integração GitHub habilitada, o revisor pode
+começar a ler as alterações de um PR enquanto as verificações do GitHub rodam.
+A aprovação pelo Fleet e o merge exigem verificações aprovadas no commit atual.
+
+Se o código já foi incorporado e o pedido ainda depende de publicação ou teste,
+consulte a missão do Fleet para localizar o responsável e a evidência solicitada.
+Registre o resultado na própria missão para retomar a conferência. Quando a
+triagem encontra uma entrega já em andamento para o mesmo pedido, a missão
+identifica o trabalho existente para que você possa acompanhá-lo.
+
 ## Modos de resposta em grupos do WhatsApp
 
 Use os modos abaixo em um grupo integrado ao Fleet com um agente anfitrião. O modo define quando o agente pode responder no grupo. O acesso às ferramentas e a autorização para executar ações seguem as permissões da integração.
