@@ -73,17 +73,18 @@ corpo e o mesmo `requestId`. Para detalhes dos campos e permissões, consulte o
 
 Em instalações com esse recurso configurado, o gestor pode habilitar ou
 desabilitar conexões de saída para a internet pública em um executor pessoal
-de sessão ou agente em nuvem. Cada executor tem sua própria configuração e
-começa com a política de rede padrão.
+de sessão ou agente em nuvem. O `executorId` é o GUID do executor, disponível
+como `workspaceId` no diretório do Run. Cada executor começa com a política
+de rede padrão.
 
-Consulte `GET /api/fleet/v1/executors/egress?contextId={id}&workspaceId={workspaceId}`
+Consulte `GET /api/fleet/v1/executors/egress?contextId={id}&executorId={executorId}`
 para ver a revisão e o estado efetivo do executor. Envie um `PUT` à mesma
 rota com `enabled`, `expectedRevision` e `reason`. Enquanto `pending`
 estiver ativo, consulte novamente para confirmar a aplicação.
 
 O Controle de Serviços pode consultar o histórico do contexto em
 `GET /api/fleet/v1/contexts/executor/egress?contextId={id}`.
-Cada registro informa o executor e quando a mudança entrou em vigor.
+Cada registro informa o `executorId` e quando a mudança entrou em vigor.
 Use `afterRevision` para continuar a leitura do histórico.
 
 ### Teto de ambientes da conta pessoal
