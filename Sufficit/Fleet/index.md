@@ -5,7 +5,7 @@ area: Sufficit Fleet
 revised: 2026-12-03
 revision_note: "Perfis e acompanhamento de capacidade pela API. Modos de operação das missões seguem em validação."
 pending:
-  - text: "Modos de operação das missões: em validação; a verificação na versão em uso e a omissão da orientação com cópia ilegível estão pendentes."
+  - text: "Modos de operação das missões: código publicado, em validação até o aceite funcional (criar modo, modelo, missão e conferir a orientação)."
     section: "#disponibilidade-dos-modos"
 redirect_from:
   - /ai/fleet/
@@ -197,7 +197,7 @@ Um modo de operação é uma orientação escrita que o Fleet acrescenta ao pedi
 
 ### Disponibilidade dos modos
 
-Este recurso está **em validação**: o comportamento descrito já foi implementado, mas a verificação na versão em uso ainda está pendente. Não o trate como disponível em todas as contas antes de confirmar a versão do Fleet. A regra de omitir a orientação quando a cópia registrada está ausente ou ilegível depende de uma atualização posterior. Nenhum modo vem pré-criado; eles só existem depois de um usuário autorizado cadastrá-los.
+Este recurso está **em validação**: o código com o comportamento descrito já foi publicado, mas o aceite funcional ainda está pendente. Não o trate como disponível em todas as contas antes de confirmar a versão do Fleet. Nenhum modo vem pré-criado; eles só existem depois de um usuário autorizado cadastrá-los.
 
 ### O que um modo contém
 
