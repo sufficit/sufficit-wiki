@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-03
-revision_note: "Modos de operação das missões, em validação; incluída a regra de omitir a orientação quando a cópia registrada está ilegível, que depende de atualização posterior."
+revision_note: "Perfis e acompanhamento de capacidade pela API. Modos de operação das missões seguem em validação."
 pending:
   - text: "Modos de operação das missões: em validação; a verificação na versão em uso e a omissão da orientação com cópia ilegível estão pendentes."
     section: "#disponibilidade-dos-modos"
@@ -47,18 +47,35 @@ Para acompanhar mudanças enquanto uma tela está aberta, use o fluxo SSE em `GE
 ### Capacidade do executor de um agente
 
 Em instalações com a API de capacidade habilitada, administradores de infraestrutura
-podem solicitar um perfil de CPU e memória para agentes gerenciados pelo Sufficit Run.
+com acesso ao contexto podem solicitar um perfil de CPU e memória para agentes
+gerenciados pelo Sufficit Run.
 Consulte primeiro a revisão em
 `GET /api/fleet/v1/agents/executor/capacity?contextId={contextId}&id={agentId}`.
-Envie um `PUT` à mesma rota com a revisão, um identificador da solicitação
-(`requestId`), o motivo (`reason`) e o perfil (`tier`).
+Envie um `PUT` à mesma rota com `revision`, um UUID novo em `requestId`,
+o motivo (`reason`) e o perfil (`tier`). Os perfis disponíveis são `standard`,
+`code` e `standard-large`. O perfil `standard-large` tem limite de 4 vCPU
+e 4 GiB de RAM. Para condicionar a troca ao perfil atual, informe `expectedTier`.
 
-O aceite registra a solicitação. O Fleet aguarda o trabalho em andamento e
-confirma o novo perfil quando o executor estiver pronto. Consulte a mesma rota
-com `GET` para acompanhar o estado. Durante o redimensionamento, novas missões
-aguardam a confirmação. Para um executor suspenso, o perfil entra em uso
-na próxima retomada. A capacidade é configurada por agente. O teto de ambientes
-na conta pessoal é administrado no Sufficit Run.
+O HTTP 202 confirma o registro do pedido. Consulte a mesma rota com `GET`
+e confira o `requestId` para acompanhar o resultado.
+
+| Estado | O que significa |
+| --- | --- |
+| `pending` | O Fleet aguarda a conclusão do trabalho em andamento e a confirmação do Run. Novas missões aguardam. |
+| `verified` | O Run confirmou o perfil. Se o executor estiver suspenso, o perfil entra em uso na próxima retomada. |
+| `refused` | O pedido foi recusado. Consulte o código em `error` antes de enviar outro pedido. |
+
+Se a resposta do envio se perder, consulte o estado antes de repetir o mesmo
+corpo e o mesmo `requestId`. Para detalhes dos campos e permissões, consulte o
+[Swagger do Fleet](https://fleet.sufficit.com.br/swagger/index.html).
+
+### Teto de ambientes da conta pessoal
+
+A cota da conta pessoal no Genius indica quantos ambientes de nuvem a conta
+pode manter. Ambientes suspensos continuam contando até serem retirados. Uma
+conta no limite pode receber `executor_limit_reached` ao criar um ambiente.
+O ajuste desse teto é feito por um administrador do Sufficit Run. O perfil de
+CPU e memória é escolhido individualmente para cada executor.
 
 ## Ensinar os agentes a marcar issues do GitHub
 
