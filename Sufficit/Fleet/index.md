@@ -69,6 +69,20 @@ Se a resposta do envio se perder, consulte o estado antes de repetir o mesmo
 corpo e o mesmo `requestId`. Para detalhes dos campos e permissões, consulte o
 [Swagger do Fleet](https://fleet.sufficit.com.br/swagger/index.html).
 
+### Acesso externo dos executores em nuvem
+
+Em instalações com esse recurso configurado, o gestor do contexto pode
+habilitar ou desabilitar conexões de saída para a internet pública nos
+executores pessoais em nuvem vinculados ao contexto. Por padrão, vale a
+política de rede existente. A opção preserva as regras de entrada.
+
+Consulte `GET /api/fleet/v1/contexts/executor-egress?contextId={id}` para
+ver a revisão e o estado efetivo. Envie um `PUT` à mesma rota com
+`enabled`, `expectedRevision` e `reason`. Se `pending` estiver ativo,
+consulte novamente para confirmar a aplicação. `addressFamilies` indica
+as famílias de endereços incluídas na política aplicada. Consulte o histórico
+pela mesma rota com `afterRevision`.
+
 ### Teto de ambientes da conta pessoal
 
 A cota da conta pessoal no Genius indica quantos ambientes de nuvem a conta
