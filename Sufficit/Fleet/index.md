@@ -44,6 +44,22 @@ Em versões com a convenção de rotas por família, o caminho identifica a oper
 
 Para acompanhar mudanças enquanto uma tela está aberta, use o fluxo SSE em `GET /api/fleet/v1/events/stream?contextId={id}&tail=true` nas versões com suporte a esse parâmetro. O evento `ready` informa o cursor inicial. Leia o estado atual nesse momento e atualize a tela ao receber `activity`. A conexão é renovada a cada 45 segundos para conferir o acesso. Para reproduzir eventos desde a última leitura, envie o cursor em `Last-Event-ID`.
 
+### Capacidade do executor de um agente
+
+Em instalações com a API de capacidade habilitada, administradores de infraestrutura
+podem solicitar um perfil de CPU e memória para agentes gerenciados pelo Sufficit Run.
+Consulte primeiro a revisão em
+`GET /api/fleet/v1/agents/executor/capacity?contextId={contextId}&id={agentId}`.
+Envie um `PUT` à mesma rota com a revisão, um identificador da solicitação
+(`requestId`), o motivo (`reason`) e o perfil (`tier`).
+
+O aceite registra a solicitação. O Fleet aguarda o trabalho em andamento e
+confirma o novo perfil quando o executor estiver pronto. Consulte a mesma rota
+com `GET` para acompanhar o estado. Durante o redimensionamento, novas missões
+aguardam a confirmação. Para um executor suspenso, o perfil entra em uso
+na próxima retomada. A capacidade é configurada por agente. O teto de ambientes
+na conta pessoal é administrado no Sufficit Run.
+
 ## Ensinar os agentes a marcar issues do GitHub
 
 Em ambientes com a integração GitHub e a ferramenta `issue_add_label` habilitadas, a triagem, a engenharia e a revisão podem marcar a issue aberta que deu origem à missão. Cada cliente define o nome das etiquetas (labels) e quando aplicá-las. Por exemplo, uma equipe pode usar `acessibilidade` quando a proposta incluir navegação por teclado ou suporte a leitores de tela.
