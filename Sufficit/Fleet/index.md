@@ -82,7 +82,7 @@ rota com `enabled`, `expectedRevision` e `reason`. Enquanto `pending`
 estiver ativo, consulte novamente para confirmar a aplicação.
 
 O Controle de Serviços pode consultar o histórico do contexto em
-`GET /api/fleet/v1/contexts/executor-egress?contextId={id}`.
+`GET /api/fleet/v1/contexts/executor/egress?contextId={id}`.
 Cada registro informa o executor e quando a mudança entrou em vigor.
 Use `afterRevision` para continuar a leitura do histórico.
 
