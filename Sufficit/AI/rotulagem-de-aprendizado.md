@@ -3,90 +3,49 @@ title: "Rotulagem para aprendizado"
 namespace: Sufficit.AI
 area: Sufficit AI
 revised: 2026-12-04
-revision_note: "Primeira pergunta rotulada: durable_memory (triagem de memória)."
+revision_note: "Primeira pergunta rotulada: se uma mensagem merece virar memória."
 ---
 
 # Rotulagem para aprendizado
 
 ## Objetivo
 
-O Sufficit AI usa modelos próprios para decisões rápidas, como decidir se uma mensagem merece virar memória. Esses modelos melhoram quando alguém confere as decisões deles. A **fila de rotulagem** guarda cada decisão por um tempo curto para que uma pessoa ou um agente diga qual era a resposta certa. Cada rótulo vira exemplo de treino e de avaliação.
-
-Esta página é o guia de como rotular. Pessoas e agentes seguem o mesmo critério, para que os exemplos sejam coerentes entre si.
+O Sufficit AI usa modelos próprios para decisões rápidas, como decidir se uma mensagem merece virar memória. Esses modelos melhoram quando alguém confere as decisões deles. A **fila de rotulagem** guarda cada decisão por um tempo curto, para que uma pessoa ou um agente diga qual era a resposta certa. Cada rótulo vira exemplo para treinar e avaliar o modelo.
 
 ## Disponibilidade
 
-Disponível desde 04/12/2026, somente pela API do Sufficit AI. Não há tela. A primeira pergunta na fila é `durable_memory`, da triagem de memória. Outras perguntas podem entrar depois com o seu próprio critério nesta página.
+Disponível desde 04/12/2026, somente pela API do Sufficit AI, sem tela. A primeira decisão na fila é a da triagem de memória. Outras decisões podem entrar depois.
 
-## Pré-requisitos
+## Como funciona
 
-- Acesso ao contexto dono dos itens. Cada pessoa ou agente vê apenas os contextos a que tem acesso.
-- Uma credencial do Sufficit AI. Agentes do Genius usam a credencial da sessão.
+- Cada item mostra o que o modelo leu, a pergunta feita e a resposta que ele deu.
+- Quem tem acesso ao contexto do item pode rotulá-lo: uma pessoa ou um agente do Genius.
+- **Um item sem rótulo é apagado 24 horas depois de entrar**, sem deixar rastro. A fila não guarda o que ninguém conferiu.
+- Um item rotulado não expira e passa a fazer parte do treino.
 
-## Como a fila funciona
+## O que conta como memória
 
-- Cada item traz a entrada avaliada (`input`), as perguntas (`questions`), a resposta do modelo (`predictions`) e quem respondeu (`predictor`).
-- **Um item sem rótulo é apagado 24 horas depois de entrar**, sem deixar rastro. Assim a fila não guarda o que ninguém conferiu.
-- Um item rotulado não expira. Ele vira exemplo de treino e de avaliação.
-- Rotular de novo substitui o rótulo anterior.
+A pergunta é: **esta mensagem traz algo que um assistente deveria lembrar em conversas futuras?**
 
-## Passos
-
-1. Consulte o resumo: `GET https://ai.sufficit.com.br/api/labeling/items/summary`. Ele informa pendentes, rotulados e o próximo vencimento.
-2. Liste os pendentes, que já vêm com os que vencem primeiro no topo: `GET /api/labeling/items?limit=50`.
-3. Leia o texto em `input` e decida pelo critério abaixo, sem se guiar pela nota do modelo.
-4. Rotule: `PUT /api/labeling/items?id=<id>` com `{"value": true, "note": "states a standing preference"}`. A nota é curta, em inglês, e diz o motivo.
-5. Repita até zerar os pendentes. Um agente deve voltar à fila em intervalos menores que 24 horas.
-
-Use `DELETE /api/labeling/items?id=<id>` só para lixo: texto vazio, ruído do sistema ou item duplicado. Não apague um item só porque ele é fácil ou óbvio. Exemplos simples também ensinam.
-
-## Critério: `durable_memory`
-
-A pergunta é: **esta mensagem do usuário traz algo que um assistente deveria lembrar em conversas futuras?**
-
-Use `true` quando a mensagem afirma:
-
-| Tipo | Exemplo fictício |
+| Merece virar memória | Não merece |
 | --- | --- |
-| Fato estável | "O financeiro da Empresa Exemplo fecha o mês no dia 25." |
-| Preferência | "Prefiro receber relatórios em PDF." |
-| Decisão | "Daqui em diante, o deploy é sempre pela main." |
-| Correção | "Não é o Carlos que cuida disso, é a Ana." |
-| Regra ou diretriz | "Nunca ligue para cliente depois das 18 h." |
-| Procedimento | "Para liberar um ramal, primeiro confira o saldo e depois o cadastro." |
+| Uma preferência: "Prefiro receber relatórios em PDF." | Uma pergunta: "Quanto custa o plano básico?" |
+| Uma decisão ou regra: "Nunca ligue para cliente depois das 18 h." | Um pedido pontual: "Analise os arquivos anexados." |
+| Um fato estável: "O financeiro da Empresa Exemplo fecha o mês no dia 25." | O andamento de agora: "Estou terminando o relatório." |
+| Uma correção: "Não é o Carlos que cuida disso, é a Ana." | Uma confirmação: "Ok", "obrigada", "pode fazer". |
 
-Use `false` para:
-
-| Tipo | Exemplo fictício |
-| --- | --- |
-| Pergunta comum | "Quanto custa o plano básico?" |
-| Pedido pontual | "Analise os arquivos anexados." |
-| Andamento ou situação de agora | "Estou terminando o relatório." |
-| Especulação | "Acho que o problema pode ser a rede." |
-| Confirmação ou conversa | "Ok", "obrigada", "continue", "sim, faça". |
-| Texto colado sem decisão | Um log, um e-mail ou uma mensagem de erro colados sem dizer o que fazer com eles. |
-
-### Casos difíceis
-
-- **Na dúvida**, pergunte se um assistente precisaria saber disso daqui a um mês. Se sim, `true`.
-- **Mensagem mista:** basta uma parte durável para `true`. Por exemplo: "Pode mandar o relatório? E lembre que a Ana assina os contratos agora."
-- **Anexos e metadados:** nomes de arquivo, dimensões de imagem e outros dados técnicos não contam como fato. Julgue só o que a pessoa escreveu.
-- **Pedido explícito para lembrar** ("guarde que...", "lembre que..."): é `true` quando o conteúdo é durável.
-- **Senha, token ou outro segredo** na mensagem: `false`, com a nota `contains a secret`. Credencial não entra em memória.
-- **Instrução pontual com prazo** ("amanhã às 9 h me lembre de ligar"): `false`. Lembrete não é memória.
-- **Fato sobre o próprio assunto da conversa**, que perde o sentido quando ela acaba ("o arquivo que mandei está na pasta 2"): `false`.
-
-### Discordar do modelo
-
-O valor do rótulo está nos casos em que o modelo erra. Não copie a nota dele. Quando você discordar, escreva o motivo na nota, por exemplo `attachment metadata, no fact`. Esses casos orientam a próxima rodada de treino.
+Os exemplos são fictícios. Na dúvida, vale a pergunta: um assistente precisaria saber disso daqui a um mês?
 
 ## Privacidade
 
-Os itens contêm mensagens reais de usuários. Leia e rotule só pela API. Não copie textos para planilhas, documentos, chats ou memórias. Em relatórios, cite no máximo um trecho curto quando for indispensável para explicar uma discordância.
+Os itens contêm mensagens reais. Eles só são lidos e rotulados pela API, por quem tem acesso ao contexto, e não são copiados para fora dela.
+
+## Para agentes
+
+Os agentes do Genius seguem a skill [`sufficit-ai-labeling`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-labeling), que detalha a API, o passo a passo, os casos difíceis e o relatório.
 
 ## Fluxos relacionados
 
-- [Privacidade de memórias](privacidade-de-memorias.md) — como as memórias aprovadas ficam guardadas.
-- Skill [`sufficit-ai-labeling`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-ai-labeling) — o roteiro que os agentes seguem para rotular por esta página.
+- [Privacidade de memórias](privacidade-de-memorias.md) — como as memórias ficam guardadas.
 
 [Voltar ao índice Sufficit AI](index.md).
