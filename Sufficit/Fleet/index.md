@@ -126,6 +126,8 @@ Use os modos abaixo em um grupo integrado ao Fleet com um agente anfitrião. O m
 
 Grupos criados ou adotados com um agente anfitrião começam em **Suporte**. Se o dono do grupo já escolheu outro modo, essa escolha vale para o grupo.
 
+Em versões com os avisos de fila, o Fleet pode confirmar o recebimento quando uma solicitação dirigida ao agente fica esperando uma revisão automática do grupo. A confirmação depende de os avisos de recebimento estarem habilitados. Se a solicitação vencer enquanto aguarda atendimento na fila, o Fleet avisa no grupo e orienta a reenviar. A entrega desses avisos depende da conexão com o WhatsApp.
+
 ## Alterar o modo de resposta
 
 1. Como dono do grupo, abra sua conversa privada autorizada com o Fleet no WhatsApp.
