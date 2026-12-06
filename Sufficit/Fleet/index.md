@@ -2,8 +2,8 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-04
-revision_note: "Modos de operação das missões: removido o aviso de validação pendente. API validada em produção; brief e evento verificados em teste isolado, sem agente de produção."
+revised: 2026-12-06
+revision_note: "Incluída a regra de acompanhamento no dispositivo de quem abriu o relato."
 redirect_from:
   - /ai/fleet/
 ---
@@ -11,6 +11,10 @@ redirect_from:
 # Guia do Sufficit Fleet
 
 O Fleet organiza o trabalho de agentes. Você pode configurar agentes, acompanhar suas tarefas e definir quando eles participam de uma conversa. A disponibilidade dos canais depende da configuração da sua empresa e das permissões da sua conta.
+
+## Acompanhamento após uma correção
+
+Nas versões com esta regra de encerramento, o revisor pode concluir uma solicitação de correção depois de conferir a entrega e os testes internos disponíveis. Quando o reteste depende de um usuário que a equipe não consegue contatar diretamente ou de uma instalação à qual a equipe não tem acesso, a confirmação fica como acompanhamento. O registro informa o que foi testado e o que ainda falta confirmar no aparelho original. Se o problema voltar, um novo relato com evidências permite retomar a investigação. As validações operacionais e a publicação exigida para a entrega continuam fazendo parte do trabalho.
 
 ## Ensinamentos globais
 
