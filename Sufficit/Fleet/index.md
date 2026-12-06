@@ -16,7 +16,9 @@ Nas versões com configuração de encerramento por contexto, quem pode administ
 agentes no contexto da empresa pode consultar ou editar suas instruções de
 revisão via `GET/PUT /api/fleet/v1/contexts/prompt`. Use `contextId` com o contexto
 autorizado e `key` com `github.closure-review.instruction` ou
-`github.closure-review.return`. Na edição, informe o `overrideVersion` retornado
+`github.closure-review.return`. Nas versões com configuração de conflitos,
+use `github.conflict-recovery.instruction` para PRs internos ou
+`github.external-conflict.instruction` para PRs externos. Na edição, informe o `overrideVersion` retornado
 pela consulta como `expectedVersion`, o mesmo `contextId` como `auditContextId`,
 `kind` como `contract`, o texto e o motivo. Antes da primeira edição, o contexto
 herda o texto padrão. As permissões de ferramentas continuam sendo verificadas
