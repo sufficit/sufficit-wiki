@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-06
-revision_note: "Incluída a regra de acompanhamento no dispositivo de quem abriu o relato."
+revision_note: "Incluídas a regra de acompanhamento no dispositivo e a edição das instruções de encerramento por contexto."
 redirect_from:
   - /ai/fleet/
 ---
@@ -11,6 +11,16 @@ redirect_from:
 # Guia do Sufficit Fleet
 
 O Fleet organiza o trabalho de agentes. Você pode configurar agentes, acompanhar suas tarefas e definir quando eles participam de uma conversa. A disponibilidade dos canais depende da configuração da sua empresa e das permissões da sua conta.
+
+Nas versões com configuração de encerramento por contexto, quem pode administrar
+agentes no contexto da empresa pode consultar ou editar suas instruções de
+revisão via `GET/PUT /api/fleet/v1/contexts/prompt`. Use `contextId` com o contexto
+autorizado e `key` com `github.closure-review.instruction` ou
+`github.closure-review.return`. Na edição, informe o `overrideVersion` retornado
+pela consulta como `expectedVersion`, o mesmo `contextId` como `auditContextId`,
+`kind` como `contract`, o texto e o motivo. Antes da primeira edição, o contexto
+herda o texto padrão. As permissões de ferramentas continuam sendo verificadas
+pelo Fleet.
 
 ## Acompanhamento após uma correção
 
