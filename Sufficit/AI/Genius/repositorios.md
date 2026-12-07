@@ -54,14 +54,14 @@ No Windows, o caminho fixo depende da permissão para criar links simbólicos; s
 
 ## Git no Android
 
-No celular e no tablet, o Git vem do aplicativo complementar **Genius Git**, publicado pela Sufficit. Ele não tem tela própria: aparece apenas nas configurações de aplicativos do Android e serve para o Genius executar o Git.
+No celular e no tablet, o Git vem do aplicativo complementar **Sufficit AI Genius Git**, publicado pela Sufficit. Ele não tem tela própria: aparece apenas nas configurações de aplicativos do Android e serve para o Genius executar o Git.
 
-1. Peça ao agente para clonar um repositório. Se o Git não estiver disponível, ele orienta a instalação do **Genius Git**.
+1. Peça ao agente para clonar um repositório. Se o Git não estiver disponível, ele orienta a instalação do **Sufficit AI Genius Git**.
 2. Autorize a instalação. Se o Android pedir, permita que o Genius instale aplicativos e peça a instalação novamente.
 3. Confirme em **Instalar**. Se o Google Play Protect pedir uma verificação, escolha **Verificar app** e depois **Instalar**.
-4. Peça o clone de novo. O Genius passa a usar o Git sem precisar ser reiniciado, inclusive depois de atualizações do Genius Git.
+4. Peça o clone de novo. O Genius passa a usar o Git sem precisar ser reiniciado, inclusive depois de atualizações do Sufficit AI Genius Git.
 
-O Genius só usa o Genius Git quando ele tem a mesma assinatura digital do Genius. O complemento está disponível para aparelhos ARM de 64 bits. A edição do Genius distribuída pela Google Play não instala aplicativos externos; nela, use uma [conversa na nuvem](dispositivos-e-nuvem.md) para clonar repositórios.
+O Genius só usa o Sufficit AI Genius Git quando ele tem a mesma assinatura digital do Genius. O complemento está disponível para aparelhos ARM de 64 bits. A edição do Genius distribuída pela Google Play não instala aplicativos externos; nela, use uma [conversa na nuvem](dispositivos-e-nuvem.md) para clonar repositórios.
 
 Os comandos `gh` e `rad` continuam rodando no executor na nuvem. Veja [GitHub CLI e Radicle](toolchain.md).
 
@@ -69,7 +69,7 @@ Os comandos `gh` e `rad` continuam rodando no executor na nuvem. Veja [GitHub CL
 
 | Sintoma | O que fazer |
 | --- | --- |
-| O agente diz que o Git não está instalado no Android. | Instale o **Genius Git** como descrito em [Git no Android](#git-no-android) e repita o pedido. |
+| O agente diz que o Git não está instalado no Android. | Instale o **Sufficit AI Genius Git** como descrito em [Git no Android](#git-no-android) e repita o pedido. |
 | O repositório foi reaproveitado, mas está em outra branch. | Peça uma cópia separada para a conversa. A cópia compartilhada não é trocada de branch automaticamente. |
 | Duas conversas alteram o mesmo repositório ao mesmo tempo. | Use uma cópia separada para cada trabalho que muda arquivos, ou anexe o repositório como somente leitura onde ele é apenas dependência. |
 | O clone de um repositório privado falha. | Confira se a conta conectada em **Integrações → GitHub** tem acesso ao repositório. |
