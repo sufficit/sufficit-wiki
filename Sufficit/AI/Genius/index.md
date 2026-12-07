@@ -2,7 +2,7 @@
 title: Guia do Genius
 namespace: Sufficit.AI.Genius
 area: Sufficit AI
-revised: 2026-11-26
+revised: 2026-12-07
 redirect_from:
   - /ai/genius/
   - /Genius/
@@ -30,6 +30,7 @@ Exemplo ilustrativo: “Leia o roteiro fictício que anexei, organize as tarefas
 | Descobrir capacidades, conectar uma integração ou usar o navegador | [Ferramentas, integrações e permissões](ferramentas-e-permissoes.md) |
 | Entender o que fica privado, atualizar o app ou relatar um problema | [Privacidade, atualizações e suporte](privacidade-e-suporte.md) |
 | Usar `gh` e `rad` no Linux ou em um executor | [GitHub CLI e Radicle](toolchain.md) |
+| Trabalhar com vários repositórios, reaproveitar clones entre conversas ou usar Git no Android | [Repositórios compartilhados entre conversas](repositorios.md) |
 | Tirar uma dúvida rápida sobre custo, aparelhos, privacidade ou como parar o agente | [Perguntas frequentes](perguntas-frequentes.md) |
 
 A disponibilidade depende da versão, do dispositivo selecionado e das permissões da sessão. Se você estiver em dúvida, pergunte **“O que você consegue fazer neste dispositivo?”** e confira as opções que o Genius mostrar.
