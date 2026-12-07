@@ -287,6 +287,7 @@ pode ser trocado sem mudar a forma de uso.
   alteração precisa ser publicada de novo.
 - **Ferramentas**: o agente pode consultar sistemas da própria empresa (por
   exemplo, um ERP) por meio de ferramentas HTTP cadastradas no Fleet.
+  Veja [como as ferramentas funcionam nas ligações](#ferramentas-http-nas-chamadas).
 - **Missões**: uma missão orienta o agente a, por exemplo, ligar para uma lista
   de contatos e registrar o resultado de cada ligação. Os resultados ficam na
   atividade da missão.
@@ -298,6 +299,50 @@ pode ser trocado sem mudar a forma de uso.
 
 A ativação do agente de voz é feita pela Sufficit a pedido da empresa; um agente
 fica desativado até receber a persona definitiva.
+
+### Ferramentas HTTP nas chamadas
+
+Cada ferramenta HTTP liberada para o agente é publicada no provedor de voz como
+uma ferramenta própria, com o nome `http_<nome>`, a descrição e os parâmetros
+cadastrados no Fleet. Durante a conversa, é o provedor de voz que decide quando
+usar cada ferramenta, com base na descrição.
+
+A chamada à API da empresa, porém, é feita sempre pelo Fleet:
+
+1. o provedor de voz envia ao Fleet o pedido da ferramenta, com os parâmetros
+   escolhidos na conversa;
+2. o Fleet confere se a ligação está em andamento e se a ferramenta está liberada
+   para aquele agente;
+3. o Fleet monta a requisição com o endereço e o modelo cadastrados, acrescenta a
+   credencial e chama a API da empresa;
+4. a resposta, reduzida aos campos escolhidos, volta ao provedor de voz, que a usa
+   na conversa.
+
+Por isso:
+
+- **As credenciais ficam só no Fleet.** O provedor de voz não recebe usuário,
+  senha nem token da API da empresa.
+- **Os parâmetros são só dados.** Eles não mudam o endereço, o método nem os
+  cabeçalhos. Só são aceitos endereços HTTPS públicos, sem redirecionamento.
+- **Toda chamada é registrada** na auditoria do Fleet (ferramenta, agente,
+  status e duração), sem o conteúdo da requisição nem da resposta.
+- **Trocar de provedor de voz não exige refazer as integrações**: elas estão
+  cadastradas no Fleet.
+- **Tempo de resposta:** a passagem pelo Fleet acrescenta pouco tempo em relação
+  ao tempo da própria API da empresa. Cada ferramenta tem um limite de 1 a 10
+  segundos (padrão de 8 segundos), e a resposta é limitada a 8 KB. Em ligações,
+  prefira APIs que respondam em até 2 ou 3 segundos e escolha só os campos
+  necessários.
+- **Ferramentas que alteram dados** (`effect: write`) precisam de liberação
+  explícita por agente. A descrição publicada pede que o agente confirme com a
+  pessoa antes de usar. Em ligações com acesso público limitado, elas são
+  recusadas.
+
+Depois de cadastrar, alterar ou retirar uma ferramenta de um agente, publique o
+treinamento do agente de voz de novo para atualizar as ferramentas no provedor.
+Teste a ferramenta antes pela API do Fleet
+(`POST /api/fleet/v1/contexts/{contextId}/http-tools/{toolId}/test`); a resposta
+informa o status e a duração da chamada (`durationMs`).
 
 ## Guias relacionados
 
