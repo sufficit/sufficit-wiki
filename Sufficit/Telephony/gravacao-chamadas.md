@@ -2,7 +2,7 @@
 title: "Gravação de chamadas"
 namespace: Sufficit.Telephony
 area: Telefonia
-revised: 2026-11-04
+revised: 2026-12-07
 ---
 
 # Gravação de chamadas
@@ -47,7 +47,7 @@ Toda alteração fica registrada com quem alterou, quando e os valores anterior 
 - **Padrão:** ramal novo nasce com a gravação ligada.
 - **Falha temporária:** se, no momento da ligação, não for possível confirmar a preferência do ramal, a ligação é gravada. A regra privilegia não perder gravações.
 - **Prazo de guarda:** cada gravação é mantida por **um ano** e excluída automaticamente depois disso. Não há prorrogação nem recuperação após a exclusão.
-- **Consulta:** as gravações são ouvidas no histórico de **Chamadas**. A gravação pode não aparecer imediatamente após o fim da ligação.
+- **Consulta:** as gravações são ouvidas no histórico de **Chamadas**. A gravação aparece em até cerca de 5 minutos depois do fim da ligação; veja [Ouvir a gravação](historico-e-painel-de-chamadas.md#ouvir-a-gravação).
 - **Armazenamento:** as gravações ficam em armazenamento em nuvem, fora dos servidores de telefonia. O acesso é feito pelo produto, conforme as permissões da empresa.
 
 ## Exceções e ajuda

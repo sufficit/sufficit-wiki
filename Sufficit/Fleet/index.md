@@ -2,7 +2,7 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-06
+revised: 2026-12-07
 revision_note: "Incluídas a regra de acompanhamento no dispositivo e a edição das instruções de encerramento por contexto."
 redirect_from:
   - /ai/fleet/
@@ -270,6 +270,34 @@ Use uma credencial autorizada no contexto. A lista fica em `GET /api/fleet/v1/ca
 ### Exemplo fictício
 
 Uma equipe pode cadastrar modos como **Prototipagem** (para experimentos), **Implementação** (para trabalho já aprovado), **Simplificação** (para reduzir complexidade sem mudar comportamento), **Evolução** (para melhorias medidas) e **Manutenção** (para confiabilidade). Esses nomes são apenas uma sugestão: cada contexto escolhe os seus.
+
+## Agentes de voz
+
+Um agente do Fleet pode também atender e fazer ligações telefônicas. A conversa
+é conduzida por um provedor de voz com inteligência artificial contratado pela
+Sufficit; a empresa não precisa de conta própria nesse provedor e o provedor
+pode ser trocado sem mudar a forma de uso.
+
+- **Ramal**: o agente recebe um ramal virtual da empresa. Ele aparece no
+  [painel de telefonia](../Telephony/historico-e-painel-de-chamadas.md#acompanhar-as-chamadas-em-tempo-real)
+  como qualquer ramal, e as ligações chegam a ele pelo fluxo de atendimento já
+  configurado.
+- **Treinamento**: a persona (quem é o agente, tom, o que pode e não pode dizer)
+  e as instruções são definidas no Fleet e publicadas para o agente de voz. Toda
+  alteração precisa ser publicada de novo.
+- **Ferramentas**: o agente pode consultar sistemas da própria empresa (por
+  exemplo, um ERP) por meio de ferramentas HTTP cadastradas no Fleet.
+- **Missões**: uma missão orienta o agente a, por exemplo, ligar para uma lista
+  de contatos e registrar o resultado de cada ligação. Os resultados ficam na
+  atividade da missão.
+- **Acompanhamento**: as ligações do agente ficam no
+  [histórico de Chamadas](../Telephony/historico-e-painel-de-chamadas.md#chamadas-de-agentes-de-voz-com-ia),
+  com gravação, transcrição e tags; ao vivo, é possível
+  [ouvir e sussurrar](../Telephony/historico-e-painel-de-chamadas.md#escutar-e-sussurrar)
+  pelo painel de telefonia.
+
+A ativação do agente de voz é feita pela Sufficit a pedido da empresa; um agente
+fica desativado até receber a persona definitiva.
 
 ## Guias relacionados
 
