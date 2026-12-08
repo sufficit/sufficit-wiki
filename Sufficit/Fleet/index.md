@@ -367,11 +367,19 @@ da ferramenta, e o agente não consegue alterá-los. No teste da ferramenta, voc
 pode simular os valores mandando, junto com os parâmetros, por exemplo
 `"sufficit_caller_number": "+5521999990000"`.
 
-**Teclas digitadas.** Quando a pessoa digita no teclado do telefone (por
-exemplo, o CPF), o agente recebe as teclas como texto, depois de `#` ou de
-3 segundos sem digitar. Só são aceitos dígitos, `*` e `#`, até 32 teclas. O
-agente pode então passar esse valor a uma ferramenta como um parâmetro comum, do
-tipo texto, para não perder zeros à esquerda.
+**O áudio da ligação não passa pelo Fleet.** A conversa acontece direto entre a
+central telefônica e o provedor de voz com IA. Passar o áudio por um serviço
+intermediário aumenta a latência e a conversa deixa de ser fluida, por isso o
+Fleet não entra nesse caminho. O Fleet cuida da configuração do agente, dos
+dados da ligação e das ferramentas HTTP, que são chamadas por webhook e não
+pelo áudio.
+
+**Teclas digitadas.** Pelo mesmo motivo, as teclas que a pessoa digita no
+telefone (por exemplo, o CPF) são tratadas só entre os serviços de voz: a central
+envia as teclas ao provedor de voz, que as entrega ao agente como texto. Esse
+recurso ainda está em teste para ligações de fora e será confirmado aqui quando
+estiver disponível. Quando o agente passar as teclas a uma ferramenta, declare o
+parâmetro como texto, para não perder zeros à esquerda.
 
 **Respostas em JSON.** A troca entre o agente e a API da empresa é sempre em
 JSON. A requisição usa o modelo JSON cadastrado, e a resposta da API chega ao
