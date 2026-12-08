@@ -46,6 +46,7 @@ Guias de funcionamento dos recursos de telefonia. Cada página informa suas cond
 ## Servidores e aparelhos
 
 - [Conectar um aparelho ao ramal](configurar-aparelho.md)
+- [Transporte da conexão do aparelho: TCP, UDP e WSS](transporte-sip.md)
 - [Servidores de voz](servidores-voz.md)
 
 ## Problemas com chamadas

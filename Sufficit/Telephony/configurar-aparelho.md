@@ -95,7 +95,9 @@ A tela **Dados para registrar o ramal** mostra, com botão de copiar em cada cam
 - O servidor é `voip.sufficit.com.br`. Não use o nome de um servidor específico:
   isso tira do aparelho o redirecionamento automático (veja
   [Servidores de voz](servidores-voz.md#qual-endereço-usar)).
-- Use a porta e o transporte mostrados na tela (o transporte indicado é TCP).
+- Use a porta e o transporte mostrados na tela (o transporte indicado é TCP). As
+  diferenças entre TCP, UDP e WSS estão em
+  [Transporte da conexão do aparelho](transporte-sip.md).
 - O **Usuário** é uma sequência longa de letras e números, não o número do ramal.
   Use esse mesmo valor nos campos de usuário e de login (autenticação) do
   aparelho. O número curto do ramal (por exemplo, 6001) serve para discar, não
