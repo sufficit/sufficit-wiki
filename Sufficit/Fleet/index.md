@@ -344,6 +344,40 @@ Teste a ferramenta antes pela API do Fleet
 (`POST /api/fleet/v1/contexts/{contextId}/http-tools/{toolId}/test`); a resposta
 informa o status e a duração da chamada (`durationMs`).
 
+### Dados da ligação nas ferramentas HTTP
+
+O Fleet entrega ao agente e às ferramentas HTTP alguns dados da própria ligação,
+sempre preenchidos a partir da central telefônica e nunca pelo agente. Todos são
+texto e começam com `sufficit_`. Os principais são:
+
+| Variável | Conteúdo |
+|---|---|
+| `sufficit_caller_number` | número de quem ligou, só com `+` e dígitos (vazio quando não for confiável) |
+| `sufficit_conversation_id` | identificador da conversa |
+| `sufficit_call_kind` | tipo da ligação (por exemplo, pública ou interna) |
+
+Outros dados enviados pela central, como o ramal de origem, a entrada (fila,
+número ou menu) e os dados de campanha, aparecem com o mesmo prefixo. Valores
+têm até 200 caracteres.
+
+Para mandar um desses dados à API da empresa, use o nome no modelo da ferramenta,
+por exemplo `{{sufficit_caller_number}}` no corpo, na consulta, no caminho ou num
+cabeçalho. Esses nomes são reservados: não podem ser cadastrados como parâmetros
+da ferramenta, e o agente não consegue alterá-los. No teste da ferramenta, você
+pode simular os valores mandando, junto com os parâmetros, por exemplo
+`"sufficit_caller_number": "+5521999990000"`.
+
+**Teclas digitadas.** Quando a pessoa digita no teclado do telefone (por
+exemplo, o CPF), o agente recebe as teclas como texto, depois de `#` ou de
+3 segundos sem digitar. Só são aceitos dígitos, `*` e `#`, até 32 teclas. O
+agente pode então passar esse valor a uma ferramenta como um parâmetro comum, do
+tipo texto, para não perder zeros à esquerda.
+
+**Respostas em JSON.** A troca entre o agente e a API da empresa é sempre em
+JSON. A requisição usa o modelo JSON cadastrado, e a resposta da API chega ao
+agente como JSON. Se a API responder algo que não seja JSON, o agente recebe um
+objeto de erro com `error` e o início do texto recebido (até 1.000 caracteres).
+
 ## Guias relacionados
 
 - [Sufficit AI](../AI/index.md)
