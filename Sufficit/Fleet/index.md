@@ -291,6 +291,10 @@ pode ser trocado sem mudar a forma de uso.
 - **Missões**: uma missão orienta o agente a, por exemplo, ligar para uma lista
   de contatos e registrar o resultado de cada ligação. Os resultados ficam na
   atividade da missão.
+  Em empresas com a integração de voz habilitada, uma pessoa com permissão
+  para criar tarefas de voz também pode delegar pela API uma tarefa com destino
+  fixo. Essa tarefa permite uma ligação para o destino informado. Ao consultar
+  o status ou reenviar o mesmo pedido, use o identificador original da ligação.
 - **Acompanhamento**: as ligações do agente ficam no
   [histórico de Chamadas](../Telephony/historico-e-painel-de-chamadas.md#chamadas-de-agentes-de-voz-com-ia),
   com gravação, transcrição e tags; ao vivo, é possível
