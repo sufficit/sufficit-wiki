@@ -213,8 +213,11 @@ A única lista de destinatários permitidos é a de contatos verificados (`Suppl
 
 ### Limites
 
-- No máximo **20 mensagens por agente em 24 horas**.
-- No máximo **5 mensagens por conversa do Gmail em 24 horas** (limite novo, dependente do rollout).
+Por padrão, o Fleet limita o envio autônomo a **20 mensagens por agente** e **5 mensagens por conversa do Gmail** em uma janela móvel de 24 horas.
+
+Nas versões com ajuste de limites pela API, gestores da frota com permissão `AIControl` podem consultar e alterar os dois valores no coletor Gmail individual. Use `GET` e `PUT` em `/api/fleet/v1/collectors/gmail/limits` com `contextId` da frota e `id` do coletor. Na atualização, informe `agentDailyLimit`, `threadLimit`, a revisão retornada na consulta em `expectedRevision` e o motivo em `reason`.
+
+O valor zero no limite por agente bloqueia novos envios autônomos. Zero no limite por conversa bloqueia novas respostas autônomas em conversas existentes. As aprovações do operador e os envios já reservados mantêm seu estado.
 
 ### Responder dentro da conversa da operadora
 
