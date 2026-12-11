@@ -2,8 +2,8 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-07
-revision_note: "Incluídas a regra de acompanhamento no dispositivo e a edição das instruções de encerramento por contexto."
+revised: 2026-12-11
+revision_note: "Explicados o status de voz no provedor e o acompanhamento de issues transferidas."
 redirect_from:
   - /ai/fleet/
 ---
@@ -129,6 +129,13 @@ consulte a missão do Fleet para localizar o responsável e a evidência solicit
 Registre o resultado na própria missão para retomar a conferência. Quando a
 triagem encontra uma entrega já em andamento para o mesmo pedido, a missão
 identifica o trabalho existente para que você possa acompanhá-lo.
+
+Nas versões que reconhecem transferências entre repositórios, o Fleet verifica
+se a issue foi fechada no destino autorizado. Quando o GitHub confirma o
+fechamento, a pergunta vinculada à referência antiga sai das pendências.
+O histórico da missão mostra a origem e o destino. A pergunta continua
+pendente se a issue estiver aberta ou se o Fleet não puder confirmar a
+transferência e o fechamento. A expiração da pergunta não comprova a entrega.
 
 ## Modos de resposta em grupos do WhatsApp
 
@@ -303,6 +310,11 @@ pode ser trocado sem mudar a forma de uso.
   com gravação, transcrição e tags; ao vivo, é possível
   [ouvir e sussurrar](../Telephony/historico-e-painel-de-chamadas.md#escutar-e-sussurrar)
   pelo painel de telefonia.
+
+Nas versões com o status **Voz no provedor**, o Fleet usa esse status para
+agentes configurados apenas para voz sincronizada. O status indica que o
+vínculo de voz está ativo. O histórico de chamadas mostra as ligações
+registradas.
 
 A ativação do agente de voz é feita pela Sufficit a pedido da empresa; um agente
 fica desativado até receber a persona definitiva.
