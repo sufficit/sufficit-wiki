@@ -296,6 +296,13 @@ outras ferramentas do coletor. Os cabeçalhos ainda podem aparecer em listas.
 Ações antigas sem confirmação ficam bloqueadas nesse coletor. Confira quais
 agentes e rotinas dependem delas antes de salvar a nova definição.
 
+Se o mesmo agente também atende conversas, as ferramentas de provedores que
+ele usa no atendimento ficam temporariamente indisponíveis enquanto uma missão
+privada estiver atribuída, em execução ou aguardando resposta. Isso também
+afeta conversas simultâneas. Para manter o atendimento disponível durante a
+coleta, use um agente separado. Ao reativar o coletor privado, o Fleet inclui
+apenas o leitor de recibos entre as ferramentas de leitura necessárias.
+
 Retirar a permissão ou desativar a ferramenta mantém a proteção. Para mudar
 de coletor ou remover a proteção, exclua a definição. A leitura normal volta
 ao excluir a última definição com confirmação nesse coletor. Revise também
