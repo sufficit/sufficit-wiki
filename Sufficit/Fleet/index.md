@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-12
-revision_note: "Orientação sobre validade e emissão de tokens pessoais e confirmação de ações privadas por e-mail e espera por verificação do executor."
+revision_note: "Verificação da versão do executor e expiração de missões do GitHub antes da primeira execução."
 redirect_from:
   - /ai/fleet/
 ---
@@ -73,6 +73,11 @@ duplicidade.
 Nas instalações com verificação em paralelo, o Fleet pode atualizar o estado de
 um agente enquanto aguarda a resposta de outro. A mudança depende da atualização
 do serviço web e do controlador.
+
+Nas versões com reconciliação automática de executores em nuvem, o Fleet
+confere a versão configurada e a que está em execução. Se precisar corrigir
+uma divergência, aguarda o fim do trabalho ativo e a liberação do controle
+humano. A tarefa pode continuar na fila até o Fleet confirmar a nova versão.
 
 ### Capacidade do executor de um agente
 
@@ -146,6 +151,17 @@ consulte a missão do Fleet para localizar o responsável e a evidência solicit
 Registre o resultado na própria missão para retomar a conferência. Quando a
 triagem encontra uma entrega já em andamento para o mesmo pedido, a missão
 identifica o trabalho existente para que você possa acompanhá-lo.
+
+Nas versões com verificação antes da primeira execução, uma missão automática
+pode aparecer como **Expirada** se o GitHub confirmar que a issue ou o pedido
+de revisão externo já foi encerrado. Abra o histórico da missão para conferir
+qual referência foi fechada. Se houver um PR de entrega vinculado à issue,
+o Fleet também precisa confirmar o fechamento desse PR para expirar a missão.
+
+Uma falha na consulta mantém o fluxo normal da fila. Essa verificação preserva
+pedidos manuais, retomadas e missões em que um operador já interveio.
+A expiração indica que o agente não chegou a iniciar aquele trabalho.
+Para confirmar a entrega, confira o resultado no GitHub.
 
 Nas versões que reconhecem transferências entre repositórios, o Fleet verifica
 se a issue foi fechada no destino autorizado. Quando o GitHub confirma o
