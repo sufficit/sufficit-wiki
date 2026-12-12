@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-12
-revision_note: "Verificação da versão do executor e expiração de missões do GitHub antes da primeira execução."
+revision_note: "Verificações durante a suspensão do executor e desativação de vínculos do Hermes pela API."
 redirect_from:
   - /ai/fleet/
 ---
@@ -78,6 +78,11 @@ Nas versões com reconciliação automática de executores em nuvem, o Fleet
 confere a versão configurada e a que está em execução. Se precisar corrigir
 uma divergência, aguarda o fim do trabalho ativo e a liberação do controle
 humano. A tarefa pode continuar na fila até o Fleet confirmar a nova versão.
+
+Enquanto o executor está suspenso, o Fleet adia a verificação automática de
+credenciais e a sincronização do treinamento de voz. Essas verificações voltam
+no próximo ciclo após a retomada. A suspensão por ociosidade, por si só, não
+exige que você gere uma nova credencial.
 
 ### Capacidade do executor de um agente
 
@@ -192,6 +197,17 @@ Em versões com os avisos de fila, o Fleet pode confirmar o recebimento quando u
 4. Para testar **Menção**, envie uma mensagem entre participantes e depois dirija uma pergunta ao agente com `@agente`. Somente a pergunta dirigida ao agente deve iniciar uma resposta.
 
 Em **Menção**, escrever o nome do agente pode acionar uma resposta. Use `@agente` ou responda a uma mensagem dele quando quiser deixar claro o destinatário.
+
+## Desativar um vínculo do Hermes
+
+Se uma instância do Hermes sair de serviço, quem administra o contexto pode
+desativar o vínculo pela API do Fleet mesmo com o Hermes indisponível. A ação
+interrompe novas consultas por esse vínculo e preserva a configuração e o
+histórico. Os demais vínculos continuam ativos.
+
+1. Consulte `GET /api/fleet/v1/hermes/bindings/item?id={id}` e confira a conta e as caixas do vínculo.
+2. Envie `POST /api/fleet/v1/hermes/bindings/disable?id={id}` com o contexto em `contextId`, a revisão consultada em `expectedRevision` e o motivo em `reason`.
+3. Confirme que a resposta contém `enabled` igual a `false`. Se receber HTTP 409, consulte o vínculo novamente e confira o que mudou antes de repetir a operação.
 
 ## Acompanhar a triagem do Hermes
 
