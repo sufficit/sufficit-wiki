@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-12
-revision_note: "Orientação sobre validade e emissão de tokens pessoais e confirmação de ações privadas por e-mail."
+revision_note: "Orientação sobre validade e emissão de tokens pessoais e confirmação de ações privadas por e-mail e espera por verificação do executor."
 redirect_from:
   - /ai/fleet/
 ---
@@ -62,6 +62,17 @@ a versão selecionada e a última versão confirmada pelo provedor.
 Em versões com a convenção de rotas por família, o caminho identifica a operação e a query string identifica os recursos. Por exemplo, `GET /api/fleet/v1/agents/item?id={id}` consulta um agente e `GET /api/fleet/v1/agents?contextId={contextId}` lista os agentes de um contexto. Use o cabeçalho de autorização para a credencial. O Swagger da instalação em `/swagger/index.html` mostra a URL, os parâmetros obrigatórios e o corpo de cada operação. Integrações que usam os caminhos anteriores continuam funcionando.
 
 Para acompanhar mudanças enquanto uma tela está aberta, use o fluxo SSE em `GET /api/fleet/v1/events/stream?contextId={id}&tail=true` nas versões com suporte a esse parâmetro. O evento `ready` informa o cursor inicial. Leia o estado atual nesse momento e atualize a tela ao receber `activity`. A conexão é renovada a cada 45 segundos para conferir o acesso. Para reproduzir eventos desde a última leitura, envie o cursor em `Last-Event-ID`.
+
+### Quando uma tarefa fica na fila
+
+O Fleet verifica se o executor está disponível e usa a versão esperada antes de
+atribuir uma tarefa. Uma verificação pendente pode manter a tarefa na fila.
+Acompanhe o estado do agente e da tarefa antes de reenviar o pedido para evitar
+duplicidade.
+
+Nas instalações com verificação em paralelo, o Fleet pode atualizar o estado de
+um agente enquanto aguarda a resposta de outro. A mudança depende da atualização
+do serviço web e do controlador.
 
 ### Capacidade do executor de um agente
 
