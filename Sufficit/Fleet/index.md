@@ -242,6 +242,12 @@ O parâmetro opcional `receiptId` é o recibo de uma mensagem coletada, devolvid
 - `collector_supplier_mail` lista as mensagens coletadas dos contatos verificados do agente, pode filtrar as que citam um protocolo no assunto e abre um recibo. É dela que vem o `receiptId`.
 - `collector_supplier_attachment` abre um anexo de um desses recibos.
 
+## Registro PJSIP de uma portabilidade de entrada
+
+Quando o coletor Datora está habilitado para registro PJSIP isolado, o agente usa o aviso de ativação e a credencial do número para cadastrar seu registro na interconexão existente. Isso também vale para avisos que citam uma cotação QUO. O cadastro de destino e fila e o teste de chamada são operações separadas. Um aviso de solicitação ou agendamento, por si só, apenas informa o andamento da portabilidade.
+
+A confirmação de gravação indica que o PABX recebeu a configuração. O estado `Registered` no Asterisk confirma que a operadora aceitou o registro.
+
 ## Recepção do escritório
 
 Nas versões do Fleet e do escritório com **recepção compartilhada**, a seleção em **Atendente da recepção** vale para quem visita a mesma frota. Escolha um agente ativo ou **Sem atendente**. Se outra pessoa alterar a escolha enquanto a página estiver aberta, confira o atendente atual antes de tentar novamente. A mesa do agente continua reservada enquanto ele atende no balcão ou participa de uma reunião.
