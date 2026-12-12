@@ -2,8 +2,8 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-11
-revision_note: "Explicados o status de voz no provedor e o acompanhamento de issues transferidas."
+revised: 2026-12-12
+revision_note: "Orientação sobre validade e emissão de tokens pessoais e confirmação de ações privadas por e-mail."
 redirect_from:
   - /ai/fleet/
 ---
@@ -23,6 +23,12 @@ pela consulta como `expectedVersion`, o mesmo `contextId` como `auditContextId`,
 `kind` como `contract`, o texto e o motivo. Antes da primeira edição, o contexto
 herda o texto padrão. As permissões de ferramentas continuam sendo verificadas
 pelo Fleet.
+
+## Gerar um token para a API
+
+Em **Meus tokens do Fleet**, confirme seu login no Identity, dê um nome ao token e escolha por quantos dias o aplicativo precisa de acesso. Para uma manutenção de um dia, informe **1**. Clique em **Gerar token** e guarde o valor exibido.
+
+Nas versões com validação de prazo, o campo **Validade em dias** mostra o intervalo permitido no seu ambiente. Se o Identity informar um limite menor, ajuste o prazo no mesmo formulário e tente novamente.
 
 ## Acompanhamento após uma correção
 
@@ -242,11 +248,74 @@ O parâmetro opcional `receiptId` é o recibo de uma mensagem coletada, devolvid
 - `collector_supplier_mail` lista as mensagens coletadas dos contatos verificados do agente, pode filtrar as que citam um protocolo no assunto e abre um recibo. É dela que vem o `receiptId`.
 - `collector_supplier_attachment` abre um anexo de um desses recibos.
 
-## Registro PJSIP de uma portabilidade de entrada
+## Ações por e-mail no sistema da empresa
 
-Quando o coletor Datora está habilitado para registro PJSIP isolado, o agente usa o aviso de ativação e a credencial do número para cadastrar seu registro na interconexão existente. Isso também vale para avisos que citam uma cotação QUO. O cadastro de destino e fila e o teste de chamada são operações separadas. Um aviso de solicitação ou agendamento, por si só, apenas informa o andamento da portabilidade.
+Nas versões do Fleet com suporte a `collectorSource`, a empresa pode configurar
+pela API uma ferramenta HTTP vinculada ao coletor de e-mail de um agente.
+Por exemplo, quando um fornecedor confirma um pedido, o agente pode registrar
+esse pedido no ERP da empresa.
 
-A confirmação de gravação indica que o PABX recebeu a configuração. O estado `Registered` no Asterisk confirma que a operadora aceitou o registro.
+1. Configure o coletor com o agente, os remetentes e os assuntos esperados.
+2. Cadastre a ferramenta HTTP na mesma frota. Informe o endereço HTTPS do
+   sistema, os campos que devem ser extraídos e o formato do pedido. Cada
+   registro precisa de um identificador, como o número do pedido.
+3. Teste a extração com uma mensagem fictícia. Para ferramentas vinculadas ao
+   coletor, essa prévia mostra só os nomes dos campos e não envia o pedido.
+4. Libere a escrita para o agente responsável pelo coletor e indique nas
+   instruções quando ele deve registrar o pedido ou pedir revisão.
+
+O Fleet confere a missão, o recibo, o remetente e o assunto. Se a mensagem
+contiver vários pedidos, o agente indica qual deles processar. Os valores são
+extraídos do registro correspondente. Se houver mais de uma correspondência
+para o mesmo identificador, o envio é bloqueado.
+
+Nas versões com `collectorSource.reviewPattern`, é possível bloquear a ação
+quando a mensagem exigir conferência. Por exemplo, um pedido marcado como
+“aguardando aprovação” pode exigir revisão antes do envio ao ERP. O Fleet
+aplica o padrão ao assunto, ao corpo e ao texto extraído dos anexos incluídos
+na regra. Uma ocorrência em qualquer desses trechos bloqueia a ação para todos
+os itens da mensagem. Teste também um exemplo que deva ser bloqueado.
+
+Por padrão, a confirmação de entrega indica que a API de destino aceitou a
+requisição. Consulte o ERP para confirmar a conclusão do pedido. A proteção
+contra repetição se aplica ao item do mesmo recibo.
+
+### Confirmação de uma operação privada
+
+Nas versões com suporte a `collectorSource.confirmEvidence`, o administrador
+pode configurar uma operação privada da empresa que exige confirmação do
+sistema de destino. Use um coletor dedicado e um endereço HTTPS com autenticação.
+Verifique o padrão de extração com dados fictícios antes de liberar a escrita.
+
+O destino recebe o trecho selecionado e os metadados de origem. Escolha o menor
+trecho necessário para a operação e use como chave um identificador que o agente
+possa ver. A partir do cadastro da ferramenta, a leitura do coletor pelo agente
+passa a mostrar somente as ações disponíveis e os identificadores encontrados.
+A proteção abrange o corpo, os anexos e a consulta do mesmo recibo por
+outras ferramentas do coletor. Os cabeçalhos ainda podem aparecer em listas.
+Ações antigas sem confirmação ficam bloqueadas nesse coletor. Confira quais
+agentes e rotinas dependem delas antes de salvar a nova definição.
+
+Retirar a permissão ou desativar a ferramenta mantém a proteção. Para mudar
+de coletor ou remover a proteção, exclua a definição. A leitura normal volta
+ao excluir a última definição com confirmação nesse coletor. Revise também
+os acessos à mesma caixa por outros coletores ou serviços.
+
+- `Confirmed` indica que a API confirmou a operação com a mesma referência.
+- `AlreadyConfirmed` indica que o Fleet encontrou a confirmação anterior.
+- `needsReview` indica a necessidade de revisão humana mesmo após a gravação.
+- Uma resposta HTTP 202 ou uma confirmação inválida deixa o resultado incerto.
+  Consulte a referência no sistema de destino antes de repetir a operação.
+
+Para um pedido que só pode ser registrado uma vez, a opção
+`deduplicateByItem` permite reconhecer o mesmo item em outros e-mails do
+coletor. Alterações no registro, remetente, assunto ou configuração exigem
+revisão. Deixe a opção desativada para eventos sucessivos do mesmo pedido.
+
+Pausar o coletor ou retirar a permissão impede novas chamadas. Para editar uma
+ferramenta com confirmação, retire os vínculos, confira as alterações e
+conceda novamente a permissão. Ferramentas vinculadas ao coletor ficam fora
+do atendimento por voz.
 
 ## Recepção do escritório
 
@@ -327,7 +396,7 @@ fica desativado até receber a persona definitiva.
 
 ### Ferramentas HTTP nas chamadas
 
-Cada ferramenta HTTP liberada para o agente é publicada no provedor de voz como
+Cada ferramenta HTTP liberada para voz é publicada no provedor como
 uma ferramenta própria, com o nome `http_<nome>`, a descrição e os parâmetros
 cadastrados no Fleet. Durante a conversa, é o provedor de voz que decide quando
 usar cada ferramenta, com base na descrição.
