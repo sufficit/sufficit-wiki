@@ -52,5 +52,6 @@ Guias de funcionamento dos recursos de telefonia. Cada página informa suas cond
 ## Problemas com chamadas
 
 - [Não recebo ou não consigo fazer chamadas](problemas-com-chamadas.md)
+- [Teste de eco com `*43` para chamadas mudas](teste-de-eco.md)
 
 [Voltar à Wiki Sufficit](../../README.md)

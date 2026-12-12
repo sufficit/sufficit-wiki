@@ -69,9 +69,11 @@ atendida termina. Para recados ou desvio, use o fluxo de atendimento (veja
 
 ## Áudio mudo ou num sentido só
 
-A ligação completa, mas um dos lados não ouve: veja as exceções em
-[Servidores de voz](servidores-voz.md#exceções) (ajuste de NAT do ramal, feito
-pelo suporte, e redes que bloqueiam o áudio de outro servidor).
+Se a ligação completa e um ou ambos os lados ficam sem som, faça o
+[teste de eco com `*43`](teste-de-eco.md) no mesmo aparelho e na mesma rede.
+Se o eco funcionar e a falha ocorrer só em chamadas encaminhadas, veja
+[como o áudio passa entre servidores de voz](servidores-voz.md#áudio-das-chamadas-encaminhadas).
+O suporte também pode conferir os [ajustes de rede do ramal](servidores-voz.md#exceções).
 
 ## O que informar ao suporte
 
