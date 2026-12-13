@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-12
-revision_note: "Verificações durante a suspensão do executor e desativação de vínculos do Hermes pela API."
+revision_note: "Verificação da origem das branches, suspensão do executor e desativação de vínculos do Hermes pela API."
 redirect_from:
   - /ai/fleet/
 ---
@@ -146,6 +146,18 @@ Em versões com a nova rota do MCP, configure o executor para enviar JSON-RPC po
 Durante uma missão com permissão de escrita, o agente pode aplicar a etiqueta conforme o treinamento. No primeiro uso, a ferramenta cria a etiqueta se ela ainda estiver ausente do repositório. As demais etiquetas da issue são preservadas.
 
 ## Acompanhar entregas do GitHub
+
+Nas versões com verificação da origem, o Fleet confere se a branch de trabalho
+é compatível com a base escolhida para a issue. Se houver um bloqueio, consulte
+o histórico da missão e confirme a base com quem mantém o repositório antes
+de retomar a tarefa. Preserve os commits e os pedidos de revisão em andamento.
+
+O realinhamento automático vem desativado. Em ambientes com essa opção,
+um administrador pode habilitá-lo por issue ao definir a base pela API.
+O Fleet só pode realinhar a branch de trabalho se confirmar que ela não tem
+commits exclusivos e que não existe pedido de revisão aberto, inclusive
+em rascunho. Alterar a base exige renovar essa autorização. A próxima
+preparação da branch verifica as condições novamente.
 
 Em versões compatíveis com a integração GitHub habilitada, o revisor pode
 começar a ler as alterações de um PR enquanto as verificações do GitHub rodam.
