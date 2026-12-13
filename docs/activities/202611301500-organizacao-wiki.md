@@ -29,7 +29,7 @@ ajustar namespaces, a partir da avaliação de 30/11/2026.
   conferida no código). Referências curtas entre presença e filas foram mantidas
   como links, não como regra repetida.
 - **Pendências:** 18 itens declarados em 8 páginas geram a página
-  [Pendências e recursos em validação](https://wiki.sufficit.com.br/pendencias.html),
+  [Pendências e recursos em validação](https://wiki.sufficit.com.br/pending.html),
   fora da busca para não duplicar resultados.
 - **README:** "Conteúdo previsto" virou tabela dos domínios existentes, com
   os temas ainda sem páginas listados à parte.

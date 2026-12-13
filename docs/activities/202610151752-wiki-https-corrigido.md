@@ -16,6 +16,6 @@ O domínio foi removido e recadastrado uma vez com a resolução DNS já validad
 - Mesma URL por HTTP: redirecionamento 301 para HTTPS.
 - Plano concluído e removido; este registro substitui a pendência operacional registrada no diagnóstico anterior.
 
-[Página validada](https://wiki.sufficit.com.br/Sufficit/Gateway/Zabbix/alertas-monitoramento.html).
+[Página validada](https://wiki.sufficit.com.br/Sufficit/Gateway/Zabbix/alerts.html).
 
 [Procedimento oficial aplicado](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).

@@ -27,7 +27,7 @@ Use o GitHub CLI (`gh`) para consultar repositórios, issues e pull requests do 
 | Android | Em um executor Linux na nuvem. Um executor é o computador remoto que roda as ferramentas da conversa. | Sessão criada na nuvem, em um executor próprio compatível com os plugins e autorizado na sua conta Sufficit. |
 | Outro dispositivo conectado | No dispositivo exibido na conversa, conforme as ferramentas que ele oferece. | Confira o ambiente indicado em **Dispositivo da sessão** antes de começar. |
 
-O Git usado para clonar repositórios é outro caso: no Android ele vem do aplicativo complementar **Sufficit AI Genius Git** e roda no próprio aparelho. Veja [Git no Android](repositorios.md#git-no-android).
+O Git usado para clonar repositórios é outro caso: no Android ele vem do aplicativo complementar **Sufficit AI Genius Git** e roda no próprio aparelho. Veja [Git no Android](repositories.md#git-no-android).
 
 O catálogo informa as versões disponíveis. Em uma sessão na nuvem, o executor precisa aceitar a seleção de plugins do seu dispositivo. O Genius aplica essa seleção aos executores da sua conta que oferecem o recurso.
 
@@ -66,7 +66,7 @@ Se o Genius pedir confirmação para usar o shell, confira os comandos exibidos 
 ### Conversas que já estão no celular
 
 Para uma conversa iniciada no celular, confira a disponibilidade em
-[Migrar uma conversa existente](dispositivos-e-nuvem.md#migrar-uma-conversa-existente).
+[Migrar uma conversa existente](devices.md#migrar-uma-conversa-existente).
 Se a migração estiver indisponível, use **Conversa na nuvem** para o novo
 trabalho. A conversa existente permanece no celular.
 

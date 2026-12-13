@@ -426,7 +426,7 @@ Sufficit; a empresa não precisa de conta própria nesse provedor e o provedor
 pode ser trocado sem mudar a forma de uso.
 
 - **Ramal**: o agente recebe um ramal virtual da empresa. Ele aparece no
-  [painel de telefonia](../Telephony/historico-e-painel-de-chamadas.md#acompanhar-as-chamadas-em-tempo-real)
+  [painel de telefonia](../Telephony/history.md#acompanhar-as-chamadas-em-tempo-real)
   como qualquer ramal, e as ligações chegam a ele pelo fluxo de atendimento já
   configurado.
 - **Treinamento**: a persona (quem é o agente, tom, o que pode e não pode dizer)
@@ -443,9 +443,9 @@ pode ser trocado sem mudar a forma de uso.
   fixo. Essa tarefa permite uma ligação para o destino informado. Ao consultar
   o status ou reenviar o mesmo pedido, use o identificador original da ligação.
 - **Acompanhamento**: as ligações do agente ficam no
-  [histórico de Chamadas](../Telephony/historico-e-painel-de-chamadas.md#chamadas-de-agentes-de-voz-com-ia),
+  [histórico de Chamadas](../Telephony/history.md#chamadas-de-agentes-de-voz-com-ia),
   com gravação, transcrição e tags; ao vivo, é possível
-  [ouvir e sussurrar](../Telephony/historico-e-painel-de-chamadas.md#escutar-e-sussurrar)
+  [ouvir e sussurrar](../Telephony/history.md#escutar-e-sussurrar)
   pelo painel de telefonia.
 
 Nas versões com o status **Voz no provedor**, o Fleet usa esse status para

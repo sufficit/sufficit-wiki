@@ -10,8 +10,8 @@ revised: 2026-11-30
 Integração do WhatsApp com a telefonia: números conectados e chamadas recebidas
 pelo WhatsApp encaminhadas ao plano de discagem.
 
-- [Conectar e reconectar um número de WhatsApp (QuePasa)](conectar-numero.md)
-- [Chamadas recebidas pelo WhatsApp](chamadas-whatsapp.md)
-- [O que é o QuePasa?](o-que-e-quepasa.md)
-- [Código de verificação do WhatsApp por ligação](codigo-verificacao-por-ligacao.md)
+- [Conectar e reconectar um número de WhatsApp (QuePasa)](connection.md)
+- [Chamadas recebidas pelo WhatsApp](calls.md)
+- [O que é o QuePasa?](quepasa.md)
+- [Código de verificação do WhatsApp por ligação](verification.md)
 - [Voltar às Integrações](../index.md)

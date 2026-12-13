@@ -19,6 +19,6 @@ Após a propagação e emissão do certificado pelo GitHub, ativar **Enforce HTT
 
 [Orientação oficial para domínio personalizado](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-Acesso imediato à documentação: [arquivo público no GitHub](https://github.com/sufficit/sufficit-wiki/blob/main/Sufficit/Gateway/Zabbix/alertas-monitoramento.md). O domínio personalizado depende do DNS.
+Acesso imediato à documentação: [arquivo público no GitHub](https://github.com/sufficit/sufficit-wiki/blob/main/Sufficit/Gateway/Zabbix/alerts.md). O domínio personalizado depende do DNS.
 
 Plano concluído e removido; nenhuma alteração em serviços de telefonia ou contas de clientes.

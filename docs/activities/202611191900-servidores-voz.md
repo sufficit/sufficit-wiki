@@ -2,7 +2,7 @@
 
 Pedido do responsável (19/11/2026): documentar os três servidores de voz na wiki.
 
-Criada `Sufficit/Telephony/servidores-voz.md`, incluída no índice de Telefonia e citada no README.
+Criada a página [Servidores de voz](../../Sufficit/Telephony/servers.md), incluída no índice de Telefonia e citada no README.
 
 Conferido em 19/11/2026: os três servidores (`apoint-voip`, `eveo-voip`, `google-voip`) aceitam
 registro e WebSocket seguro; contatos são compartilhados e chamadas para um ramal registrado em

@@ -54,9 +54,14 @@ Declare condições de disponibilidade, configuração e versão quando relevant
 
 Fontes publicadas devem ser acessíveis ao público. Prefira links permanentes para código público quando a referência técnica ajudar. Não use caminhos absolutos de máquinas do workspace nem exponha referências privadas; mantenha a evidência interna no local apropriado.
 
+## Idioma do código e das páginas
+
+- Escreva o código e a documentação do código em inglês por padrão. Isso inclui identificadores, comentários, docstrings e exemplos de código.
+- O público principal da wiki é brasileiro. Escreva o conteúdo exibido aos leitores em português do Brasil (pt-BR), inclusive títulos, textos de navegação, rótulos e textos dos links. Preserve nomes oficiais e termos técnicos quando necessário.
+
 ## Forma das páginas
 
-Escreva em português do Brasil, com linguagem simples, direta e consistente. Explique siglas na primeira ocorrência e use os nomes exibidos no produto. Evite linguagem promocional, jargão desnecessário e afirmações absolutas sem evidência.
+Use linguagem simples, direta e consistente. Explique siglas na primeira ocorrência e use os nomes exibidos no produto. Evite linguagem promocional, jargão desnecessário e afirmações absolutas sem evidência.
 
 Cada página de fluxo deve conter, proporcionalmente ao assunto:
 
@@ -77,8 +82,10 @@ Não declare uma página revisada apenas por ter sido editada: revisão exige co
 - Use Markdown como fonte principal e links relativos entre páginas.
 - Organize a documentação pela hierarquia dos namespaces Sufficit existentes, preservando seus nomes, idioma e capitalização. Dentro de cada namespace, organize as páginas por tarefa do usuário.
 - Mantenha um índice navegável; inclua páginas novas no índice existente.
-- Use a capitalização original nos diretórios dos namespaces; para os arquivos Markdown de fluxos, prefira nomes estáveis em minúsculas, com hífens e sem espaços.
-- Preserve links ao mover páginas; atualize as referências afetadas.
+- Use inglês nos caminhos das URLs da wiki e nos destinos dos links internos. Preserve os endereços originais de recursos externos.
+- Organize os caminhos por famílias, do assunto mais amplo ao mais específico. Separe os níveis com `/` e use uma única palavra por segmento. Não crie nomes compostos, mesmo que os termos estejam unidos por hífen, sublinhado, maiúsculas internas ou simples concatenação.
+- Preserve a grafia oficial dos namespaces. Escreva o nome do arquivo de cada página em minúsculas, com a extensão `.md`.
+- Ao migrar uma página existente, preserve o endereço anterior com `redirect_from` e atualize os links afetados.
 - Mantenha uma página canônica para cada regra; outras páginas devem referenciá-la em vez de duplicá-la.
 - Detalhes técnicos específicos podem continuar no projeto de origem; a wiki centraliza a explicação pública do fluxo.
 - Atualize as páginas relacionadas quando uma mudança alterar comportamento, termos ou estados.
@@ -100,7 +107,7 @@ A hierarquia de namespaces começa em `Sufficit/`, diretamente na raiz do reposi
 | `Sufficit.AI` | `Sufficit/AI/` | Sufficit AI; subnamespace `Genius`. |
 | `Sufficit.Fleet` | `Sufficit/Fleet/` | Agentes, modos de resposta e triagem do Hermes. |
 
-Exemplo de página: `Sufficit/Sales/renovacao-servicos.md`, com `namespace: Sufficit.Sales` no cabeçalho. Esses caminhos ilustram a convenção; não indicam páginas já publicadas.
+Por exemplo, uma página intitulada **Relatório de chamadas** pode usar o arquivo `Sufficit/Telephony/Reports/calls.md` e declarar `namespace: Sufficit.Telephony.Reports`. O caminho segue a família do produto até a tarefa específica.
 
 Antes de adicionar um domínio ou subdomínio, confirme o namespace na implementação ou em uma decisão explícita do responsável. Não invente namespaces com base em um título de tela nem traduza `Sales` para `Vendas` ou `Finance` para `Financeiro` nos caminhos. Os títulos e explicações das páginas continuam em português.
 
@@ -129,9 +136,9 @@ redirect_from:                       # endereços antigos, nunca remover
 ---
 ```
 
-- O endereço público é o caminho do arquivo (`Sufficit/Telephony/caixas-postais.md` → `/Sufficit/Telephony/caixas-postais.html`). Não use `permalink`.
+- O endereço público segue o caminho do arquivo (`Sufficit/Telephony/Reports/calls.md` → `/Sufficit/Telephony/Reports/calls.html`). Não use `permalink`.
 - Ao mover ou renomear uma página, acrescente o endereço antigo em `redirect_from`. O redirecionamento (`_layouts/redirect.html`) preserva a âncora do link.
-- `pending` lista o que a página declara como planejado, em validação ou limitado. A página [Pendências e recursos em validação](https://github.com/sufficit/sufficit-wiki/blob/main/pendencias.md) é gerada a partir desses itens; o texto completo fica na própria página. Remova o item quando o recurso for entregue e a página revisada.
+- `pending` lista o que a página declara como planejado, em validação ou limitado. A página [Pendências e recursos em validação](https://github.com/sufficit/sufficit-wiki/blob/main/pending.md) é gerada a partir desses itens; o texto completo fica na própria página. Remova o item quando o recurso for entregue e a página revisada.
 - `tests/test_page_metadata.py` valida os campos, o namespace pelo caminho, a ausência de `permalink`, um único título por página e as âncoras de `pending`.
 - `revised` só muda quando as regras da página forem conferidas. A verificação de documentação (`scripts/stale_pages.py`) avisa, sem bloquear, as páginas com revisão acima de 60 dias.
 
@@ -157,13 +164,14 @@ Outros sistemas leem a wiki. Antes de mudar algum item da coluna "Depende de", a
 | --- | --- | --- |
 | Skill [`sufficit-wiki`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki) dos agentes | `sufficit-ai-skills`: `skills/sufficit/sufficit-wiki/scripts/search.mjs` e `SKILL.md` | Caminho `/pagefind/pagefind.js`, API JavaScript do Pagefind (versão em `pages.yml`), marcadores `data-pagefind-body`, `data-pagefind-meta="title"` e o filtro `namespace` do layout, domínio `wiki.sufficit.com.br`. |
 | Assistente de triagem da wiki no Hermes (Fleet) | `sufficit-fleet`: `runtime/Hermes/HermesWikiAssist.cs` | Árvore do GitHub e arquivos `.md` crus deste repositório, páginas em `Sufficit/**/*.md` (sem `index.md`) e URL pública montada como `<caminho>.html`. Como o endereço público é o caminho do arquivo, sem `permalink`, as URLs montadas por ele coincidem com as publicadas. |
-| Links para páginas e âncoras | `sufficit-ai-skills` (referências das skills de telefonia e API), `sufficit-blazor` (tela de variáveis do ramal), `sufficit-fleet` (`AGENTS.md`, `docs/`), `sufficit-ai` e `sufficit-ai-genius` (`docs/`) | Caminho da página e texto dos títulos (as âncoras vêm deles). |
+| Links nos aplicativos e no site | `sufficit-blazor` (créditos e variáveis do ramal) e `sufficit-landing-pages` (perguntas frequentes do Genius) | Caminho da página e âncoras geradas a partir dos títulos em português. |
+| Links nas habilidades, nos testes e na documentação | `sufficit-ai-skills`, `sufficit-fleet`, `sufficit-ai`, `sufficit-ai-genius`, `sufficit-endpoints` e `sufficit-pabx-asterisk` | Caminhos dos arquivos Markdown, URLs públicas e âncoras. |
 | Domínio | `sufficit-services-dns` | `CNAME` deste repositório e GitHub Pages com fonte "GitHub Actions". |
 
 Ao mover, renomear ou retitular uma página:
 
 1. Mantenha o endereço antigo com `redirect_from`.
-2. Procure o caminho antigo nos repositórios acima, por exemplo `grep -rl "wiki.sufficit.com.br/Sufficit/Telephony/servidores-voz" <workspace>`, e atualize os links.
+2. Procure o caminho antigo nos repositórios acima, tanto no formato de origem (`Sufficit/Telephony/servers.md`) quanto no publicado (`Sufficit/Telephony/servers.html`). Atualize os links e confira as âncoras no HTML gerado.
 
 Ao mudar o Pagefind, o layout ou o caminho de publicação, rode o script da skill contra o site. O job "Check search used by agents" de `pages.yml` faz isso depois de cada publicação e falha se a busca dos agentes parar de funcionar.
 

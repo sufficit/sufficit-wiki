@@ -2,7 +2,7 @@
 
 Pedido: documentar na wiki as regras de gravação e o prazo de guarda, sem informações sensíveis.
 
-Criada `Sufficit/Telephony/gravacao-chamadas.md` (namespace `Sufficit.Telephony`) e incluída no índice
+Criada a página [Gravação de chamadas](../../Sufficit/Telephony/recording.md) (namespace `Sufficit.Telephony`) e incluída no índice
 de Telefonia, no README e em Páginas relacionadas de caixas postais.
 
 Regras publicadas, conferidas na implementação e nas decisões do responsável (24–29/10/2026): gravação

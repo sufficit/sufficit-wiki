@@ -24,7 +24,7 @@ No [catálogo de habilidades no GitHub](https://github.com/sufficit/sufficit-ai-
 
 Ainda sem páginas: catálogo e contratos, renovação e recorrência em geral, cancelamento, estados e permissões funcionais, integrações públicas com exemplos e perguntas frequentes. Esta lista não afirma disponibilidade de funcionalidades no produto.
 
-[Pendências e recursos em validação](pendencias.md) reúne o que as páginas declaram como planejado, em validação ou com limitação conhecida.
+[Pendências e recursos em validação](pending.md) reúne o que as páginas declaram como planejado, em validação ou com limitação conhecida.
 
 Use a busca da wiki para encontrar um assunto em qualquer guia.
 

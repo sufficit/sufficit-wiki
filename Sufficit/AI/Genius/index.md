@@ -25,13 +25,13 @@ Exemplo ilustrativo: “Leia o roteiro fictício que anexei, organize as tarefas
 
 | Quero… | Guia |
 | --- | --- |
-| Começar, retomar ou organizar um trabalho | [Conversas, contexto e arquivos](conversas.md) |
-| Escolher onde o agente trabalha ou usar a nuvem pelo celular | [Dispositivos e conversas na nuvem](dispositivos-e-nuvem.md) |
-| Descobrir capacidades, conectar uma integração ou usar o navegador | [Ferramentas, integrações e permissões](ferramentas-e-permissoes.md) |
-| Entender o que fica privado, atualizar o app ou relatar um problema | [Privacidade, atualizações e suporte](privacidade-e-suporte.md) |
+| Começar, retomar ou organizar um trabalho | [Conversas, contexto e arquivos](conversations.md) |
+| Escolher onde o agente trabalha ou usar a nuvem pelo celular | [Dispositivos e conversas na nuvem](devices.md) |
+| Descobrir capacidades, conectar uma integração ou usar o navegador | [Ferramentas, integrações e permissões](tools.md) |
+| Entender o que fica privado, atualizar o app ou relatar um problema | [Privacidade, atualizações e suporte](privacy.md) |
 | Usar `gh` e `rad` no Linux ou em um executor | [GitHub CLI e Radicle](toolchain.md) |
-| Trabalhar com vários repositórios, reaproveitar clones entre conversas ou usar Git no Android | [Repositórios compartilhados entre conversas](repositorios.md) |
-| Tirar uma dúvida rápida sobre custo, aparelhos, privacidade ou como parar o agente | [Perguntas frequentes](perguntas-frequentes.md) |
+| Trabalhar com vários repositórios, reaproveitar clones entre conversas ou usar Git no Android | [Repositórios compartilhados entre conversas](repositories.md) |
+| Tirar uma dúvida rápida sobre custo, aparelhos, privacidade ou como parar o agente | [Perguntas frequentes](faq.md) |
 
 A disponibilidade depende da versão, do dispositivo selecionado e das permissões da sessão. Se você estiver em dúvida, pergunte **“O que você consegue fazer neste dispositivo?”** e confira as opções que o Genius mostrar.
 

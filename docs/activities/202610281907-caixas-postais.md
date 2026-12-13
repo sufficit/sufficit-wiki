@@ -1,6 +1,6 @@
 # Guia público de caixas postais
 
-Publicada a página canônica Sufficit/Telephony/caixas-postais.md, com índice de
+Publicada a página canônica [Caixas postais](../../Sufficit/Telephony/voicemail.md), com índice de
 Telefonia ligado ao índice geral. Explica gravação, contatos de notificação,
 WhatsApp com áudio, diferença para destino pós-gravação e como ouvir o áudio
 recebido. Não apresenta discagem para reprodução ou códigos de acesso sem

@@ -2,7 +2,7 @@
 
 ## Entrega
 
-Criada a página pública [Alertas de monitoramento por ligação e WhatsApp](../../Sufficit/Gateway/Zabbix/alertas-monitoramento.md), com índices de Gateway e Zabbix e entrada no índice geral.
+Criada a página pública [Alertas de monitoramento por ligação e WhatsApp](../../Sufficit/Gateway/Zabbix/alerts.md), com índices de Gateway e Zabbix e entrada no índice geral.
 
 O conteúdo cobre integração por webhook, alternativa SIP para robô existente, pré-requisitos, ativação, parâmetros a confirmar no provisionamento, confirmação, repetição, limites, WhatsApp, perfil observador e checklist de aceite. Todos os exemplos são ilustrativos; nenhum dado de cliente foi incluído.
 
