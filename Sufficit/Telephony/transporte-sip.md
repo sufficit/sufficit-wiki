@@ -2,7 +2,8 @@
 title: "Transporte da conexão do aparelho: TCP, UDP e WSS"
 namespace: Sufficit.Telephony
 area: Telefonia
-revised: 2026-12-08
+revised: 2026-12-13
+revision_note: "Revisão dos transportes usados no registro do ramal."
 pending:
   - text: "Escolha do transporte de um aparelho configurado automaticamente sem opção no painel; o ajuste é feito pelo suporte."
     section: "#como-trocar-o-transporte"
@@ -14,9 +15,9 @@ O **transporte** é a forma como o aparelho conversa com o servidor de voz para 
 
 ## Disponibilidade
 
-- **TCP**: disponível; é o transporte indicado na tela do ramal e o padrão dos aparelhos configurados automaticamente pela Sufficit.
-- **UDP**: disponível; continua aceito para aparelhos e aplicativos configurados à mão.
-- **WSS**: disponível; usado pelo softphone do navegador, sem configuração manual.
+- **TCP** é o transporte recomendado para telefones IP e o padrão do provisionamento automático da Sufficit.
+- **UDP** está disponível para aparelhos e aplicativos configurados manualmente.
+- **WSS** (WebSocket seguro) está disponível no softphone do navegador e em clientes SIP compatíveis.
 
 ## O que muda e o que não muda
 
@@ -24,8 +25,8 @@ O transporte vale só para a sinalização (registro, convite da chamada, deslig
 
 | | TCP | UDP | WSS |
 | --- | --- | --- | --- |
-| Onde é usado | Telefones IP e aplicativos (padrão) | Telefones IP e aplicativos configurados à mão | Softphone do navegador |
-| Conexão | Fica aberta enquanto o aparelho está registrado | Mensagens avulsas, sem conexão | Conexão segura (TLS) aberta pelo navegador |
+| Onde é usado | Telefones IP e aplicativos (padrão) | Telefones IP e aplicativos configurados à mão | Softphone do navegador e clientes SIP compatíveis |
+| Conexão | Fica aberta enquanto o aparelho está registrado | Mensagens avulsas, sem conexão | WebSocket protegido por TLS |
 | Mensagens grandes | Sem problema | Podem ser divididas em pedaços que alguns roteadores descartam | Sem problema |
 | Receber chamadas atrás do roteador (NAT) | Mais confiável: o servidor usa a conexão já aberta | Depende de o roteador manter a porta aberta entre os registros | Mais confiável, como no TCP |
 | Interferência do roteador (SIP ALG) | Menos comum | Mais comum | Não se aplica |
@@ -35,9 +36,9 @@ O transporte vale só para a sinalização (registro, convite da chamada, deslig
 
 ## Qual usar
 
-- **Telefone IP ou aplicativo**: use o transporte mostrado na tela do ramal (TCP), junto com o servidor, a porta e o usuário da mesma tela. Veja [Conectar um aparelho ao ramal](configurar-aparelho.md).
-- **Navegador**: o softphone do navegador já usa WSS; não há o que configurar.
-- **UDP**: use apenas quando o aparelho não suporta TCP ou quando o suporte indicar, por exemplo em uma rede que derruba conexões TCP.
+- Prefira **TCP** para telefones IP e aplicativos com perfil PJSIP. Veja os [dados de registro do ramal](configurar-aparelho.md#telefone-ip-ou-outro-aplicativo-dados-digitados).
+- Use **UDP** se o aparelho não aceitar TCP ou se o suporte recomendar a troca.
+- O Sufficit Phone no Chrome usa **WSS** automaticamente. Em outros clientes SIP compatíveis, siga as instruções para [registrar por WSS](configurar-aparelho.md#registrar-por-wss).
 
 ## Exceções e problemas comuns
 
@@ -52,8 +53,8 @@ Durante o reinício do aparelho é normal ele ficar alguns instantes sem registr
 
 ## Como trocar o transporte
 
-- **Aparelho configurado à mão**: altere o campo **Transporte** na configuração do aparelho ou do aplicativo e mantenha a porta mostrada na tela do ramal.
-- **Aparelho configurado automaticamente pela Sufficit**: o transporte vem da configuração automática; peça a troca ao suporte. O aparelho aplica a nova configuração ao buscá-la de novo, normalmente após reiniciar.
+- Ao alternar entre **TCP e UDP** na configuração manual, mantenha a porta do perfil PJSIP. Para usar **WSS**, confira o usuário, o endereço e a porta do novo perfil.
+- Para aparelhos configurados automaticamente pela Sufficit, peça a troca ao suporte. O aparelho aplica a nova configuração na próxima busca, normalmente após reiniciar.
 
 ## Fluxos relacionados
 

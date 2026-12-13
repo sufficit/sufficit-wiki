@@ -23,7 +23,7 @@ A telefonia Sufficit roda em três servidores de voz, em locais diferentes. Esta
 
 ## Qual endereço usar
 
-Use sempre `voip.sufficit.com.br` na configuração de aparelhos, softphones e aplicativos. Os dados exatos de cada aparelho (porta, transporte, usuário) aparecem na tela do ramal, no quadro **Conectar um aparelho** › **Conectar este ramal**. Veja [Conectar um aparelho ao ramal](configurar-aparelho.md).
+Use `voip.sufficit.com.br` na configuração de aparelhos e aplicativos. Consulte os [dados de registro do ramal](configurar-aparelho.md#onde-ficam-os-dados-de-conexão) para escolher o usuário, a porta e o transporte.
 
 Os nomes de cada servidor (`apoint-voip.sufficit.com.br`, `eveo-voip.sufficit.com.br`, `google-voip.sufficit.com.br`) servem para testes e diagnóstico. Fixar um aparelho num servidor específico tira dele o redirecionamento automático do endereço padrão.
 
@@ -78,10 +78,10 @@ O servidor de voz não converte vídeo, apenas repassa. Os dois lados precisam t
 
 ## Exceções
 
-- **Áudio ou vídeo num sentido só:** um aparelho atrás de NAT pode não receber a mídia enquanto o ajuste de NAT (opção **CGNAT** do ramal) estiver desligado. A opção aparece na tela do ramal, no quadro **Rede e NAT**, mas só a equipe Sufficit a altera: peça ao suporte. Depois da mudança, faça uma nova ligação; a chamada em curso não muda.
+- **Áudio ou vídeo num sentido só:** um aparelho atrás de NAT pode deixar de receber a mídia quando a opção **CGNAT** do ramal está desligada. Peça ao suporte da Sufficit que confira o ajuste. A mudança vale para as próximas ligações.
 - **Chamada muda só quando encaminhada entre servidores:** veja [Quando o modo direto pode falhar](#quando-o-modo-direto-pode-falhar) e peça ao suporte o ajuste por ramal ou por cliente.
 - **Servidor indisponível:** com a troca automática do endereço padrão validada, o aparelho volta a se registrar no servidor reserva. Um aparelho fixado num servidor específico fica sem registro até esse servidor voltar.
-- **Softphone do navegador fixado num servidor:** a escolha fica em **Configurações › Diagnóstico › Servidor de voz** e é só para testes. O normal é **Padrão (voip.sufficit.com.br)**.
+- **Softphone do navegador fixado num servidor:** use um servidor específico apenas durante o diagnóstico. Depois do teste, volte ao servidor padrão.
 
 ## Exemplo ilustrativo
 

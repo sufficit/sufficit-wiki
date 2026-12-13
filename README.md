@@ -1,8 +1,12 @@
 # Wiki Sufficit
 
-Base pública de conhecimento do CRM/ERP Sufficit, um produto em desenvolvimento destinado à comercialização.
+Esta é a base pública de conhecimento do CRM/ERP Sufficit. Consulte os guias para configurar serviços, entender as regras de uso e resolver problemas.
 
-Este repositório centraliza documentação em Markdown sobre fluxos de negócio, funcionalidades, conceitos e regras de funcionamento para clientes, potenciais clientes, parceiros, integradores e equipes de suporte.
+## Habilidades de inteligência artificial
+
+O [Sufficit AI Skills](https://github.com/sufficit/sufficit-ai-skills) reúne instruções para que diferentes assistentes de IA possam trabalhar com os serviços da Sufficit.
+
+No [catálogo de habilidades no GitHub](https://github.com/sufficit/sufficit-ai-skills/blob/main/catalog/SKILLS.md#sufficit), escolha uma tarefa, como consultar ramais, gerar relatórios de chamadas ou pesquisar nesta wiki. Abra a habilidade para conferir as instruções e os recursos necessários.
 
 ## Conteúdo
 
@@ -22,7 +26,7 @@ Ainda sem páginas: catálogo e contratos, renovação e recorrência em geral, 
 
 [Pendências e recursos em validação](pendencias.md) reúne o que as páginas declaram como planejado, em validação ou com limitação conhecida.
 
-Use a caixa **Buscar na wiki**, no topo de cada página, para procurar em todo o conteúdo.
+Use a busca da wiki para encontrar um assunto em qualquer guia.
 
 ## Organização por namespaces
 
@@ -30,6 +34,6 @@ A documentação segue os namespaces do produto. Cada segmento corresponde a um 
 
 ## Contribuições
 
-Leia [AGENTS.md](https://github.com/sufficit/sufficit-wiki/blob/main/AGENTS.md) antes de criar ou atualizar documentação. Descreva o comportamento verificado, use exemplos fictícios e preserve links entre assuntos relacionados.
+Leia as [orientações para contribuir](https://github.com/sufficit/sufficit-wiki/blob/main/AGENTS.md) antes de criar ou atualizar documentação. Descreva a tarefa, os dados necessários e o resultado esperado. Evite caminhos de menus e endereços de telas que mudam com a interface. Use exemplos fictícios e preserve links entre assuntos relacionados.
 
 Todo o conteúdo é público. Não inclua dados reais de clientes, credenciais, documentos privados ou detalhes de acesso à infraestrutura interna.
