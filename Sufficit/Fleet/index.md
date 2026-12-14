@@ -169,6 +169,17 @@ conflito com a base. Você pode responder pelo painel ou pelo tópico do Telegra
 com permissão de decisão. O prazo de **72 horas** começa quando o Telegram
 confirma a entrega. Sem confirmação, o painel mostra que a entrega está pendente.
 
+Nas versões com diagnóstico de conflitos, o aviso mostra o título do PR e as
+branches que o GitHub não conseguiu integrar automaticamente. Quando o Fleet
+consegue verificar os arquivos, ele indica até cinco caminhos em conflito e
+explica a causa identificada. Por exemplo, o PR e a branch de destino podem
+ter definido versões diferentes do mesmo plugin. Se os arquivos ainda não
+estiverem confirmados, abra o link do PR para consultar o conflito no GitHub.
+
+Tópicos que já estavam abertos podem receber um complemento com o diagnóstico.
+Use os botões da mensagem original. O prazo continua contando desde a primeira
+entrega.
+
 - **Delegar ao Fleet agora** permite que o Fleet avalie e resolva o conflito.
 - **Aguardar o autor até o prazo** preserva as 72 horas originais. Se ninguém
   responder ou o prazo terminar sem solução, o Fleet poderá assumir o caso.
@@ -209,6 +220,13 @@ fechamento, a pergunta vinculada à referência antiga sai das pendências.
 O histórico da missão mostra a origem e o destino. A pergunta continua
 pendente se a issue estiver aberta ou se o Fleet não puder confirmar a
 transferência e o fechamento. A expiração da pergunta não comprova a entrega.
+
+## Conversar em um tópico do Telegram
+
+Nos tópicos com conversa livre habilitada, escreva sua pergunta no próprio
+tópico. O agente pode mostrar uma prévia enquanto prepara a resposta. Nas
+versões com a correção de duplicidade, se a prévia já contém a resposta
+completa, essa mesma mensagem fica como resposta final.
 
 ## Modos de resposta em grupos do WhatsApp
 
