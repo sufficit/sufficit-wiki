@@ -2,7 +2,8 @@
 title: Privacidade, atualizações e suporte no Genius
 namespace: Sufficit.AI.Genius
 area: Sufficit AI
-revised: 2026-11-26
+revised: 2026-12-13
+revision_note: "Alcance do acesso ao computador e autorização de sessões na nuvem."
 redirect_from:
   - /Sufficit/AI/Genius/privacidade-e-suporte.html
   - /ai/genius/privacidade-e-suporte/
@@ -10,6 +11,14 @@ redirect_from:
 ---
 
 # Privacidade, atualizações e suporte
+
+## Antes de instalar o Genius
+
+O Genius foi projetado para ter **acesso amplo ao computador**. Com as permissões da sua conta no sistema operacional, o agente pode ler, alterar, mover e excluir arquivos, inclusive fora da pasta de trabalho da conversa.
+
+Você é responsável pela segurança do computador e dos seus dados. Se precisa limitar o agente a uma pasta ou permitir apenas a leitura de arquivos, não instale o Genius nesse computador.
+
+Nas versões que permitem conectar uma sessão na nuvem ao computador, você aprova ou recusa o pedido na janela local do Genius. A aprovação vale para aquela sessão e permite o mesmo acesso amplo aos arquivos. Para encerrar a conexão, selecione **Cancelar acesso**.
 
 ## Revisar o que será compartilhado
 

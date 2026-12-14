@@ -2,8 +2,8 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-12
-revision_note: "Verificação da origem das branches, suspensão do executor e desativação de vínculos do Hermes pela API."
+revised: 2026-12-13
+revision_note: "Retomada após corrigir uma ferramenta e prazo para decidir sobre conflitos em pedidos de revisão externos."
 redirect_from:
   - /ai/fleet/
 ---
@@ -162,6 +162,29 @@ preparação da branch verifica as condições novamente.
 Em versões compatíveis com a integração GitHub habilitada, o revisor pode
 começar a ler as alterações de um PR enquanto as verificações do GitHub rodam.
 A aprovação pelo Fleet e o merge exigem verificações aprovadas no commit atual.
+
+Nas versões com decisão de conflitos externos habilitada para o repositório,
+o Fleet abre uma pendência quando um PR de outro autor já revisado entra em
+conflito com a base. Você pode responder pelo painel ou pelo tópico do Telegram
+com permissão de decisão. O prazo de **72 horas** começa quando o Telegram
+confirma a entrega. Sem confirmação, o painel mostra que a entrega está pendente.
+
+- **Delegar ao Fleet agora** permite que o Fleet avalie e resolva o conflito.
+- **Aguardar o autor até o prazo** preserva as 72 horas originais. Se ninguém
+  responder ou o prazo terminar sem solução, o Fleet poderá assumir o caso.
+- **Não delegar nesta revisão** deixa a correção com o autor mesmo após o prazo.
+
+Fechar o tópico sem responder mantém o prazo. Se o conflito desaparecer ou o PR
+for fechado, o Fleet encerra a pendência. Se o autor enviar uma nova revisão
+que ainda tenha conflito, o Fleet pede uma nova decisão. A integração continua
+sujeita à revisão e às verificações do GitHub.
+
+Se a revisão de um impedimento falhar por falta de uma ferramenta, confira
+o diagnóstico no histórico da missão. Depois de corrigir o acesso, um operador
+autorizado pode devolver a missão à engenharia pelo fluxo de recuperação
+manual nas versões que reconhecem esse diagnóstico. A nova sessão recebe
+as ferramentas habilitadas para o agente. A retomada preserva as decisões
+que ainda dependem de uma pessoa.
 
 Se o código já foi incorporado e o pedido ainda depende de publicação ou teste,
 consulte a missão do Fleet para localizar o responsável e a evidência solicitada.

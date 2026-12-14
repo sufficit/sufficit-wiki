@@ -2,7 +2,8 @@
 title: Guia do Genius
 namespace: Sufficit.AI.Genius
 area: Sufficit AI
-revised: 2026-12-07
+revised: 2026-12-13
+revision_note: "Orientação sobre o acesso ao computador antes da instalação."
 redirect_from:
   - /ai/genius/
   - /Genius/
@@ -11,6 +12,8 @@ redirect_from:
 # Guia do Genius
 
 O Genius é o aplicativo do Sufficit AI para conversar com agentes, trabalhar com arquivos e acompanhar a execução de tarefas. Você pode usar o aplicativo no seu dispositivo e, quando precisar de outro ambiente, abrir uma conversa em um computador remoto ou na nuvem.
+
+Antes de instalar o Genius, confira [o que o agente pode fazer no seu computador](privacy.md#antes-de-instalar-o-genius).
 
 ## Começar
 
