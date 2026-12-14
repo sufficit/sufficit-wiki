@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-13
-revision_note: "Retomada após corrigir uma ferramenta e prazo para decidir sobre conflitos em pedidos de revisão externos."
+revision_note: "Retomada após corrigir uma ferramenta, prazo para decidir sobre conflitos em pedidos de revisão externos e consulta à wiki durante conversas por voz."
 redirect_from:
   - /ai/fleet/
 ---
@@ -478,6 +478,28 @@ registradas.
 
 A ativação do agente de voz é feita pela Sufficit a pedido da empresa; um agente
 fica desativado até receber a persona definitiva.
+
+### Consulta à wiki durante a conversa
+
+Nas versões com essa opção, um agente com treinamento sincronizado pode
+consultar a documentação pública da Sufficit enquanto conversa por telefone
+ou pelo navegador. Por exemplo, ao perguntar sobre [portabilidade](../Telephony/portability.md),
+você pode receber orientações sobre como preparar a troca de operadora.
+A equipe comercial ainda precisa confirmar a cobertura, o prazo e o orçamento
+da sua linha.
+
+Quem administra o agente pode ativar a consulta em **Voz do agente**.
+
+1. Em **Acesso e contexto**, marque **Consultar a Wiki Sufficit durante a conversa**.
+2. Escolha **Salvar vínculo de voz** e depois **Publicar treinamento e ferramentas salvos**.
+3. Aguarde a confirmação da publicação. Para conversas pelo navegador, o agente
+   também precisa ter permissão de leitura no atendimento ao público.
+
+A consulta usa apenas documentação pública. Ela não dá acesso à memória do
+agente ou ao cadastro de clientes. Se a wiki estiver indisponível ou não
+esclarecer a dúvida, o agente pode indicar o atendimento da equipe.
+Para bloquear novas consultas, desmarque a opção e salve o vínculo. Publique
+o treinamento novamente para remover a ferramenta.
 
 ### Ferramentas HTTP nas chamadas
 

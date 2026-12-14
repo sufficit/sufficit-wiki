@@ -9,6 +9,10 @@ revised: 2026-11-30
 
 Guias de funcionamento dos recursos de telefonia. Cada página informa suas condições de disponibilidade e configuração.
 
+## Número fixo
+
+- [Portabilidade do telefone fixo da empresa](portability.md)
+
 ## Ramal
 
 - [Ramal, caixa postal e siga-me](extensions.md)
