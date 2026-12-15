@@ -40,32 +40,38 @@ Os servidores antigos tratavam os dois pontos por padrão. Na migração dos ram
 
 ## Como ajustar
 
-No ramal registrado na ONT, a equipe Sufficit liga duas opções:
+No ramal registrado na ONT, a equipe Sufficit liga o **CGNAT** em **Detalhes do ramal → Rede e NAT**. O CGNAT já inclui os dois ajustes que a ONT precisa:
 
-| Onde | Opção | Efeito |
-| --- | --- | --- |
-| Detalhes do ramal | **Qualify** ligado | O servidor consulta o aparelho a cada 30 segundos e mantém aberto o caminho pelo CGNAT. |
-| Detalhes do ramal → **Variáveis do ramal** | **Manter o endereço do aparelho nas chamadas recebidas** ligado | A chamada sai endereçada ao endereço interno da ONT, que passa a aceitá-la. |
+| Ajuste | Efeito |
+| --- | --- |
+| **Qualify** a cada 25 segundos | O servidor consulta o aparelho e mantém aberto o caminho pelo CGNAT. |
+| **Manter o endereço do aparelho nas chamadas recebidas** | A chamada sai endereçada ao endereço interno da ONT, que passa a aceitá-la. |
 
-As duas opções também podem ser gravadas pela API de ramais, por um usuário com perfil de gestor: o *qualify* pela atualização do ramal e a segunda opção pela propriedade `pjsip.restore_orig_contact_host` com valor `yes`.
+Os dois ajustes também podem ser ligados separadamente, sem o restante do CGNAT: o **Qualify** em **Detalhes do ramal** e **Manter o endereço do aparelho nas chamadas recebidas** em **Detalhes do ramal → Variáveis do ramal**. Pela API de ramais, um usuário com perfil de gestor grava o *qualify* pela atualização do ramal e a segunda opção pela propriedade `pjsip.restore_orig_contact_host` com valor `yes`.
 
-As opções valem a partir do próximo registro da ONT, normalmente em poucos minutos. Não é preciso reiniciar a ONT nem mudar a configuração dela.
+### Quando o ajuste passa a valer
+
+- **ONT ainda não registrada:** vale desde o primeiro registro.
+- **ONT já registrada:** o ajuste só vale para um registro **novo**. A renovação automática mantém o registro antigo, sem o ajuste, e reiniciar a ONT nem sempre resolve, porque ela pode voltar pelo mesmo endereço e o servidor tratar como renovação. Depois de ligar o CGNAT, a equipe Sufficit descarta o registro atual no servidor de voz. No registro seguinte, a ONT passa a receber chamadas.
+- Entre o descarte e o novo registro, a ONT não recebe chamadas. Ela registra de novo sozinha, em até uma hora.
+
+Não é preciso mudar a configuração da ONT.
 
 ## Na instalação de uma ONT
 
 1. Configure a porta de telefone da ONT com os [dados de registro do ramal](registration.md#onde-ficam-os-dados-de-conexão).
-2. Confira em **Registros SIP** o aparelho declarado. Se for **NOKIA ONT** ou **Alcatel-Lucent ONT**, peça o ajuste desta página antes de entregar a linha.
+2. Confira em **Registros SIP** o aparelho declarado. Se for **NOKIA ONT** ou **Alcatel-Lucent ONT**, peça o ajuste desta página antes de entregar a linha. Como a ONT já está registrada, o ajuste só vale depois que a equipe Sufficit descartar o registro atual (veja [Quando o ajuste passa a valer](#quando-o-ajuste-passa-a-valer)).
 3. Teste uma chamada **recebida**, não só uma feita: ligue para o ramal e confira que o telefone toca. Para o áudio, use o [teste de eco com `*43`](echo.md).
 
 ## Exceções
 
-- **Continua sem tocar depois do ajuste.** Confira se a ONT renovou o registro depois da mudança (horário de atualização em **Registros SIP**). Se tocar e terminar logo, informe ao suporte o horário da tentativa.
+- **Continua sem tocar depois do ajuste.** Confira se o registro foi descartado depois da mudança e se a ONT já registrou de novo (horário em **Registros SIP**). Uma simples renovação do registro antigo não aplica o ajuste. Se tocar e terminar logo, informe ao suporte o horário da tentativa.
 - **Vários registros do mesmo aparelho.** A cada renovação a ONT pode sair do CGNAT por uma porta diferente, e o registro antigo some sozinho. Durante essa troca, uma chamada pode chegar só ao registro antigo e não tocar.
 - **Outros modelos de ONT.** Esta página vale para Nokia e Alcatel-Lucent. Outros modelos podem ter outra limitação; veja [Não recebo ou não consigo fazer chamadas](troubleshooting.md).
 
 ## Exemplo fictício
 
-Uma ONT Alcatel-Lucent é instalada para o ramal 6001 de um cliente fictício. Ela registra, e a primeira ligação feita por ela funciona. Ninguém consegue ligar para o 6001. O suporte confere **Alcatel-Lucent ONT** em **Registros SIP**, liga o **Qualify** e **Manter o endereço do aparelho nas chamadas recebidas**. Alguns minutos depois a ONT renova o registro, e a ligação para o 6001 toca e é atendida.
+Uma ONT Alcatel-Lucent é instalada para o ramal 6001 de um cliente fictício. Ela registra, e a primeira ligação feita por ela funciona. Ninguém consegue ligar para o 6001. O suporte confere **Alcatel-Lucent ONT** em **Registros SIP**, liga o **CGNAT** do ramal e descarta o registro atual. A ONT registra de novo, e a ligação para o 6001 toca e é atendida.
 
 ## Fluxos relacionados
 
