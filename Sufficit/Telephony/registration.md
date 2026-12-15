@@ -93,7 +93,8 @@ Para registrar o ramal por **PJSIP**, crie uma conta SIP no telefone ou no aplic
 
 Se o telefone limitar o tamanho do usuário, quem administra os ramais pode
 ativar o **Login curto**. Essa opção cria um segundo usuário de 10 dígitos com
-a mesma senha. Ao desativá-la, os aparelhos que usam esse login perdem o registro.
+a mesma senha. Ao desativá-la, os aparelhos que usam esse login perdem o registro. Veja
+[Aparelhos que exigem login curto](short-login.md).
 
 No MicroSIP, você também pode configurar a agenda de contatos do cliente.
 Guarde o endereço da agenda em sigilo, pois ele dá acesso aos contatos sem login.
@@ -206,6 +207,7 @@ com o ID do ramal sem hífens, ele consegue registrar o telefone com a mesma sen
 
 - [Servidores de voz](servers.md)
 - [Ramal em ONT Nokia ou Alcatel-Lucent](ont.md) — configuração obrigatória para receber chamadas.
+- [Aparelhos que exigem login curto](short-login.md) — Cisco SEP, ATA 200, TIP 120 e outros.
 - [Presença do ramal e "Não perturbe"](presence.md)
 - [Ramal, caixa postal e siga-me](extensions.md)
 - [Filas: ramal ocupado, sem resposta e sem aparelho](queues.md)
