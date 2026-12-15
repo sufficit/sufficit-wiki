@@ -25,7 +25,9 @@ Confira na ordem:
    painel como **DND?**. Veja [Presença do ramal e "Não perturbe"](presence.md).
 2. **Há um aparelho conectado ao ramal?** Sem aparelho conectado, a fila não
    chama o ramal e uma ligação direta termina sem tocar. Veja
-   [Conectar um aparelho ao ramal](registration.md).
+   [Conectar um aparelho ao ramal](registration.md). Se o aparelho for uma
+   ONT Nokia ou Alcatel-Lucent que faz chamadas mas não recebe, veja
+   [Ramal em ONT Nokia ou Alcatel-Lucent](ont.md).
 3. **O fluxo de atendimento leva a ligação para o lugar certo?** Fora do
    horário de expediente ou num feriado, a ligação segue o destino configurado
    para esse caso, como um anúncio ou a caixa postal. Veja

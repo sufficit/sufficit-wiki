@@ -51,6 +51,7 @@ Guias de funcionamento dos recursos de telefonia. Cada página informa suas cond
 
 - [Conectar um aparelho ao ramal](registration.md)
 - [Transporte da conexão do aparelho: TCP, UDP e WSS](transport.md)
+- [Ramal em ONT Nokia ou Alcatel-Lucent](ont.md)
 - [Servidores de voz](servers.md)
 
 ## Problemas com chamadas

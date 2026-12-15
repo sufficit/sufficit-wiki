@@ -205,6 +205,7 @@ com o ID do ramal sem hífens, ele consegue registrar o telefone com a mesma sen
 ## Fluxos relacionados
 
 - [Servidores de voz](servers.md)
+- [Ramal em ONT Nokia ou Alcatel-Lucent](ont.md) — configuração obrigatória para receber chamadas.
 - [Presença do ramal e "Não perturbe"](presence.md)
 - [Ramal, caixa postal e siga-me](extensions.md)
 - [Filas: ramal ocupado, sem resposta e sem aparelho](queues.md)
