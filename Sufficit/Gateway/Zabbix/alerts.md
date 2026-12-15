@@ -93,6 +93,16 @@ O gateway recomenda cadastrar destinos no padrão internacional E.164, com códi
 
 Esta página não estabelece uma tarifa, uma faixa de portas universal nem um número de bina. Esses dados precisam ser confirmados no serviço entregue.
 
+## Texto falado na ligação
+
+Sem configuração extra, a ligação fala um texto padrão em português com a severidade, o host e o nome do problema.
+
+Para falar outro texto em um alarme específico, adicione ao trigger, no seu Zabbix, a tag `sufficit_speech` com a frase desejada. As macros do Zabbix são aceitas, por exemplo `{HOST.NAME}` e `{ITEM.LASTVALUE}`. Quando o problema tem essa tag, a ligação fala somente o texto dela; quando não tem, continua com o texto padrão. Uma tag em um template vale para todos os hosts que o usam.
+
+O texto fica no seu Zabbix: a Sufficit não guarda nem altera essas frases. Prefira uma ou duas frases curtas que digam o que aconteceu e o que fazer, sem códigos, endereços IP ou dados sensíveis. Integrações configuradas antes deste recurso precisam ser configuradas de novo para enviar a tag.
+
+O assistente da tela de configuração do gateway ajuda a escrever as frases. Agentes de IA encontram os parâmetros, as macros mais usadas e exemplos na habilidade [`sufficit-zabbix-voice-alerts`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-zabbix-voice-alerts).
+
 ## Confirmação, repetição e limites
 
 **Atender à ligação não comprova que uma pessoa ouviu ou reconheceu o alerta.** No fluxo padrão avaliado, o resultado de entrega se baseia no atendimento telefônico; uma caixa postal também pode atender. A tecla cadastrada na integração não é encaminhada à chamada para exigir reconhecimento.
