@@ -2,8 +2,8 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-13
-revision_note: "Retomada após corrigir uma ferramenta, prazo para decidir sobre conflitos em pedidos de revisão externos e consulta à wiki durante conversas por voz."
+revised: 2026-12-15
+revision_note: "Retomada após corrigir uma ferramenta, prazo para decidir sobre conflitos em pedidos de revisão externos, retorno comercial na web, consulta à wiki e ajustes do atendimento por voz pela API."
 redirect_from:
   - /ai/fleet/
 ---
@@ -497,6 +497,25 @@ registradas.
 A ativação do agente de voz é feita pela Sufficit a pedido da empresa; um agente
 fica desativado até receber a persona definitiva.
 
+### Atendimento por voz no navegador
+
+Nas páginas com a integração comercial habilitada, o agente recebe o tema
+da página de origem. Depois da primeira resposta em áudio, escolha **Pedir
+uma ligação** para encerrar a voz e abrir o formulário de contato do Hermes.
+Confira o assunto e o telefone com DDD. Ao escolher **Solicitar ligação**,
+você autoriza o retorno e a equipe comercial recebe uma atividade no CRM.
+
+Quando há vendedores disponíveis no horário de atendimento, **Falar com
+vendas pelo chat** abre diretamente o Hermes. O chat solicita a identificação
+conforme a configuração da equipe e o histórico da conversa. Se a equipe
+ficar indisponível, você ainda pode pedir uma ligação.
+
+Administradores dos contextos habilitados podem consultar os indicadores dos
+últimos 30 dias em **Atividades operacionais**. A conversão mede quantas
+conversas com áudio geraram um pedido de retorno registrado no CRM.
+Os pedidos de chat são contados separadamente. Uma mesma conversa pode gerar
+os dois pedidos. A confirmação da venda depende do acompanhamento comercial.
+
 ### Consulta à wiki durante a conversa
 
 Nas versões com essa opção, um agente com treinamento sincronizado pode
@@ -519,12 +538,55 @@ esclarecer a dúvida, o agente pode indicar o atendimento da equipe.
 Para bloquear novas consultas, desmarque a opção e salve o vínculo. Publique
 o treinamento novamente para remover a ferramenta.
 
+### Saudação, teclado e transferência pela API
+
+Quem administra um agente com voz habilitada e número vinculado pode ajustar
+as chamadas recebidas pela API do Fleet nas versões que oferecem a rota
+`/api/fleet/v1/agents/voice/settings?agentId={agentId}`. Use um token do
+Fleet autorizado para a empresa. O identificador é o do agente no Fleet.
+
+1. Consulte a rota com `GET` e guarde a revisão recebida em `revision`.
+2. Envie um `PUT` à mesma rota com essa revisão em `expectedRevision` e os
+   campos que deseja alterar. Os demais ajustes ficam como estavam.
+3. Confira os valores retornados e teste uma nova ligação. A alteração já
+   vale para as próximas chamadas, sem republicar o treinamento.
+
+| Campo | Como configurar |
+| --- | --- |
+| `firstMessage` | Escreva a primeira fala em uma linha, com até 500 caracteres. |
+| `dtmfInputTimeout` | Defina de 0,5 a 10 segundos de espera após a última tecla. A tecla `#` encerra a digitação imediatamente. |
+| `transferNumber` | Informe uma linha ativa da própria empresa com o código do país e o DDD. Use de 10 a 15 dígitos, com o sinal `+` opcional no início. |
+
+Por exemplo, para mudar só a espera do teclado, envie a revisão consultada
+e `"dtmfInputTimeout": 7`. A tecla `#` não dispensa a validação da quantidade
+de dígitos exigida pela ferramenta.
+
+A telefonia precisa confirmar a linha de destino. Escolha uma que leve à
+equipe e confira se o menu não devolve a chamada ao agente. Para retirar a
+transferência, envie `clearTransfer` como `true`, sem informar um número.
+Se `transferEditable` vier como `false`, a configuração tem regras especiais
+e apenas a saudação e o tempo de espera podem ser alterados por essa rota.
+Mantenha as instruções do agente em dia com o menu e o momento do repasse.
+
+Se a revisão mudar ou a gravação não for confirmada, consulte a rota de novo
+antes de tentar outra alteração.
+
 ### Ferramentas HTTP nas chamadas
 
 Cada ferramenta HTTP liberada para voz é publicada no provedor como
 uma ferramenta própria, com o nome `http_<nome>`, a descrição e os parâmetros
 cadastrados no Fleet. Durante a conversa, é o provedor de voz que decide quando
 usar cada ferramenta, com base na descrição.
+
+Quando a empresa configura os tamanhos aceitos para um campo numérico de texto
+(`digitLengths`), o Fleet verifica a quantidade de dígitos e preserva os zeros à
+esquerda. Marque o campo como obrigatório para impedir o envio sem o número.
+
+A opção `oncePerVoiceConversation` limita o envio da ferramenta a uma vez por
+ligação. Dados inválidos podem ser corrigidos antes do envio. Se a API demorar
+ou falhar depois da tentativa, a equipe deve conferir o resultado no destino
+antes de repetir a operação. O limite vale para chamadas de voz. Um teste
+manual da ferramenta pode gerar um novo envio.
 
 A chamada à API da empresa, porém, é feita sempre pelo Fleet:
 
