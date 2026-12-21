@@ -2,8 +2,8 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-20
-revision_note: "Contagem de pendências e correção de relatórios de encerramento. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
+revised: 2026-12-21
+revision_note: "Retomada de dependências e verificações antes da revisão no GitHub. Contagem de pendências e correção de relatórios de encerramento. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
 redirect_from:
   - /ai/fleet/
 ---
@@ -172,9 +172,46 @@ commits exclusivos e que não existe pedido de revisão aberto, inclusive
 em rascunho. Alterar a base exige renovar essa autorização. A próxima
 preparação da branch verifica as condições novamente.
 
-Em versões compatíveis com a integração GitHub habilitada, o revisor pode
-começar a ler as alterações de um PR enquanto as verificações do GitHub rodam.
-A aprovação pelo Fleet e o merge exigem verificações aprovadas no commit atual.
+### Acompanhar uma espera por outra entrega
+
+Nas versões com retomada por dependências, a visão geral separa as revisões
+que aguardam outras issues dos pedidos que precisam da sua resposta.
+Quando todas as issues vinculadas forem encerradas como concluídas, o Fleet
+pode devolver a conferência ao revisor. Uma issue encerrada como não planejada
+continua sem comprovação de entrega. Se houver um responsável humano ou uma
+pausa, o Fleet respeita essa reserva.
+
+Às vezes, uma tarefa precisa de parte da entrega de outra issue do mesmo
+repositório. Se o Fleet confirmar que essa parte foi integrada depois do
+registro da dependência, pode reavaliar a tarefa enquanto a outra issue
+continua aberta. A equipe ainda precisa conferir os critérios de aceite.
+A retomada depende do acompanhamento das issues e do acesso à referência
+ou do recebimento do evento de conclusão.
+
+O agente de aceite por navegador depende de uma execução autorizada em
+ambiente isolado. Atribuir a issue a uma pessoa mantém o trabalho com ela.
+
+### Conferir o andamento de um pedido de integração
+
+Nas versões compatíveis, o Fleet aguarda as etapas de compilação que
+identifica em andamento no GitHub antes de antecipar a revisão do código.
+A revisão pode ocorrer em paralelo às demais verificações. Em projetos
+com a regra compatível de tamanho dos arquivos C#, a edição que excede
+400 linhas é recusada antes da gravação. O agente recebe o caminho do
+arquivo e a quantidade de linhas para ajustar a alteração.
+
+Quando uma nova versão do PR já está em verificação, uma correção da versão
+anterior que ainda não começou pode aparecer como **Expirada**. O parecer
+anterior permanece no histórico. A aprovação e a integração exigem
+verificações aprovadas no commit atual.
+
+Quando o Fleet confirma o fim de todas as verificações e o trabalho da
+mesma issue permanece na fila por pelo menos 15 minutos, a visão geral
+pode mostrar um aviso. Abra a missão indicada para conferir o impedimento.
+
+Se um PR externo já revisado voltar a apresentar conflito, a revisão
+aguarda a resolução pelo fluxo configurado para o repositório. A equipe
+continua responsável pelas decisões que exigem autorização.
 
 Nas versões com decisão de conflitos externos habilitada para o repositório,
 o Fleet abre uma pendência quando um PR de outro autor já revisado entra em
