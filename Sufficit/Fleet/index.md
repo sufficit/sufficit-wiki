@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-20
-revision_note: "Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
+revision_note: "Contagem de pendências e correção de relatórios de encerramento. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
 redirect_from:
   - /ai/fleet/
 ---
@@ -146,6 +146,19 @@ Em versões com a nova rota do MCP, configure o executor para enviar JSON-RPC po
 Durante uma missão com permissão de escrita, o agente pode aplicar a etiqueta conforme o treinamento. No primeiro uso, a ferramenta cria a etiqueta se ela ainda estiver ausente do repositório. As demais etiquetas da issue são preservadas.
 
 ## Acompanhar entregas do GitHub
+
+Na **Visão geral**, o painel **Pendências** conta cada missão uma vez, mesmo
+quando ela aparece em várias categorias. Nas versões que mostram os agentes
+vinculados, confira também quantas missões aguardam resposta durante a execução.
+Cada uma delas ocupa uma vaga. Uma missão escalada libera a vaga. Por isso,
+um revisor pode ter várias pendências e continuar disponível para outras tarefas.
+
+Nas versões com correção de relatórios de encerramento pelo Genius, o revisor
+pode completar informações que faltaram sobre o trabalho restante ou o aceite.
+A correção usa a mesma sessão, sem ferramentas, e compartilha o limite de duas
+correções por execução. Se o relatório continuar inválido, confira a falha no
+histórico da missão. Um pedido de aceite válido continua pendente até a
+retomada da missão.
 
 Nas versões com verificação da origem, o Fleet confere se a branch de trabalho
 é compatível com a base escolhida para a issue. Se houver um bloqueio, consulte
