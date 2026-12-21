@@ -299,6 +299,17 @@ remover blocos, e a conversa de treinamento, dependem de uma permissão própria
 A consulta em somente leitura depende da versão do Fleet, do Genius e do
 executor do agente.
 
+## Notificações de novos e-mails no coletor Gmail
+
+Nas versões com notificações para caixas compartilhadas, o administrador pode
+habilitar a opção `gmailPushEnabled` pela API do coletor. Quando o Gmail avisa
+que a caixa mudou, o Fleet consulta as novas mensagens e aplica os filtros de
+remetente e assunto da coleta.
+
+A consulta programada continua ativa para recuperar mensagens se um aviso
+atrasar ou se perder. Após confirmar que os avisos chegam, ajuste o intervalo
+da consulta de acordo com o prazo de recuperação que a operação precisa.
+
 ## E-mail a operadoras pelo coletor Gmail
 
 O agente pode enviar e-mail a um contato verificado de uma operadora (fornecedor) pela ferramenta `collector_gmail_send_supplier`, sem pedir a aprovação de um operador a cada mensagem. As respostas podem seguir dentro da mesma conversa do Gmail.
