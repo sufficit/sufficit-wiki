@@ -2,8 +2,8 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-15
-revision_note: "Retomada após corrigir uma ferramenta, prazo para decidir sobre conflitos em pedidos de revisão externos, retorno comercial na web, consulta à wiki e ajustes do atendimento por voz pela API."
+revised: 2026-12-20
+revision_note: "Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
 redirect_from:
   - /ai/fleet/
 ---
@@ -555,15 +555,30 @@ Fleet autorizado para a empresa. O identificador é o do agente no Fleet.
 | --- | --- |
 | `firstMessage` | Escreva a primeira fala em uma linha, com até 500 caracteres. |
 | `dtmfInputTimeout` | Defina de 0,5 a 10 segundos de espera após a última tecla. A tecla `#` encerra a digitação imediatamente. |
-| `transferNumber` | Informe uma linha ativa da própria empresa com o código do país e o DDD. Use de 10 a 15 dígitos, com o sinal `+` opcional no início. |
+| `transferNumber` | Para um ramal da empresa, prefira o identificador (GUID) com 32 caracteres hexadecimais, sem hífens, ou informe os quatro dígitos do ramal. Para uma linha de entrada ativa da empresa, use de 10 a 15 dígitos com código do país e DDD. O sinal `+` é opcional nesse caso. |
 
 Por exemplo, para mudar só a espera do teclado, envie a revisão consultada
 e `"dtmfInputTimeout": 7`. A tecla `#` não dispensa a validação da quantidade
 de dígitos exigida pela ferramenta.
 
-A telefonia precisa confirmar a linha de destino. Escolha uma que leve à
-equipe e confira se o menu não devolve a chamada ao agente. Para retirar a
-transferência, envie `clearTransfer` como `true`, sem informar um número.
+Para transferir a um ramal, a telefonia precisa encontrar um único ramal ativo
+da empresa. Prefira usar o GUID, como neste exemplo fictício de `PUT`.
+
+```json
+{
+  "expectedRevision": "<revisão recebida no GET>",
+  "transferNumber": "d172ce34170e487bb0549794104119c1"
+}
+```
+
+Se você informar os quatro dígitos, por exemplo `"transferNumber": "4321"`,
+o Fleet devolve e salva o GUID correspondente. Se a empresa atribuir esse
+número a outro ramal, a transferência continua vinculada ao ramal original.
+Um celular externo avulso não é aceito como destino direto.
+
+Se usar uma linha de entrada, confira se o menu leva à equipe e evita devolver
+a chamada ao agente. Para retirar a transferência, envie `clearTransfer` como
+`true`, sem informar um número.
 Se `transferEditable` vier como `false`, a configuração tem regras especiais
 e apenas a saudação e o tempo de espera podem ser alterados por essa rota.
 Mantenha as instruções do agente em dia com o menu e o momento do repasse.
@@ -627,14 +642,14 @@ informa o status e a duração da chamada (`durationMs`).
 
 ### Dados da ligação nas ferramentas HTTP
 
-O Fleet entrega ao agente e às ferramentas HTTP alguns dados da própria ligação,
-sempre preenchidos a partir da central telefônica e nunca pelo agente. Todos são
-texto e começam com `sufficit_`. Os principais são:
+O Fleet preenche os dados da ligação a partir da central e dos registros da
+chamada. As variáveis são textos com o prefixo `sufficit_`.
 
 | Variável | Conteúdo |
 |---|---|
-| `sufficit_caller_number` | número de quem ligou, só com `+` e dígitos (vazio quando não for confiável) |
-| `sufficit_conversation_id` | identificador da conversa |
+| `sufficit_caller_number` | Na entrada, número de quem ligou. Na saída, destino da chamada individual ou da campanha, só com dígitos. Pode vir vazio se indisponível. |
+| `sufficit_conversation_id` | Identificador original da conversa, como `conv_exemplo`. O formato pode variar. |
+| `sufficit_idempotency_key` | Identificador único no formato UUID v4 que o Fleet gera para a ferramenta HTTP naquela conversa. |
 | `sufficit_call_kind` | tipo da ligação (por exemplo, pública ou interna) |
 
 Outros dados enviados pela central, como o ramal de origem, a entrada (fila,
@@ -642,11 +657,25 @@ número ou menu) e os dados de campanha, aparecem com o mesmo prefixo. Valores
 têm até 200 caracteres.
 
 Para mandar um desses dados à API da empresa, use o nome no modelo da ferramenta,
-por exemplo `{{sufficit_caller_number}}` no corpo, na consulta, no caminho ou num
+por exemplo {% raw %}`{{sufficit_caller_number}}`{% endraw %} no corpo, na consulta, no caminho ou num
 cabeçalho. Esses nomes são reservados: não podem ser cadastrados como parâmetros
 da ferramenta, e o agente não consegue alterá-los. No teste da ferramenta, você
 pode simular os valores mandando, junto com os parâmetros, por exemplo
 `"sufficit_caller_number": "+5521999990000"`.
+
+O número discado identifica o destino da chamada. Confirme a identidade de
+quem atendeu antes de revelar informações ou alterar um pedido.
+
+Se a API exigir UUID v4 na chave de idempotência, substitua o identificador da
+conversa apenas nesse campo do modelo da ferramenta. Por exemplo, no corpo
+da requisição, use
+{% raw %}`"idempotency_key": "{{sufficit_idempotency_key}}"`{% endraw %}.
+O Fleet mantém a mesma chave nas repetições da ferramenta durante a ligação,
+mesmo se os parâmetros mudarem. Para criar e cancelar um pedido, use ferramentas
+distintas. Cada uma recebe sua própria chave. Uma nova ligação gera outra chave.
+Em testes manuais e no chat, cada execução recebe uma chave nova.
+Para impedir um segundo envio durante a ligação, use também
+`oncePerVoiceConversation`.
 
 **O áudio da ligação não passa pelo Fleet.** A conversa acontece direto entre a
 central telefônica e o provedor de voz com IA. Passar o áudio por um serviço
