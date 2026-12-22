@@ -3,9 +3,10 @@
 # Usage:   runs on every push to main (and manually). Requires the repository
 #          Pages source set to "GitHub Actions".
 # Consumers: the sufficit-wiki agent skill imports /pagefind/pagefind.js; the
-#          smoke job runs its script against the published site. See
+#          smoke job runs its script against the published site. Agents without
+#          a browser read /agents/*.json (scripts/agent_pages.py). See
 #          "Quem depende da wiki" in AGENTS.md before changing paths or versions.
-# Last modified: 2026-11-30
+# Last modified: 2026-12-22
 name: Publish wiki
 
 on:
@@ -48,6 +49,13 @@ jobs:
           npx --yes "pagefind@${PAGEFIND_VERSION}" --site _site
       - name: Check search index
         run: test -f _site/pagefind/pagefind-ui.js && test -f _site/pagefind/pagefind-entry.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build JSON pages for agents
+        run: |
+          python3 -m pip install --quiet -r scripts/requirements.txt
+          python3 scripts/agent_pages.py _site/agents
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
@@ -87,3 +95,7 @@ jobs:
             if (!r.total || bad.length) { console.error(JSON.stringify(r, null, 2)); process.exit(1); }
             console.log(`${r.total} results; first: ${r.results[0].title} ${r.results[0].url}`);
           '
+      - name: Read the JSON pages used by agents
+        run: |
+          curl -fsS --retry 6 --retry-delay 20 --retry-all-errors https://wiki.sufficit.com.br/agents/index.json | jq -e '.pages | length > 20'
+          curl -fsS --retry 6 --retry-delay 20 --retry-all-errors https://wiki.sufficit.com.br/agents/Sufficit%2FTelephony%2Fecho/1.json | jq -e '.text | contains("*43")'

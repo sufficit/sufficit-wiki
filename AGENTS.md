@@ -157,6 +157,8 @@ Antes de concluir uma mudança:
 
 O site é publicado por `.github/workflows/pages.yml`: o build Jekyll do GitHub Pages seguido do índice de busca [Pagefind](https://pagefind.app/), que roda no navegador sem servidor. Só o conteúdo dentro de `data-pagefind-body` em `_layouts/default.html` é indexado; o título de cada resultado vem do primeiro `# título` da página. Um build Jekyll local não gera o índice, e a caixa de busca fica oculta nele; para testar, rode `npx pagefind --site _site` depois do build.
 
+Na publicação, `scripts/agent_pages.py` também gera uma versão das páginas para agentes sem navegador, dividida em partes nos títulos. Quem escreve não precisa fazer nada; títulos de seção claros ajudam o agente a achar a parte certa. Para conferir, rode `python3 scripts/agent_pages.py <pasta temporária>`. `redirect_from` não vale para esses arquivos: ao mover uma página, atualize as skills que citam o caminho dela.
+
 ### Quem depende da wiki
 
 Outros sistemas leem a wiki. Antes de mudar algum item da coluna "Depende de", atualize o consumidor na mesma entrega ou registre a pendência no repositório dele.
@@ -165,6 +167,7 @@ Outros sistemas leem a wiki. Antes de mudar algum item da coluna "Depende de", a
 | --- | --- | --- |
 | Skill [`sufficit-wiki`](https://github.com/sufficit/sufficit-ai-skills/tree/main/skills/sufficit/sufficit-wiki) dos agentes | `sufficit-ai-skills`: `skills/sufficit/sufficit-wiki/scripts/search.mjs` e `SKILL.md` | Caminho `/pagefind/pagefind.js`, API JavaScript do Pagefind (versão em `pages.yml`), marcadores `data-pagefind-body`, `data-pagefind-meta="title"` e o filtro `namespace` do layout, domínio `wiki.sufficit.com.br`. |
 | Assistente de triagem da wiki no Hermes (Fleet) | `sufficit-fleet`: `runtime/Hermes/HermesWikiAssist.cs` | Árvore do GitHub e arquivos `.md` crus deste repositório, páginas em `Sufficit/**/*.md` (sem `index.md`) e URL pública montada como `<caminho>.html`. Como o endereço público é o caminho do arquivo, sem `permalink`, as URLs montadas por ele coincidem com as publicadas. |
+| Ferramentas de leitura da wiki dos agentes (Fleet) | Ferramentas HTTP cadastradas no Fleet, sem código próprio | `/agents/index.json` e `/agents/<página>/<parte>.json`, gerados por `scripts/agent_pages.py` em `pages.yml`. `<página>` é o caminho do arquivo sem `.md` (`Sufficit/Telephony/echo`). Campos `pages`, `page`, `title`, `part`, `parts`, `outline` e `text`; cada arquivo cabe no limite de 8.192 caracteres do Fleet. |
 | Links nos aplicativos e no site | `sufficit-blazor` (créditos e variáveis do ramal) e `sufficit-landing-pages` (perguntas frequentes do Genius) | Caminho da página e âncoras geradas a partir dos títulos em português. |
 | Links nas habilidades, nos testes e na documentação | `sufficit-ai-skills`, `sufficit-fleet`, `sufficit-ai`, `sufficit-ai-genius`, `sufficit-endpoints` e `sufficit-pabx-asterisk` | Caminhos dos arquivos Markdown, URLs públicas e âncoras. |
 | Domínio | `sufficit-services-dns` | `CNAME` deste repositório e GitHub Pages com fonte "GitHub Actions". |
