@@ -19,7 +19,7 @@ redirect_from:
 
 Use o mesmo ramal em um computador, celular ou telefone IP. Para configurar um
 aparelho manualmente, consulte os dados de [PJSIP](#telefone-ip-ou-outro-aplicativo-dados-digitados)
-ou de [WSS](#registrar-por-wss), conforme o tipo de conexão.
+ou de [WSS](wss.md), conforme o tipo de conexão.
 
 ## Disponibilidade
 
@@ -28,7 +28,7 @@ ou de [WSS](#registrar-por-wss), conforme o tipo de conexão.
 | **Sufficit Phone no Chrome** (extensão do navegador) | Disponível e recomendado para uso no navegador. |
 | Zoiper e Linphone, configurados por QR code | Disponível. |
 | **Telefone IP ou outro aplicativo**, com os dados digitados | Disponível. Para o MicroSIP, há um [passo a passo com imagens](Softphone/microsip.md). |
-| **Cliente SIP compatível com WSS**, configurado manualmente | Disponível. |
+| **Sistema próprio, CRM ou cliente SIP por WSS (WebRTC)**, configurado manualmente | Disponível. Veja [Registrar o ramal por WSS](wss.md). |
 | Telefone IP configurado automaticamente pelo endereço MAC | Disponível para modelos compatíveis com o provisionamento da Sufficit. |
 | **Aplicativo Sufficit Phone** para celular | Em piloto no Android. A versão para iPhone ainda não é distribuída. |
 
@@ -81,7 +81,9 @@ sem senha cadastrada, o QR code do Zoiper não é gerado.
 
 ### Telefone IP ou outro aplicativo (dados digitados)
 
-Para registrar o ramal por **PJSIP**, crie uma conta SIP no telefone ou no aplicativo.
+Para registrar o ramal por **PJSIP**, em TCP ou UDP, crie uma conta SIP no telefone ou no
+aplicativo. Se a tela mostrar **WSS**, **WebRTC** ou a porta `443`, use os
+[dados de WSS](wss.md).
 
 | Campo | Valor |
 | --- | --- |
@@ -101,21 +103,11 @@ cada campo da tela e a [agenda de contatos](Softphone/microsip.md#agenda-de-cont
 
 ### Registrar por WSS
 
-Em um cliente SIP compatível com WSS (WebSocket seguro), acrescente `wss-`
-ao início do usuário PJSIP padrão. Mantenha o hífen do prefixo. O Sufficit Phone
-para Chrome faz essa configuração automaticamente.
+Se o sistema usa **WSS** ou **WebRTC**, os dados são outros: porta `443`, domínio
+`voip.sufficit.com.br` **sem porta** e usuário formado por `wss-` mais o ID do ramal
+sem hífens. A porta `26498` não vale para WSS.
 
-| Campo | Valor |
-| --- | --- |
-| **Servidor** | `https://voip.sufficit.com.br`, com o caminho `/ws` opcional. |
-| **URL do WebSocket**, se solicitada | `wss://voip.sufficit.com.br` ou `wss://voip.sufficit.com.br/ws` |
-| **Porta**, se solicitada | `443` |
-| **Usuário e login de autenticação** | `wss-` seguido do ID do ramal sem hífens. |
-| **Senha** | A mesma senha do ramal. |
-
-Para o ID fictício `12345678-1234-4abc-8def-1234567890ab`, o usuário PJSIP é
-`1234567812344abc8def1234567890ab` e o usuário WSS é
-`wss-1234567812344abc8def1234567890ab`.
+Siga [Registrar o ramal por WSS](wss.md), que explica cada campo.
 
 ### Telefone IP com configuração automática (pelo MAC)
 
@@ -166,7 +158,7 @@ Confira, nesta ordem:
 
 1. **Usuário:** use o mesmo valor nos campos de usuário e de autenticação.
    Em PJSIP, use o ID sem hífens ou o login curto, se estiver ativo. Em WSS,
-   confira o [usuário com o prefixo `wss-`](#registrar-por-wss).
+   confira o [usuário com o prefixo `wss-`](wss.md#como-montar-o-usuário).
 2. **Senha:** revise caracteres parecidos (O e 0, l e 1). Se a senha foi trocada
    recentemente, atualize todos os aparelhos.
 3. **Servidor, porta e transporte:** confira os dados do perfil escolhido.

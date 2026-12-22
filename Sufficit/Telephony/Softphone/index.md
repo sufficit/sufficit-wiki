@@ -72,7 +72,9 @@ Depois de instalar, siga [Zoiper ou Linphone (QR code)](../registration.md#zoipe
 
 ## Outro aplicativo ou telefone IP
 
-Use os [dados digitados](../registration.md#telefone-ip-ou-outro-aplicativo-dados-digitados).
+Use os [dados digitados](../registration.md#telefone-ip-ou-outro-aplicativo-dados-digitados), em TCP ou UDP.
+
+Se o sistema ou CRM usa **WSS** ou **WebRTC**, siga [Registrar o ramal por WSS](../wss.md).
 
 ## Fluxos relacionados
 

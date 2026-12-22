@@ -10,6 +10,8 @@ revision_note: "Telas e nomes dos campos conferidos no MicroSIP 3.23.11 em portu
 
 O MicroSIP é um softphone gratuito para Windows, feito por terceiros. Com ele, o computador faz e recebe as chamadas do ramal. Esta página mostra o que preencher em cada campo.
 
+**Estes dados valem só para o MicroSIP.** Se a configuração for em outro sistema com **WSS**, **WebRTC**, porta `443` ou usuário com `wss-`, o domínio e a porta são outros: siga [Registrar o ramal por WSS](../wss.md).
+
 ## Antes de começar
 
 1. Baixe o MicroSIP no [site oficial](https://www.microsip.org/downloads) e instale.
@@ -33,7 +35,7 @@ Clique na imagem para ampliar. Os textos entre colchetes, como `[ID do ramal]`, 
 | 1 | **Nome da conta** (Account Name) | Um nome livre, como `Ramal 6001`. |
 | 2 | **Servidor SIP** (SIP Server) | `voip.sufficit.com.br:26498` |
 | 3 | **Usuário** (Username) | ID do ramal, sem hífens: 32 letras e números. O número curto, como `6001`, não serve. |
-| 4 | **Domínio** (Domain) | `voip.sufficit.com.br:26498`, igual ao Servidor SIP. Sem a porta, o ramal registra, mas não consegue ligar. |
+| 4 | **Domínio** (Domain) | No MicroSIP, `voip.sufficit.com.br:26498`, igual ao Servidor SIP. Sem a porta, o ramal registra, mas não consegue ligar. Em [WSS](../wss.md), o domínio vai sem porta. |
 | 5 | **Login** | O mesmo ID do campo Usuário. |
 | 6 | **Senha** (Password) | A senha do ramal. |
 | 7 | **Nome de exibição** (Display Name) | O nome de quem usa o ramal. Opcional. |

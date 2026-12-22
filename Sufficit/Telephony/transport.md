@@ -40,7 +40,7 @@ O transporte vale só para a sinalização (registro, convite da chamada, deslig
 
 - Prefira **TCP** para telefones IP e aplicativos com perfil PJSIP. Veja os [dados de registro do ramal](registration.md#telefone-ip-ou-outro-aplicativo-dados-digitados).
 - Use **UDP** se o aparelho não aceitar TCP ou se o suporte recomendar a troca.
-- O Sufficit Phone no Chrome usa **WSS** automaticamente. Em outros clientes SIP compatíveis, siga as instruções para [registrar por WSS](registration.md#registrar-por-wss).
+- O Sufficit Phone no Chrome usa **WSS** automaticamente. Em outros clientes SIP compatíveis, siga as instruções para [registrar o ramal por WSS](wss.md).
 
 ## Exceções e problemas comuns
 
@@ -56,7 +56,7 @@ Durante o reinício do aparelho é normal ele ficar alguns instantes sem registr
 
 ## Como trocar o transporte
 
-- Ao alternar entre **TCP e UDP** na configuração manual, mantenha a porta do perfil PJSIP. Para usar **WSS**, confira o usuário, o endereço e a porta do novo perfil.
+- Ao alternar entre **TCP e UDP** na configuração manual, mantenha a porta do perfil PJSIP. Para usar **WSS**, troque também a porta (`443`), o domínio (sem porta) e o usuário (com `wss-`). Veja [Registrar o ramal por WSS](wss.md).
 - Para aparelhos configurados automaticamente pela Sufficit, peça a troca ao suporte. O aparelho aplica a nova configuração na próxima busca, normalmente após reiniciar.
 
 ## Fluxos relacionados
