@@ -49,6 +49,7 @@ O transporte vale só para a sinalização (registro, convite da chamada, deslig
 | Registra, mas às vezes não toca | Em UDP, o roteador fechou a porta do aparelho entre um registro e outro | Usar TCP, ou reduzir o intervalo de registro do aparelho |
 | Cai o registro com frequência em TCP | A rede ou o roteador encerra conexões TCP paradas | Verificar o roteador; se persistir, o suporte pode passar o aparelho para UDP |
 | Não registra em UDP com mensagens longas | Pedaços de mensagem descartados no caminho | Usar TCP |
+| Registra, mas a ligação é recusada com "Bad Request" | Aplicativo no modo misto UDP+TCP, que troca de transporte no meio da chamada | Escolher só TCP. Veja o [MicroSIP](Softphone/microsip.md#se-algo-der-errado) |
 | Chamada sem áudio ou registro instável | SIP ALG ativo no roteador | Desligar o SIP ALG no roteador |
 
 Durante o reinício do aparelho é normal ele ficar alguns instantes sem registro; as chamadas voltam a chegar assim que ele se registra de novo.

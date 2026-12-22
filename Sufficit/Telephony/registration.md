@@ -27,7 +27,7 @@ ou de [WSS](#registrar-por-wss), conforme o tipo de conexão.
 | --- | --- |
 | **Sufficit Phone no Chrome** (extensão do navegador) | Disponível e recomendado para uso no navegador. |
 | Zoiper e Linphone, configurados por QR code | Disponível. |
-| **Telefone IP ou outro aplicativo** (MicroSIP, por exemplo), com os dados digitados | Disponível. |
+| **Telefone IP ou outro aplicativo**, com os dados digitados | Disponível. Para o MicroSIP, há um [passo a passo com imagens](Softphone/microsip.md). |
 | **Cliente SIP compatível com WSS**, configurado manualmente | Disponível. |
 | Telefone IP configurado automaticamente pelo endereço MAC | Disponível para modelos compatíveis com o provisionamento da Sufficit. |
 | **Aplicativo Sufficit Phone** para celular | Em piloto no Android. A versão para iPhone ainda não é distribuída. |
@@ -96,8 +96,8 @@ ativar o **Login curto**. Essa opção cria um segundo usuário de 10 dígitos c
 a mesma senha. Ao desativá-la, os aparelhos que usam esse login perdem o registro. Veja
 [Aparelhos que exigem login curto](short-login.md).
 
-No MicroSIP, você também pode configurar a agenda de contatos do cliente.
-Guarde o endereço da agenda em sigilo, pois ele dá acesso aos contatos sem login.
+No MicroSIP, siga [Configurar o ramal no MicroSIP](Softphone/microsip.md), que mostra
+cada campo da tela e a [agenda de contatos](Softphone/microsip.md#agenda-de-contatos-opcional).
 
 ### Registrar por WSS
 

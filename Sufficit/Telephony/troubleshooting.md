@@ -70,6 +70,8 @@ atendida termina. Para recados ou desvio, use o fluxo de atendimento (veja
 5. **O ramal está conectado?** Se as ligações entre ramais também falham, o
    problema está no aparelho. Veja
    [Conectar um aparelho ao ramal](registration.md).
+6. **Aparece "Bad Request" no MicroSIP?** Troque o transporte da conta para TCP.
+   Veja [Configurar o ramal no MicroSIP](Softphone/microsip.md#se-algo-der-errado).
 
 ## Áudio mudo ou num sentido só
 

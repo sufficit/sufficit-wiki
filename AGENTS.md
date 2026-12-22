@@ -102,6 +102,7 @@ A hierarquia de namespaces começa em `Sufficit/`, diretamente na raiz do reposi
 | `Sufficit.Telephony` | `Sufficit/Telephony/` | Funcionamento dos recursos de telefonia. |
 | `Sufficit.Telephony.Outbound` | `Sufficit/Telephony/Outbound/` | Serviços de saída de chamadas, limites, identificação e saldo. |
 | `Sufficit.Telephony.Reports` | `Sufficit/Telephony/Reports/` | Relatórios de telefonia. |
+| `Sufficit.Telephony.Softphone` | `Sufficit/Telephony/Softphone/` | Configuração do ramal em softphones; imagens em `images/<programa>/`. |
 | `Sufficit.Identity` | `Sufficit/Identity/` | Acesso ao painel, conta e permissões. |
 | `Sufficit.Gateway` | `Sufficit/Gateway/` | Integrações; subnamespaces `WhatsApp` e `Zabbix`. |
 | `Sufficit.AI` | `Sufficit/AI/` | Sufficit AI; subnamespace `Genius`. |
