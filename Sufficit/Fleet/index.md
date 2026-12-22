@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-21
-revision_note: "Retomada de dependências e verificações antes da revisão no GitHub. Contagem de pendências e correção de relatórios de encerramento. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
+revision_note: "Reavaliação de pedidos complementados na fila de suporte do Hermes. Dossiê privado por conversa e conferência de mensagens novas antes da resposta no Hermes. Retomada de dependências e verificações antes da revisão no GitHub. Triagem silenciosa e encaminhamento ao especialista no Hermes. Contagem de pendências e correção de relatórios de encerramento. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
 redirect_from:
   - /ai/fleet/
 ---
@@ -312,6 +312,22 @@ histórico. Os demais vínculos continuam ativos.
 2. Envie `POST /api/fleet/v1/hermes/bindings/disable?id={id}` com o contexto em `contextId`, a revisão consultada em `expectedRevision` e o motivo em `reason`.
 3. Confirme que a resposta contém `enabled` igual a `false`. Se receber HTTP 409, consulte o vínculo novamente e confira o que mudou antes de repetir a operação.
 
+## Consultar o dossiê do atendimento no Hermes
+
+Nas caixas com dossiê habilitado, abra a missão de atendimento mais recente
+concluída no Fleet e expanda **Dossiê do atendimento**. O agente atualiza
+o registro a cada interação, inclusive ao consultar um especialista e ao
+receber a resposta. Cada missão guarda a versão daquela etapa.
+
+O dossiê reúne o pedido, as evidências, as hipóteses e o próximo passo.
+Confira a origem dos dados e as limitações dos testes antes de concluir
+o diagnóstico. Quando a leitura de imagens estiver habilitada, o agente
+poderá considerar o texto reconhecido nas capturas enviadas pelo cliente.
+
+O dossiê é interno. Para conferir o que o cliente recebeu, consulte o histórico
+do Hermes. Se o Fleet detectar outra mensagem antes do envio, ele descarta a
+resposta preparada e reavalia as mensagens que ainda precisam de atendimento.
+
 ## Acompanhar a triagem do Hermes
 
 Em contas com a triagem do Hermes habilitada, abra a missão no Fleet e consulte
@@ -327,6 +343,32 @@ nota privada ou encaminhamento para uma equipe.
 Quando o agente decide ficar em silêncio, não há uma ação a entregar. A
 disponibilidade dos eventos depende da versão do Fleet na sua conta.
 Consulte as atividades geradas após a atualização.
+
+Nas caixas com **encaminhamento ao especialista** habilitado, a triagem
+pode encaminhar uma conversa direta, aberta e sem responsável ou equipe
+para o suporte de telefonia. O contato precisa ter vínculo com o cliente
+e o pedido atual deve indicar o recurso afetado e o problema. Por exemplo,
+“O ramal 203 não registra” permite iniciar a análise. Uma saudação ou
+um pedido genérico de suporte não bastam para encaminhar ao especialista.
+A triagem aguarda mais informações quando há apenas uma saudação, mesmo
+que o contato já tenha solicitado suporte antes.
+
+Quando a análise das mensagens acumuladas está habilitada, a triagem considera
+o que o cliente escreveu nos últimos 30 minutos e ainda aguarda resposta.
+Por exemplo, “Estamos com problema para receber chamadas” já permite iniciar
+o diagnóstico. Se o cliente enviar o número da linha em seguida, o agente
+relaciona o número à falha relatada.
+
+Esse complemento também permite reavaliar uma conversa que já está na equipe
+de suporte e segue sem responsável individual. O Fleet preserva a equipe.
+Se uma pessoa já assumiu ou outra equipe cuida da conversa, a triagem
+automática não a transfere ao especialista.
+
+O agente de triagem trabalha em silêncio e registra o resumo em nota privada.
+Depois de confirmar a equipe e a nota, o Fleet verifica se a conversa continua
+livre e se há novas mensagens. Consulte **Atribuição ao especialista** nas
+atividades da missão para conferir o resultado. O especialista que assumir
+a conversa poderá responder ao cliente.
 
 Um atendente também pode atribuir uma conversa aberta ao usuário do agente de
 triagem no Hermes. Nesse caso, o agente analisa a conversa uma vez, mesmo que já
