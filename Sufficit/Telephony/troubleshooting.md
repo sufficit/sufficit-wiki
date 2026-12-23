@@ -59,6 +59,10 @@ atendida termina. Para recados ou desvio, use o fluxo de atendimento (veja
 
    Não use código de operadora (por exemplo, 0 + código + DDD): a operadora é
    escolhida pelo serviço de saída contratado.
+
+   **Só falha sem o DDD?** Se a empresa não tem número próprio, ou tem números de
+   DDDs diferentes, o sistema pode não saber qual DDD completar e recusa a ligação.
+   Disque com o DDD e peça ao suporte para cadastrar o DDD padrão da empresa.
 2. **O serviço de saída tem canal e limite disponíveis?** Cada plano tem um
    número de ligações simultâneas e um limite de tentativas numa janela de 72
    horas. Veja [Limites dos planos de saída](Outbound/limits.md).
