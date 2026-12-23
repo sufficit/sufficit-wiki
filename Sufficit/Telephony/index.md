@@ -16,6 +16,7 @@ Guias de funcionamento dos recursos de telefonia. Cada página informa suas cond
 ## Ramal
 
 - [Ramal, caixa postal e siga-me](extensions.md)
+- [Trocar o número do siga-me](forwarding.md)
 - [Presença do ramal e "Não perturbe"](presence.md)
 - [Gravação de chamadas](recording.md)
 
