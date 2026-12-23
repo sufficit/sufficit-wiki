@@ -345,8 +345,8 @@ disponibilidade dos eventos depende da versão do Fleet na sua conta.
 Consulte as atividades geradas após a atualização.
 
 Nas caixas com **encaminhamento ao especialista** habilitado, a triagem
-pode encaminhar uma conversa direta, aberta e sem responsável ou equipe
-para o suporte de telefonia. O contato precisa ter vínculo com o cliente
+pode encaminhar uma conversa aberta, sem responsável e sem equipe para o
+suporte de telefonia. A regra é a mesma para grupos e conversas diretas. O contato precisa ter vínculo com o cliente
 e o pedido atual deve indicar o recurso afetado e o problema. Por exemplo,
 “O ramal 203 não registra” permite iniciar a análise. Uma saudação ou
 um pedido genérico de suporte não bastam para encaminhar ao especialista.
