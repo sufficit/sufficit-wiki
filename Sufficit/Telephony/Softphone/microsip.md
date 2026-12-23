@@ -2,7 +2,7 @@
 title: "Configurar o ramal no MicroSIP"
 namespace: Sufficit.Telephony.Softphone
 area: Telefonia
-revised: 2026-12-22
+revised: 2026-12-23
 revision_note: "Telas e nomes dos campos conferidos no MicroSIP 3.23.11 em português."
 ---
 
@@ -55,14 +55,29 @@ Deixe os outros campos como estão, inclusive o **Proxy SIP**, que fica em branc
 
 | O que aparece | Causa provável | O que fazer |
 | --- | --- | --- |
+| A ligação completa, mas ninguém ouve nada, nem no [`*43`](../echo.md) | O roteador pode estar alterando a ligação (**SIP ALG**). | Siga [Ligação muda: usar TLS](#ligação-muda-usar-tls). |
 | **Bad Request** ao ligar, com o ramal registrado | Transporte em **UDP+TCP**. O registro vai por UDP e a ligação, que é uma mensagem maior, passa para TCP. Em algumas redes ela chega incompleta ao servidor. | Em **Editar conta**, escolha **TCP** e desmarque **Permitir reescrita de IP**. |
 | Registra, mas nenhuma ligação sai | **Domínio** sem a porta. O registro usa o Servidor SIP, mas a ligação usa o Domínio e vai para a porta errada. | Em **Editar conta**, deixe o Domínio como `voip.sufficit.com.br:26498`. |
 | **Os dados contêm caracteres inválidos** ao salvar | Espaço, colchete ou outro símbolo no Usuário ou no Login. | Cole de novo só o ID, sem espaços. |
 | **Senha incorreta** | Usuário, Login ou Senha diferentes do cadastro. | Confira os três campos. Veja ["Senha incorreta" ou "não registrado"](../registration.md#senha-incorreta-ou-não-registrado). |
-| Não registra com **TLS** | A porta `26498` não aceita TLS. | Escolha **TCP**. |
+| Não registra com **TLS** | A porta `26498` não aceita TLS. | Use a porta `26500` no Servidor SIP e no Domínio, ou volte para **TCP** na `26498`. |
 | Registra, mas não toca nas filas | "Não perturbe" ligado no MicroSIP (botão **DND**). | Desligue o **DND**. Veja [Presença do ramal e "Não perturbe"](../presence.md). |
 
 Se o problema continuar, envie ao suporte o ramal, o horário da tentativa e a mensagem que apareceu.
+
+## Ligação muda: usar TLS
+
+Use esta configuração se o ramal registra e a ligação completa, mas fica sem som nos dois sentidos. Com **TLS**, a sinalização vai criptografada e o roteador não consegue alterá-la.
+
+1. Em **Editar conta**, mude só estes três campos:
+   - **Servidor SIP**: `voip.sufficit.com.br:26500`
+   - **Domínio**: `voip.sufficit.com.br:26500`
+   - **Transporte**: **TLS**
+2. Deixe a **Criptografia de mídia** em **Desativado** e clique em **Salvar**.
+3. Feche o MicroSIP pelo ícone perto do relógio e abra de novo.
+4. Ligue para [`*43`](../echo.md) e confirme que você ouve a própria voz.
+
+Se o som voltar, o ramal pode continuar em TLS. Peça também a quem cuida do roteador para desligar o [SIP ALG](../transport.md#o-que-muda-e-o-que-não-muda), que pode afetar outros aparelhos da rede. Se continuar mudo, informe ao suporte o ramal e o horário do teste.
 
 ## Agenda de contatos (opcional)
 

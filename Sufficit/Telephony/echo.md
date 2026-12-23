@@ -2,7 +2,7 @@
 title: "Teste de eco com *43 para chamadas mudas"
 namespace: Sufficit.Telephony
 area: Telefonia
-revised: 2026-12-12
+revised: 2026-12-23
 redirect_from:
   - /Sufficit/Telephony/teste-de-eco.html
 ---
@@ -33,7 +33,7 @@ problema. O [ramal precisa estar conectado](registration.md).
 | --- | --- |
 | A orientação e a minha voz | O áudio funcionou nos dois sentidos durante o teste. Se a falha ocorre só em chamadas externas ou encaminhadas, informe ao suporte um exemplo desse tipo de chamada. |
 | Só a orientação | O som da central chegou ao aparelho. Confira se o aplicativo tem acesso ao microfone e se usa o microfone correto. Se persistir, o suporte pode verificar se a sua voz chega à central. |
-| Silêncio desde o início | Confira a saída de áudio, o volume e o fone selecionado. Diga ao suporte se a chamada chegou a ser atendida. |
+| Silêncio desde o início | Confira a saída de áudio, o volume e o fone selecionado. Diga ao suporte se a chamada chegou a ser atendida. No MicroSIP, se a chamada foi atendida e ficou muda, [teste o TLS](Softphone/microsip.md#ligação-muda-usar-tls). |
 | Minha voz voltou no início e depois sumiu | Anote quantos segundos se passaram e se a ligação continuou conectada. Repita para conferir se o corte acontece no mesmo momento. |
 
 Se o aparelho recusar o código ou a central informar que o número é inválido,

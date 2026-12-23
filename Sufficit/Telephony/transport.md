@@ -2,7 +2,7 @@
 title: "Transporte da conexão do aparelho: TCP, UDP e WSS"
 namespace: Sufficit.Telephony
 area: Telefonia
-revised: 2026-12-13
+revised: 2026-12-23
 revision_note: "Revisão dos transportes usados no registro do ramal."
 pending:
   - text: "Escolha do transporte de um aparelho configurado automaticamente sem opção no painel; o ajuste é feito pelo suporte."
@@ -19,6 +19,7 @@ O **transporte** é a forma como o aparelho conversa com o servidor de voz para 
 
 - **TCP** é o transporte recomendado para telefones IP e o padrão do provisionamento automático da Sufficit.
 - **UDP** está disponível para aparelhos e aplicativos configurados manualmente.
+- **TLS** é o TCP com a sinalização criptografada, na porta `26500`. Use quando o roteador interfere nas chamadas; veja o passo a passo do [MicroSIP](Softphone/microsip.md#ligação-muda-usar-tls).
 - **WSS** (WebSocket seguro) está disponível no softphone do navegador e em clientes SIP compatíveis.
 
 ## O que muda e o que não muda
@@ -50,7 +51,7 @@ O transporte vale só para a sinalização (registro, convite da chamada, deslig
 | Cai o registro com frequência em TCP | A rede ou o roteador encerra conexões TCP paradas | Verificar o roteador; se persistir, o suporte pode passar o aparelho para UDP |
 | Não registra em UDP com mensagens longas | Pedaços de mensagem descartados no caminho | Usar TCP |
 | Registra, mas a ligação é recusada com "Bad Request" | Aplicativo no modo misto UDP+TCP, que troca de transporte no meio da chamada | Escolher só TCP. Veja o [MicroSIP](Softphone/microsip.md#se-algo-der-errado) |
-| Chamada sem áudio ou registro instável | SIP ALG ativo no roteador | Desligar o SIP ALG no roteador |
+| Chamada sem áudio ou registro instável | SIP ALG ativo no roteador | Desligar o SIP ALG no roteador. Se não for possível, usar TLS |
 
 Durante o reinício do aparelho é normal ele ficar alguns instantes sem registro; as chamadas voltam a chegar assim que ele se registra de novo.
 
