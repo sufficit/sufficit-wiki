@@ -3,7 +3,7 @@ title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
 revised: 2026-12-21
-revision_note: "Reavaliação de pedidos complementados na fila de suporte do Hermes. Dossiê privado por conversa e conferência de mensagens novas antes da resposta no Hermes. Retomada de dependências e verificações antes da revisão no GitHub. Triagem silenciosa e encaminhamento ao especialista no Hermes. Contagem de pendências e correção de relatórios de encerramento. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
+revision_note: "Reavaliação de pedidos complementados na fila de suporte do Hermes. Dossiê privado por conversa e conferência de mensagens novas antes da resposta no Hermes. Retomada de dependências e verificações antes da revisão no GitHub. Triagem silenciosa e encaminhamento ao especialista no Hermes. Reclassificação de pendências no GitHub. Contagem de pendências e correção de relatórios de encerramento. Validação da voz, do nome falado e da pronúncia antes de liberar chamadas externas. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
 redirect_from:
   - /ai/fleet/
 ---
@@ -153,6 +153,11 @@ vinculados, confira também quantas missões aguardam resposta durante a execuç
 Cada uma delas ocupa uma vaga. Uma missão escalada libera a vaga. Por isso,
 um revisor pode ter várias pendências e continuar disponível para outras tarefas.
 
+Nas versões que preservam a pergunta original no GitHub, mudar apenas a
+categoria da pendência mantém o comentário da issue. Quem já respondeu
+com permissão de escrita não precisa repetir a resposta. Se o agente fizer
+uma nova pergunta, o Fleet publica outro comentário.
+
 Nas versões com correção de relatórios de encerramento pelo Genius, o revisor
 pode completar informações que faltaram sobre o trabalho restante ou o aceite.
 A correção usa a mesma sessão, sem ferramentas, e compartilha o limite de duas
@@ -178,8 +183,9 @@ Nas versões com retomada por dependências, a visão geral separa as revisões
 que aguardam outras issues dos pedidos que precisam da sua resposta.
 Quando todas as issues vinculadas forem encerradas como concluídas, o Fleet
 pode devolver a conferência ao revisor. Uma issue encerrada como não planejada
-continua sem comprovação de entrega. Se houver um responsável humano ou uma
-pausa, o Fleet respeita essa reserva.
+continua sem comprovação de entrega. Nas versões com esse aviso, o Fleet pergunta
+a uma pessoa como seguir quando uma das issues não será concluída. Se houver um
+responsável humano ou uma pausa, o Fleet respeita essa reserva.
 
 Às vezes, uma tarefa precisa de parte da entrega de outra issue do mesmo
 repositório. Se o Fleet confirmar que essa parte foi integrada depois do
@@ -327,6 +333,16 @@ poderá considerar o texto reconhecido nas capturas enviadas pelo cliente.
 O dossiê é interno. Para conferir o que o cliente recebeu, consulte o histórico
 do Hermes. Se o Fleet detectar outra mensagem antes do envio, ele descarta a
 resposta preparada e reavalia as mensagens que ainda precisam de atendimento.
+
+Nas caixas com consulta de telefonia habilitada, o Fleet revisa a resposta uma
+vez antes do envio. Se o cliente já informou o número ou o ramal e o agente
+preparou uma pergunta sem consultar nada, a resposta volta para o agente
+verificar primeiro. A atividade da missão mostra essa revisão.
+
+Quando o agente passa o atendimento para uma pessoa, ele registra uma nota
+privada com o que verificou e avisa o cliente. A conversa fica sem responsável
+individual e volta para a equipe configurada na triagem. O aviso depende de o
+contato ter vínculo com o cliente.
 
 ## Acompanhar a triagem do Hermes
 
@@ -597,8 +613,10 @@ agentes configurados apenas para voz sincronizada. O status indica que o
 vínculo de voz está ativo. O histórico de chamadas mostra as ligações
 registradas.
 
-A ativação do agente de voz é feita pela Sufficit a pedido da empresa; um agente
-fica desativado até receber a persona definitiva.
+A Sufficit ativa o agente de voz a pedido da empresa, após definir a persona.
+Antes de liberar chamadas externas, a equipe confere a voz, o nome falado na
+apresentação e a pronúncia em português do Brasil em uma ligação interna
+autorizada. Repita essa conferência sempre que a voz mudar.
 
 ### Atendimento por voz no navegador
 
