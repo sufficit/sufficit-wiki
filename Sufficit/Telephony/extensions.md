@@ -49,6 +49,7 @@ gerente.
 
 ## Fluxos relacionados
 
+- [Trocar o número do siga-me](forwarding.md)
 - [Caixas postais](voicemail.md)
 - [Presença do ramal e "Não perturbe"](presence.md)
 - [Voltar ao índice de Telefonia](index.md)
