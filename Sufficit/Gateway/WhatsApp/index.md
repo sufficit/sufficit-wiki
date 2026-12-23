@@ -12,6 +12,7 @@ pelo WhatsApp encaminhadas ao plano de discagem.
 
 - [Conectar e reconectar um número de WhatsApp (QuePasa)](connection.md)
 - [Chamadas recebidas pelo WhatsApp](calls.md)
+- [Ativar ligações no WhatsApp oficial pela Meta](official.md)
 - [O que é o QuePasa?](quepasa.md)
 - [Código de verificação do WhatsApp por ligação](verification.md)
 - [Voltar às Integrações](../index.md)

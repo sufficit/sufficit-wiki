@@ -93,6 +93,7 @@ e segue para a caixa postal "Recados".
 
 ## Fluxos relacionados
 
+- [Ativar ligações no WhatsApp oficial pela Meta](official.md)
 - [Caixas postais](../../Telephony/voicemail.md)
 - [Filas: ramal ocupado, sem resposta e sem aparelho](../../Telephony/queues.md)
 - [Voltar ao índice do WhatsApp](index.md)
