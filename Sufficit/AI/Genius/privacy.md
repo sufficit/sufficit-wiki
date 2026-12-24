@@ -12,6 +12,8 @@ redirect_from:
 
 # Privacidade, atualizações e suporte
 
+<small>Última alteração: 13/12/2026 às 21:29 (horário de Brasília)</small>
+
 ## Antes de instalar o Genius
 
 O Genius foi projetado para ter **acesso amplo ao computador**. Com as permissões da sua conta no sistema operacional, o agente pode ler, alterar, mover e excluir arquivos, inclusive fora da pasta de trabalho da conversa.
