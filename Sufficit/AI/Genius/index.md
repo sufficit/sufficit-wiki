@@ -34,6 +34,7 @@ Exemplo ilustrativo: “Leia o roteiro fictício que anexei, organize as tarefas
 | Entender o que fica privado, atualizar o app ou relatar um problema | [Privacidade, atualizações e suporte](privacy.md) |
 | Usar `gh` e `rad` no Linux ou em um executor | [GitHub CLI e Radicle](toolchain.md) |
 | Trabalhar com vários repositórios, reaproveitar clones entre conversas ou usar Git no Android | [Repositórios compartilhados entre conversas](repositories.md) |
+| Entender os créditos de IA e os níveis do modelo automático | [Créditos de IA e níveis](credits.md) |
 | Tirar uma dúvida rápida sobre custo, aparelhos, privacidade ou como parar o agente | [Perguntas frequentes](faq.md) |
 
 A disponibilidade depende da versão, do dispositivo selecionado e das permissões da sessão. Se você estiver em dúvida, pergunte **“O que você consegue fazer neste dispositivo?”** e confira as opções que o Genius mostrar.

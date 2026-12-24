@@ -3,7 +3,7 @@ title: Perguntas frequentes sobre o Genius
 namespace: Sufficit.AI.Genius
 area: Sufficit AI
 revised: 2026-11-30
-revision_note: "Quantidades de créditos e condições de contratação de créditos adicionais não constam desta página."
+revision_note: "Condições de contratação de créditos adicionais não constam desta página."
 redirect_from:
   - /Sufficit/AI/Genius/perguntas-frequentes.html
 ---
@@ -39,10 +39,10 @@ Baixar e instalar o Genius é gratuito.
 O uso da inteligência artificial é medido em créditos de IA da sua conta:
 
 - No primeiro acesso, a conta pessoal recebe o plano inicial, com opções de IA sem custo para conversa e imagem e um saldo inicial de créditos.
-- O saldo gratuito da conta pessoal é recomposto uma vez por mês, até o limite do plano inicial. Ele não acumula de um mês para o outro.
+- O saldo gratuito da conta pessoal é completado uma vez por mês, até o limite do plano inicial.
 - Opções de IA pagas consomem créditos. Sem saldo suficiente, o pedido que usa uma opção paga é recusado.
 
-As quantidades de créditos do plano inicial e as condições para contratar créditos adicionais dependem do plano oferecido à sua conta. Para conhecê-las, [fale com a Sufficit](https://landing.sufficit.com.br/p/contact?source=sufficit-ai-genius).
+Veja as quantidades, a data em que o saldo é completado e o que consome créditos em [Créditos de IA e níveis](credits.md). Para contratar créditos adicionais, [fale com a Sufficit](https://landing.sufficit.com.br/p/contact?source=sufficit-ai-genius).
 
 ## O que o Genius consegue acessar no meu dispositivo?
 
