@@ -366,8 +366,14 @@ suporte de telefonia. A regra é a mesma para grupos e conversas diretas. O cont
 e o pedido atual deve indicar o recurso afetado e o problema. Por exemplo,
 “O ramal 203 não registra” permite iniciar a análise. Uma saudação ou
 um pedido genérico de suporte não bastam para encaminhar ao especialista.
-A triagem aguarda mais informações quando há apenas uma saudação, mesmo
-que o contato já tenha solicitado suporte antes.
+Quando há apenas uma saudação, a triagem não escolhe equipe, mesmo que o
+contato já tenha solicitado suporte antes.
+
+Com a **pergunta de triagem** habilitada, o próprio agente pergunta ao cliente o
+que falta saber. Isso só acontece se ninguém responder durante o tempo de espera
+configurado na caixa. Se uma pessoa responder, assumir a conversa ou o cliente
+enviar outra mensagem nesse intervalo, a pergunta é descartada e a triagem
+considera a nova situação. A resposta do cliente volta para a triagem.
 
 Quando a análise das mensagens acumuladas está habilitada, a triagem considera
 o que o cliente escreveu nos últimos 30 minutos e ainda aguarda resposta.
@@ -380,7 +386,8 @@ de suporte e segue sem responsável individual. O Fleet preserva a equipe.
 Se uma pessoa já assumiu ou outra equipe cuida da conversa, a triagem
 automática não a transfere ao especialista.
 
-O agente de triagem trabalha em silêncio e registra o resumo em nota privada.
+Fora essa pergunta, o agente de triagem não fala com o cliente e registra o
+resumo em nota privada.
 Depois de confirmar a equipe e a nota, o Fleet verifica se a conversa continua
 livre e se há novas mensagens. Consulte **Atribuição ao especialista** nas
 atividades da missão para conferir o resultado. O especialista que assumir
