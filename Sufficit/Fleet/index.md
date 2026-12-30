@@ -2,8 +2,8 @@
 title: Guia do Sufficit Fleet
 namespace: Sufficit.Fleet
 area: Sufficit Fleet
-revised: 2026-12-21
-revision_note: "Reavaliação de pedidos complementados na fila de suporte do Hermes. Dossiê privado por conversa e conferência de mensagens novas antes da resposta no Hermes. Retomada de dependências e verificações antes da revisão no GitHub. Triagem silenciosa e encaminhamento ao especialista no Hermes. Reclassificação de pendências no GitHub. Contagem de pendências e correção de relatórios de encerramento. Validação da voz, do nome falado e da pronúncia antes de liberar chamadas externas. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
+revised: 2026-12-29
+revision_note: "Transcrição de mensagens de voz na triagem do Hermes. Reavaliação de pedidos complementados na fila de suporte do Hermes. Dossiê privado por conversa e conferência de mensagens novas antes da resposta no Hermes. Retomada de dependências e verificações antes da revisão no GitHub. Triagem silenciosa e encaminhamento ao especialista no Hermes. Reclassificação de pendências no GitHub. Contagem de pendências e correção de relatórios de encerramento. Validação da voz, do nome falado e da pronúncia antes de liberar chamadas externas. Transferência para ramais, telefone de destino e idempotência nas ferramentas de voz."
 redirect_from:
   - /ai/fleet/
 ---
@@ -366,6 +366,15 @@ suporte de telefonia. A regra é a mesma para grupos e conversas diretas. O cont
 e o pedido atual deve indicar o recurso afetado e o problema. Por exemplo,
 “O ramal 203 não registra” permite iniciar a análise. Uma saudação ou
 um pedido genérico de suporte não bastam para encaminhar ao especialista.
+
+Nas versões com transcrição de áudio habilitada, a triagem pode identificar o
+pedido em uma mensagem de voz. Isso vale para conversas sem equipe e sem
+atendente ou atribuídas ao agente de triagem. Entre as cinco últimas mensagens
+do cliente, o agente tenta ler até dois anexos compatíveis de até 5 MB cada,
+começando pelos mais recentes. Se o áudio não puder ser transcrito e o pedido
+continuar incerto, o agente poderá pedir um esclarecimento quando a pergunta
+de triagem estiver habilitada.
+
 Quando há apenas uma saudação, a triagem não escolhe equipe, mesmo que o
 contato já tenha solicitado suporte antes.
 
